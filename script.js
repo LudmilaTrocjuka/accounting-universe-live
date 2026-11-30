@@ -193,14 +193,25 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
     status.textContent=selected.length?'Latest publisher updates · Publication and update dates are shown on each article.':'No matching articles available. Please see the original publishers below.';
     selected.forEach(item=>{
       let url;try{url=new URL(item.url);if(url.protocol!=='https:')return;}catch{return;}
-      const card=document.createElement('article');card.className='insights-card';
+      if(!item.summary||item.summary.trim().length<35)return;
+      const card=document.createElement('article');card.className='insights-card insights-visual-card';
+      const sourceKeys={'HMRC':'hmrc','Companies House':'companies-house','ACCA':'acca','ICAEW':'icaew','UKHospitality':'ukhospitality','BBPA':'bbpa','ABTA':'abta'};
+      card.dataset.source=sourceKeys[item.source]||'other';
+      const source=document.createElement('div');source.className='insights-publisher';source.textContent=item.source;
+      const visual=document.createElement('div');visual.className='insights-visual';
+      const photo=document.createElement('img');photo.alt='';photo.loading='lazy';photo.decoding='async';photo.width=640;photo.height=240;
+      const topic=(item.title||'').toLowerCase();
+      photo.src=/cash flow|forecast/.test(topic)?'/images/cashflow-forecast.jpg':/lease|tax|payroll|accounting|identity|registration|vat/.test(topic)?'/images/finance-bright.jpg':item.category==='travel'?'/images/travel-bright.jpg':item.category==='pubs'?'/images/pub-bar-taps.jpg':item.category==='hospitality'?'/images/restaurant-bright.jpg':'/images/hero-office-bright.jpg';
+      photo.addEventListener('error',()=>{visual.hidden=true;},{once:true});visual.append(photo);
+      const illustration=document.createElement('span');illustration.className='insights-illustration-label';illustration.textContent='Topic illustration';visual.append(illustration);
+      card.append(source,visual);
       const meta=document.createElement('div');meta.className='insights-meta';
-      meta.textContent=item.source+' · '+(item.dateKind==='updated'?'Updated ':'Published ')+day(item.date+'T12:00:00Z')+' · '+(labels[item.category]||'UK business');
+      meta.textContent=(item.dateKind==='updated'?'Updated ':'Published ')+day(item.date+'T12:00:00Z')+' · '+(labels[item.category]||'UK business');
       if(item.updatedAt&&item.updatedAt!==item.date)meta.textContent+=' · Updated '+day(item.updatedAt+'T12:00:00Z');
       const heading = document.createElement('h3');
       heading.dataset.headingStyle = 'h4';
       heading.textContent = item.title;
-      const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Read original article ↗';
+      const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Read full article ↗';
       card.append(meta,heading);
       if(item.summary){
         const summary=document.createElement('p');summary.className='insights-summary';

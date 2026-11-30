@@ -1329,3 +1329,25 @@ main#main .fees-options article {
     flex-basis: calc((100% - .5rem) / 2);
   }
 }
+
+/* Industry Insights editorial cards — scoped to the publisher feed. */
+#insights .insights-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.15rem; align-items:stretch; }
+#insights .insights-visual-card { --publisher:#267D55; display:flex; flex-direction:column; gap:.65rem; padding:1rem; border:1px solid #dae5df; border-radius:14px; background:#fff; box-shadow:0 4px 16px rgba(25,55,55,.05); min-width:0; overflow:hidden; }
+#insights .insights-visual-card[data-source="acca"] { --publisher:#c8102e; }
+#insights .insights-visual-card[data-source="abta"],#insights .insights-visual-card[data-source="companies-house"] { --publisher:#1d70b8; }
+#insights .insights-visual-card[data-source="hmrc"] { --publisher:#007a68; }
+#insights .insights-visual-card[data-source="icaew"] { --publisher:#55347a; }
+#insights .insights-visual-card[data-source="ukhospitality"] { --publisher:#18354a; }
+#insights .insights-visual-card[data-source="bbpa"] { --publisher:#244e3b; }
+#insights .insights-publisher { font-size:.94rem; font-weight:750; color:var(--publisher); border-left:4px solid var(--publisher); padding-left:.65rem; line-height:1.5; }
+#insights .insights-visual { position:relative; overflow:hidden; border-radius:8px; background:#dae5df; }
+#insights .insights-visual[hidden] { display:none; }
+#insights .insights-visual img { display:block; width:100%; height:145px; object-fit:cover; border-radius:0; }
+#insights .insights-illustration-label { position:absolute; bottom:0; right:0; background:#fff; color:#444; padding:.15rem .4rem; font-size:.65rem; }
+#insights .insights-visual-card .insights-meta { font-size:.8rem; color:#576560; }
+#insights .insights-visual-card h3 { font-size:1.08rem!important; line-height:1.35; margin:0!important; color:#1a1a1a; }
+#insights .insights-visual-card .insights-summary { font-size:.94rem; line-height:1.55; color:#4d5c55; margin:0; }
+#insights .insights-visual-card > a { margin-top:auto; padding-top:.35rem; color:#267D55; font-weight:700; font-size:.9rem; }
+#insights .insights-filter.active { background:#267D55; border-color:#267D55; color:#fff; }
+@media(max-width:1000px){#insights .insights-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){#insights .insights-grid{grid-template-columns:1fr;}#insights .insights-visual img{height:170px;}}
