@@ -2,76 +2,112 @@
   "version": 2,
   "articles": [
     {
-      "title": "PAYE Settlement Agreements",
-      "url": "https://www.gov.uk/hmrc-internal-manuals/paye-settlement-agreements",
-      "date": "2026-11-27",
+      "title": "Map: Map of Inverness and Cromarty Firth Green Freeport customs site",
+      "url": "https://www.gov.uk/government/publications/map-of-inverness-and-cromarty-firth-green-freeport-customs-site",
+      "date": "2026-12-01",
       "dateKind": "updated",
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-12-01",
       "source": "HMRC",
       "category": "uk-business",
-      "summary": "What a PAYE Settlement Agreement (PSA) is and how to deal with it",
+      "summary": "This map shows the Freeport customs site within Inverness and Cromarty Firth Green Freeport.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
+    },
+    {
+      "title": "Register to declare goods moving to or from Northern Ireland using the Trader Support Service (TSS)",
+      "url": "https://www.gov.uk/guidance/trader-support-service",
+      "date": "2026-11-30",
+      "dateKind": "updated",
+      "updatedAt": "2026-11-30",
+      "source": "HMRC",
+      "category": "uk-business",
+      "summary": "If you move goods to or from Northern Ireland, register for this service to make and manage customs, safety and security declarations, and payments.",
+      "live": true,
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
+    },
+    {
+      "title": "Declare goods that you're moving to or from Northern Ireland using the Trader Support Service (TSS)",
+      "url": "https://www.gov.uk/guidance/declare-goods-that-youre-moving-to-or-from-northern-ireland-using-the-trader-support-service-tss",
+      "date": "2026-11-30",
+      "dateKind": "updated",
+      "updatedAt": "2026-11-30",
+      "source": "HMRC",
+      "category": "uk-business",
+      "summary": "Sign in to make and manage movements of goods to or from Northern Ireland and get support with your declarations and payments.",
+      "live": true,
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
+    },
+    {
+      "title": "International Manual",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/international-manual",
+      "date": "2026-11-30",
+      "dateKind": "updated",
+      "updatedAt": "2026-11-30",
+      "source": "HMRC",
+      "category": "uk-business",
+      "summary": "International tax issues including the principles of double taxation relief and an introduction to double taxation agreements",
+      "live": true,
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
+    },
+    {
+      "title": "Notice: Excise Notice LFT1: a general guide to Landfill Tax",
+      "url": "https://www.gov.uk/government/publications/excise-notice-lft1-a-general-guide-to-landfill-tax",
+      "date": "2026-11-30",
+      "dateKind": "updated",
+      "updatedAt": "2026-11-30",
+      "source": "HMRC",
+      "category": "uk-business",
+      "summary": "This notice gives you detailed information about Landfill Tax rules and your obligations.",
+      "live": true,
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Economic Crime Supervision Handbook",
       "url": "https://www.gov.uk/hmrc-internal-manuals/economic-crime-supervision-handbook",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "dateKind": "updated",
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-11-30",
       "source": "HMRC",
       "category": "uk-business",
-      "summary": "The aim of the ECS handbook is to give you clear and comprehensive guidance on how to undertake your role within ECS.",
+      "summary": "The aim of the ECS handbook is to give you clear and comprehensive guidance on how to undertake your role within ECS. It will help you understand the legislation, how our policies work and how they should be applied.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
-      "title": "Guidance: Report and pay Capital Gains Tax on UK property: service availability and issues",
-      "url": "https://www.gov.uk/government/publications/report-and-pay-capital-gains-tax-on-uk-property-service-availability-and-issues",
-      "date": "2026-11-27",
+      "title": "Digital reporting for Lifetime ISAs",
+      "url": "https://www.gov.uk/guidance/digital-reporting-for-lifetime-isas",
+      "date": "2026-11-30",
       "dateKind": "updated",
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-11-30",
       "source": "HMRC",
       "category": "uk-business",
-      "summary": "Check the availability and any issues affecting the Report and pay Capital Gains Tax on UK property service.",
+      "summary": "Find out the software requirements for reporting Lifetime ISA payments, transfers and withdrawals to HMRC.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
-      "title": "International treaty: Estonia: tax treaties",
-      "url": "https://www.gov.uk/government/publications/estonia-tax-treaties",
-      "date": "2026-11-27",
+      "title": "How vaping duty stamps work",
+      "url": "https://www.gov.uk/guidance/how-vaping-duty-stamps-work",
+      "date": "2026-11-30",
       "dateKind": "updated",
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-11-30",
       "source": "HMRC",
       "category": "uk-business",
-      "summary": "Tax treaties and related documents between the UK and Estonia.",
+      "summary": "Find out what vaping duty stamps are, how to purchase them, the digital processes and transitional arrangements.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
-      "title": "Pay the Spirit Drinks Verification Scheme fee",
-      "url": "https://www.gov.uk/guidance/pay-spirits-drinks-verification-fee",
-      "date": "2026-11-27",
-      "dateKind": "updated",
-      "updatedAt": "2026-11-27",
-      "source": "HMRC",
+      "title": "Tax complexity a key driver of differences in legal interpretation",
+      "url": "https://www.icaew.com/insights/tax-news/2026/nov-2026/tax-complexity-a-key-driver-of-differences-in-legal-interpretation",
+      "date": "2026-11-30",
+      "dateKind": "published",
+      "updatedAt": "2026-11-30",
+      "source": "ICAEW",
       "category": "uk-business",
-      "summary": "How to pay your verification fee for the Spirit Drinks Verification Scheme, and how long it takes for your payment to reach HMRC.",
+      "summary": "Businesses and agents believe that clearer tax rules and more proactive engagement from HMRC will help to avoid costly disputes over differences in legal interpretation, according to research published by HMRC.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
-    },
-    {
-      "title": "Promotional material: Help with PAYE Settlement Agreement calculations — GfC1",
-      "url": "https://www.gov.uk/government/publications/gfc1-2022-guidelines-for-compliance-help-with-paye-settlement-agreement-calculations",
-      "date": "2026-11-27",
-      "dateKind": "updated",
-      "updatedAt": "2026-11-27",
-      "source": "HMRC",
-      "category": "uk-business",
-      "summary": "Find out the approaches you can take for PAYE Settlement Agreements (PSA) to lower the risk of tax non-compliance and reduce the likelihood of checks.",
-      "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Norse Atlantic Airways",
@@ -83,31 +119,7 @@
       "category": "travel",
       "summary": "Norse Atlantic Airways AS has entered insolvency proceedings and announced the cancellation of all flights. ABTA directs affected passengers to guidance on airline insolvency and the airline’s own customer information.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
-    },
-    {
-      "title": "Transfer Pricing: International Controlled Transactions Schedule",
-      "url": "https://www.gov.uk/government/consultations/transfer-pricing-international-controlled-transactions-schedule",
-      "date": "2026-11-26",
-      "dateKind": "updated",
-      "updatedAt": "2026-11-26",
-      "source": "HMRC",
-      "category": "uk-business",
-      "summary": "Technical consultation on the requirement for in-scope multinationals to report certain information about cross-border related party transactions to HMRC.",
-      "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
-    },
-    {
-      "title": "Check and challenge your business rates valuation: privacy notice",
-      "url": "https://www.gov.uk/guidance/check-and-challenge-your-business-rates-valuation-privacy-notice",
-      "date": "2026-11-26",
-      "dateKind": "updated",
-      "updatedAt": "2026-11-26",
-      "source": "HMRC",
-      "category": "uk-business",
-      "summary": "The Valuation Office's responsibilities with personal information obtained through the check and challenge service.",
-      "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Guidance: List of Authorised Corporate Service Providers (ACSPs)",
@@ -117,9 +129,9 @@
       "updatedAt": "2026-11-26",
       "source": "Companies House",
       "category": "uk-business",
-      "summary": "This list includes details of businesses and sole traders that have registered as an Authorised Corporate Service Provider (ACSP).",
+      "summary": "This list includes details of businesses and sole traders that have registered as an Authorised Corporate Service Provider (ACSP). This is also known as an authorised agent.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "23 AML questions you should be asking. Our checklist provides a practical assessment of your firm’s compliance",
@@ -131,7 +143,7 @@
       "category": "uk-business",
       "summary": "Our checklist provides a practical assessment of your firm’s compliance",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Budget 2026: large-scale disappointment. ACCA’s survey of members delivered some revealing insights",
@@ -143,7 +155,7 @@
       "category": "uk-business",
       "summary": "ACCA’s member survey highlights dissatisfaction with the Budget, particularly employment costs and regulatory burdens. Almost half of respondents reported reduced investment expectations.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Prepare for the carbon border adjustment mechanism. HMRC updates guidance for some imported goods",
@@ -155,7 +167,7 @@
       "category": "uk-business",
       "summary": "ACCA highlights updated HMRC guidance on the carbon border adjustment mechanism. The update concerns businesses importing goods covered by the scheme.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "HMRC tax adviser agent registration",
@@ -167,7 +179,7 @@
       "category": "uk-business",
       "summary": "ACCA draws attention to the approaching registration deadline for payroll service providers. The update is relevant to firms acting as tax agents.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "HMRC Agent updates",
@@ -179,7 +191,7 @@
       "category": "uk-business",
       "summary": "ACCA highlights capital gains tax measures announced in Budget 2026. The update is intended to help tax practitioners keep abreast of the changes.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Preparation of mandatory reporting of benefits in kind",
@@ -191,7 +203,7 @@
       "category": "uk-business",
       "summary": "ACCA highlights updated HMRC guidance on reporting employee benefits through payroll from April 2027. Employers and payroll providers should review the guidance when preparing their systems.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Top tips for self-assessment",
@@ -203,7 +215,7 @@
       "category": "uk-business",
       "summary": "ACCA highlights HMRC advice on avoiding common errors in Self Assessment returns. The guidance is aimed at helping practitioners prepare accurate client returns.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Economy explainers: the carbon border adjustment mechanism",
@@ -213,9 +225,9 @@
       "updatedAt": "2026-11-26",
       "source": "ICAEW",
       "category": "uk-business",
-      "summary": "The UK’s carbon border adjustment mechanism (CBAM) will apply from 1 January 2027, affecting an estimated 10,000 businesses who import CBAM goods into the UK.",
+      "summary": "The UK’s carbon border adjustment mechanism (CBAM) will apply from 1 January 2027, affecting an estimated 10,000 businesses who import CBAM goods into the UK. ICAEW’s Tax Faculty explains how it will work.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Tax code notices to become digital by default from February 2027",
@@ -227,7 +239,7 @@
       "category": "uk-business",
       "summary": "As part of HMRC's digitising post programme, approximately 3.5m taxpayers who use the HMRC personal tax account (PTA) or app will receive their annual tax code notice digitally from February 2027, even if they have not opted for digital communications.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Reopening opportunities for the next generation of travel professionals",
@@ -239,7 +251,7 @@
       "category": "travel",
       "summary": "ABTA chief executive Mark Tanzer discusses the UK–EU youth experience agreement. The article considers opportunities for young people entering the travel profession.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Guidance: Ceased or suspended Authorised Corporate Service Providers (ACSPs)",
@@ -251,7 +263,7 @@
       "category": "uk-business",
       "summary": "This list includes details of businesses and sole traders that have had their ACSP status either suspended or ceased (removed).",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Tax news in brief 25 November 2026",
@@ -263,7 +275,7 @@
       "category": "uk-business",
       "summary": "Highlights from the broader tax news for the week ending 25 November 2026, including updates on the Welsh budget, the corporate interest restriction and the process for applying for non-statutory VAT clearances.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Form: Give notice of subscribers: company not having share capital",
@@ -275,7 +287,7 @@
       "category": "uk-business",
       "summary": "Use this pro-forma for a memorandum of association to form a company without share capital.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Form: Give notice of subscribers: company with share capital",
@@ -287,7 +299,7 @@
       "category": "uk-business",
       "summary": "Use this pro-forma for a memorandum of association to form a company with share capital.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Form: Give notice of a resolution",
@@ -299,7 +311,7 @@
       "category": "uk-business",
       "summary": "You can use this template to notify Companies House of a resolution.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "New lease accounting treatments",
@@ -311,7 +323,7 @@
       "category": "uk-business",
       "summary": "ACCA explains the revised FRS 102 lease accounting model, including transition, recognition exemptions and discount rates. The changes do not alter FRS 105 lease accounting.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "ABTA facilitates travel industry roundtable with Shadow Tourism Minister",
@@ -323,7 +335,7 @@
       "category": "travel",
       "summary": "ABTA convened travel businesses and Future Travel Coalition partners for a discussion with Shadow Tourism Minister James Wild on 24 November. The meeting focused on the sector’s policy priorities.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Verify your identity for Companies House",
@@ -335,7 +347,7 @@
       "category": "uk-business",
       "summary": "Use this service to verify your identity for Companies House.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Provide identity verification details for a person with significant control (PSC)",
@@ -347,7 +359,7 @@
       "category": "uk-business",
       "summary": "Use this service to provide the Companies House personal code and identity verification statement for a PSC, or to request an extension.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Businesses asked to check construction industry scheme returns",
@@ -359,7 +371,7 @@
       "category": "uk-business",
       "summary": "HMRC is contacting businesses to check if they may have made an error in their construction industry scheme (CIS) returns and is providing guidance on how to avoid making two common errors.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Are HMRC's services improving?",
@@ -371,7 +383,7 @@
       "category": "uk-business",
       "summary": "HMRC's latest performance update shows that it is answering the telephone and responding to post more quickly than previously, but doubts remain as to whether taxpayers and agents are experiencing an improvement in the services they receive.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Agnewlight Ltd trading as Dagenham Travel – advice for members",
@@ -383,7 +395,7 @@
       "category": "travel",
       "summary": "ABTA provides guidance for its members whose customers have bookings with Agnewlight Ltd, trading as Dagenham Travel.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Agnewlight Ltd trading as Dagenham Travel – advice for customers",
@@ -395,7 +407,7 @@
       "category": "travel",
       "summary": "ABTA provides information for customers who have booked through Agnewlight Ltd, trading as Dagenham Travel.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Policy paper: Companies House approach to non-compliance with mandatory identity verification",
@@ -407,7 +419,7 @@
       "category": "uk-business",
       "summary": "How Companies House will use its enforcement powers in relation to non-compliance with identity verification requirements.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Taxpayers asked to check claims for double tax relief",
@@ -419,7 +431,7 @@
       "category": "uk-business",
       "summary": "HMRC is asking taxpayers who claimed double tax relief (DTR) in their self assessment (SA) tax return for 2024/25 to check that they meet the conditions, and have the appropriate evidence, before making a claim in their tax return for 2025/26.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Tax news in brief 18 November 2026",
@@ -431,7 +443,7 @@
       "category": "uk-business",
       "summary": "Highlights from the broader tax news for the week ending 18 November 2026, including HMRC guidance for employers who expect to pay staff earlier than usual over the Christmas period.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "The hidden cost of poor stock control",
@@ -443,7 +455,7 @@
       "category": "hospitality",
       "summary": "With margins under pressure across the hospitality sector, many businesses are taking a closer look at what’s happening beneath the headline sales figures.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Cyber attacks in hospitality: is your business properly protected?",
@@ -455,19 +467,7 @@
       "category": "hospitality",
       "summary": "This article examines the financial and operational consequences of cyber incidents for hospitality businesses. It discusses insurance limitations, incident response and preventive controls.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
-    },
-    {
-      "title": "HMRC confirms registration timeframe for firms with an existing agent services account",
-      "url": "https://www.icaew.com/insights/tax-news/2026/nov-2026/hmrc-confirms-registration-timeframe-for-firms-with-an-existing-agent-services-account",
-      "date": "2026-11-17",
-      "dateKind": "published",
-      "updatedAt": "2026-11-17",
-      "source": "ICAEW",
-      "category": "uk-business",
-      "summary": "Between April 2027 and March 2028, HMRC will contact firms that had an agent service account (ASA) immediately before 18 August 2026 to complete the registration process.",
-      "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Milburn Review – our response",
@@ -479,7 +479,19 @@
       "category": "hospitality",
       "summary": "The Milburn review recommended for employment costs for hospitality to be reduced through increasing the current employer NICs threshold.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
+    },
+    {
+      "title": "BBPA Response to Milburn Review",
+      "url": "https://www.beerandpub.com/news-insights-research/news/bbpa-response-to-milburn-review/",
+      "date": "2026-11-17",
+      "dateKind": "published",
+      "updatedAt": "2026-11-17",
+      "source": "BBPA",
+      "category": "pubs",
+      "summary": "BBPA welcomes the review’s focus on apprenticeships and calls for lower employment costs to support younger pub workers.",
+      "live": false,
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Government partially excludes glass from EPR – our response",
@@ -491,7 +503,7 @@
       "category": "hospitality",
       "summary": "Removing some glass from the packaging tax is positive but risks increasing costs on other businesses in the sector.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Inspiring the next generation of travel talent",
@@ -503,7 +515,7 @@
       "category": "travel",
       "summary": "ABTA chief executive Mark Tanzer discusses attracting new talent to the travel industry and the resources available to support future travel professionals.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Hospitality Christmas season now lasts 12 weeks",
@@ -515,7 +527,19 @@
       "category": "hospitality",
       "summary": "Square’s trading data indicates that peak hospitality demand extends from November into January. The article considers how operators can plan staffing and menus across this longer trading period.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
+    },
+    {
+      "title": "Beer and pub industry welcome government changes to reduce the cost impact from packing charges",
+      "url": "https://www.beerandpub.com/news-insights-research/news/beer-and-pub-industry-welcome-government-changes-to-reduce-the-cost-impact-from-packing-charges/",
+      "date": "2026-11-11",
+      "dateKind": "published",
+      "updatedAt": "2026-11-11",
+      "source": "BBPA",
+      "category": "pubs",
+      "summary": "BBPA reports on changes to packaging charges after discussions with ministers about the costs facing bottled beer producers.",
+      "live": false,
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Customer harassment is a workplace risk",
@@ -527,7 +551,7 @@
       "category": "hospitality",
       "summary": "The article examines hospitality employers’ responsibilities for preventing harassment by customers and other third parties. It outlines practical measures including risk assessments, reporting procedures and manager training.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
       "title": "Five market signals hospitality operators should watch heading into 2027",
@@ -539,22 +563,10 @@
       "category": "hospitality",
       "summary": "Christie & Co reviews buyer demand, changing customer behaviour and resilient operating models in the pub and restaurant market. The article also considers diversified income and business rates in planning for 2027.",
       "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
-    },
-    {
-      "title": "‘Holiday Tax Bill’ will cost jobs and hike prices for families",
-      "url": "https://www.ukhospitality.org.uk/holiday-tax-bill-will-cost-jobs-and-hike-prices-for-families/",
-      "date": "2026-11-04",
-      "dateKind": "published",
-      "updatedAt": "2026-11-04",
-      "source": "UKHospitality",
-      "category": "hospitality",
-      "summary": "‘Shocking’ decision to give Mayor’s uncapped holiday tax powers will hit family breaks and hospitality jobs.",
-      "live": true,
-      "retrievedAt": "2026-11-29T07:41:28.130Z"
+      "retrievedAt": "2026-12-01T06:53:13.096Z"
     }
   ],
-  "checkedAt": "2026-11-29T07:41:28.130Z",
+  "checkedAt": "2026-12-01T06:53:13.096Z",
   "sources": [
     {
       "name": "HMRC",
@@ -578,7 +590,7 @@
     },
     {
       "name": "BBPA",
-      "url": "https://www.beerandpub.com/news-research/"
+      "url": "https://www.beerandpub.com/news-research/news/"
     },
     {
       "name": "ABTA",
@@ -589,51 +601,51 @@
     {
       "name": "HMRC",
       "status": "ok",
-      "checkedAt": "2026-11-29T07:41:28.130Z",
-      "lastSuccessAt": "2026-11-29T07:41:28.130Z",
+      "checkedAt": "2026-12-01T06:53:13.096Z",
+      "lastSuccessAt": "2026-12-01T06:53:13.096Z",
       "count": 8
     },
     {
       "name": "Companies House",
       "status": "ok",
-      "checkedAt": "2026-11-29T07:41:28.130Z",
-      "lastSuccessAt": "2026-11-29T07:41:28.130Z",
+      "checkedAt": "2026-12-01T06:53:13.096Z",
+      "lastSuccessAt": "2026-12-01T06:53:13.096Z",
       "count": 8
     },
     {
       "name": "ACCA",
       "status": "ok",
-      "checkedAt": "2026-11-29T07:41:28.130Z",
-      "lastSuccessAt": "2026-11-29T07:41:28.130Z",
+      "checkedAt": "2026-12-01T06:53:13.096Z",
+      "lastSuccessAt": "2026-12-01T06:53:13.096Z",
       "count": 8
     },
     {
       "name": "ICAEW",
       "status": "ok",
-      "checkedAt": "2026-11-29T07:41:28.130Z",
-      "lastSuccessAt": "2026-11-29T07:41:28.130Z",
+      "checkedAt": "2026-12-01T06:53:13.096Z",
+      "lastSuccessAt": "2026-12-01T06:53:13.096Z",
       "count": 8
     },
     {
       "name": "UKHospitality",
       "status": "ok",
-      "checkedAt": "2026-11-29T07:41:28.130Z",
-      "lastSuccessAt": "2026-11-29T07:41:28.130Z",
+      "checkedAt": "2026-12-01T06:53:13.096Z",
+      "lastSuccessAt": "2026-12-01T06:53:13.096Z",
       "count": 8
     },
     {
       "name": "BBPA",
-      "status": "unavailable",
-      "checkedAt": "2026-11-29T07:41:28.130Z",
+      "status": "cached",
+      "checkedAt": "2026-12-01T06:53:13.096Z",
       "lastSuccessAt": "2026-11-20T09:27:24.129Z",
-      "count": 0
+      "count": 2
     },
     {
       "name": "ABTA",
       "status": "ok",
-      "checkedAt": "2026-11-29T07:41:28.130Z",
-      "lastSuccessAt": "2026-11-29T07:41:28.130Z",
-      "count": 6
+      "checkedAt": "2026-12-01T06:53:13.096Z",
+      "lastSuccessAt": "2026-12-01T06:53:13.096Z",
+      "count": 8
     }
   ],
   "liveSources": [
