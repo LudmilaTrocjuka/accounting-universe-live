@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-11-27T13:00:42.000Z",
+  "lastCheckedAt": "2026-12-01T10:23:54.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -68,7 +68,9 @@
     "6b066ea840e1d58d12fda66e",
     "6b066ea6b6204bca46ca8868",
     "6b097d5be94385a8fda5d706",
-    "6b097d5a658222306c1365a3"
+    "6b097d5a658222306c1365a3",
+    "6b0e94720575db5db3192195",
+    "6b0e94750575db5db319238b"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be"
@@ -1201,6 +1203,47 @@
               "mimeType": "video/mp4",
               "durationMs": 12000,
               "alt": "Tronc monthly routine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-gift-vouchers-cash-today-revenue-tomorrow",
+      "title": "Christmas Gift Vouchers: Cash Today, Revenue Tomorrow",
+      "summary": "A restaurant’s £20,000 voucher sale illustrates when to recognise revenue, consider VAT and review outstanding voucher liabilities.",
+      "publishedAt": "2026-12-01T09:58:43.469Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b0e94720575db5db3192195",
+          "service": "linkedin",
+          "status": "sent",
+          "sentAt": "2026-12-01T09:58:43.469Z",
+          "text": "Christmas Gift Vouchers: Cash Today, Revenue Tomorrow\n\nImagine a restaurant selling 200 gift vouchers worth £100 each this December.\n\nThat's £20,000 in cash — but not necessarily £20,000 in December revenue.\n\nThree important accounting considerations:\n\n• Revenue: generally recognised when the goods or services are provided.\n• VAT: the timing depends on whether the voucher is single-purpose or multi-purpose.\n• Unredeemed vouchers: revenue recognition depends on expected redemption patterns, contractual terms and the applicable accounting standard.\n\nGift vouchers can improve cash flow and attract customers during quieter months. However, outstanding voucher liabilities must be properly monitored.\n\nIs your business accounting for gift vouchers correctly?\n\nAU Finance & Advisory\n\n#UKHospitality #GiftVouchers #VAT #Accounting",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533469622029791232",
+          "thread": [],
+          "assets": [
+            {
+              "type": "video",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b0e99dbee049a7b19463082",
+              "alt": "Christmas gift voucher accounting for restaurants"
+            }
+          ]
+        },
+        {
+          "id": "6b0e94750575db5db319238b",
+          "service": "twitter",
+          "status": "sent",
+          "sentAt": "2026-12-01T09:58:36.014Z",
+          "text": "200 Christmas gift vouchers × £100 = £20,000 in cash.\n\nBut when is it revenue? When is VAT due? And what happens if vouchers are never redeemed?\n\nGift vouchers boost cash flow, but outstanding liabilities need careful management.\n\n#Hospitality #VAT",
+          "url": "https://x.com/1968713751999168512/status/2127703902074138745",
+          "thread": [],
+          "assets": [
+            {
+              "type": "video",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b0e9a0f12ca1345a4a5a5cb",
+              "alt": "Christmas gift voucher accounting for restaurants"
             }
           ]
         }
