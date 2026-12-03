@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-01T10:23:54.000Z",
+  "lastCheckedAt": "2026-12-03T18:05:00.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -70,7 +70,9 @@
     "6b097d5be94385a8fda5d706",
     "6b097d5a658222306c1365a3",
     "6b0e94720575db5db3192195",
-    "6b0e94750575db5db319238b"
+    "6b0e94750575db5db319238b",
+    "6b114c7a0a5253c3b97b670d",
+    "6b114c7ca89de4ba5f57039c"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be"
@@ -1244,6 +1246,57 @@
               "type": "video",
               "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b0e9a0f12ca1345a4a5a5cb",
               "alt": "Christmas gift voucher accounting for restaurants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "travel-industry-trust-accounts",
+      "title": "Travel Industry Trust Accounts: Are You Protecting Your Customers' Money?",
+      "summary": "Six practical financial controls for travel businesses, covering customer funds, booking records, supplier payments, refunds, commission releases and regular reconciliation.",
+      "publishedAt": "2026-12-03T11:24:54.104Z",
+      "guideUrl": "/travel-agency-reconciliation.html",
+      "posts": [
+        {
+          "id": "6b114c7a0a5253c3b97b670d",
+          "service": "linkedin",
+          "status": "sent",
+          "sentAt": "2026-12-03T11:24:54.104Z",
+          "text": "Travel Industry Trust Accounts: Are You Protecting Your Customers' Money?\n\nMoney held in a trust account is not freely available working capital.\n\nEffective trust account management requires strong financial controls, accurate booking records and consistent administrative procedures.\n\nSix golden rules for travel businesses:\n\n• Keep customer funds separate from company operating funds.\n• Link every receipt and payment to the relevant booking.\n• Verify supplier payments before authorisation.\n• Monitor cancellations, refunds and outstanding supplier balances.\n• Release commission only when permitted under the applicable trust arrangements.\n• Reconcile trust account balances regularly and investigate discrepancies immediately.\n\nPoor administration can undermine even a well-designed financial protection system.\n\nProtecting customer money is not simply an accounting exercise. It is fundamental to business integrity and customer confidence.\n\nAU Finance & Advisory\nSpecialist accounting and financial control for the UK travel industry.\n\n#TravelIndustry #TrustAccounts #FinancialControl #TravelAccounting #CustomerProtection",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7534216082291789824",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b114f90273beb9b7db03f7a",
+              "thumbnail": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b114f90273beb9b7db03f7a",
+              "mimeType": "image/gif",
+              "width": 508,
+              "height": 336,
+              "alt": "",
+              "isAnimated": true
+            }
+          ]
+        },
+        {
+          "id": "6b114c7ca89de4ba5f57039c",
+          "service": "twitter",
+          "status": "sent",
+          "sentAt": "2026-12-03T11:24:12.705Z",
+          "text": "Customer money is not working capital.\n\nTravel Trust account essentials:\n• Separate customer funds\n• Match payments to bookings\n• Verify supplier payments\n• Track supplier and customer refunds\n• Control commission releases\n• Reconcile regularly\n\n#TravelAccounting",
+          "url": "https://x.com/1968713751999168512/status/2128450222846058507",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1150f562bdab6d9403c440",
+              "thumbnail": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1150f562bdab6d9403c440",
+              "mimeType": "image/gif",
+              "width": 508,
+              "height": 336,
+              "alt": "",
+              "isAnimated": true
             }
           ]
         }
