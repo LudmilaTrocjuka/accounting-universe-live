@@ -7,7 +7,7 @@
   "redirects": [
     {
       "source": "/hospitality-finance.html",
-      "destination": "/",
+      "destination": "/#hospitality-profitability-review",
       "permanent": false
     }
   ]
