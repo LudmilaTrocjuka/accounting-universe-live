@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-03T18:05:00.000Z",
+  "lastCheckedAt": "2026-12-04T20:25:00.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -72,7 +72,9 @@
     "6b0e94720575db5db3192195",
     "6b0e94750575db5db319238b",
     "6b114c7a0a5253c3b97b670d",
-    "6b114c7ca89de4ba5f57039c"
+    "6b114c7ca89de4ba5f57039c",
+    "6b1317706a4ff8487fad70ee",
+    "6b1317728375ebce2d7944e4"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be"
@@ -1297,6 +1299,51 @@
               "height": 336,
               "alt": "",
               "isAnimated": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hospitality-profitability-operational-efficiency-review",
+      "title": "Hospitality Profitability & Operational Efficiency Review",
+      "summary": "How hospitality businesses can improve productivity, grow revenue and protect margins through better financial insight and operational decisions.",
+      "publishedAt": "2026-12-04T19:52:38.518Z",
+      "guideUrl": "https://www.accounting-universe.co.uk/#hospitality-profitability-review",
+      "posts": [
+        {
+          "id": "6b1317706a4ff8487fad70ee",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-04T19:53:16.620Z",
+          "text": "Don't cut your staff. Cut inefficiency.\n\nRising staff costs do not necessarily mean hospitality businesses need fewer employees. They need better financial insight and smarter operational decisions.\n\nCould your business improve profitability by:\n\n▪ Aligning staffing levels with actual customer demand?\n▪ Reducing unnecessary overtime and agency costs?\n▪ Increasing average customer spend?\n▪ Identifying your most profitable menu items and services?\n▪ Making better use of quieter trading periods?\n▪ Improving the return on marketing expenditure?\n\nIntroducing our new Hospitality Profitability & Operational Efficiency Review.\n\nAt AU Finance & Advisory, we analyse your financial and operational data to identify opportunities for revenue growth, cost optimisation and stronger profit margins.\n\nOur objective is to provide practical, financially justified recommendations — not simply another accounting report.\n\nDesigned for restaurants, pubs, cafés, hotels and multi-site hospitality operators.\n\nBook your free initial consultation:\n\nhttps://www.accounting-universe.co.uk/hospitality-finance.html?utm_source=linkedin&utm_medium=social&utm_campaign=hospitality_efficiency_review_20261204\n\ninfo@accounting-universe.co.uk\n\n#HospitalityUK #Profitability #HospitalityManagement #BusinessGrowth #FinancialControl",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7534706409788194816",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1319190015a75d52bb323e",
+              "width": 1671,
+              "height": 941,
+              "alt": "Restaurant manager using a tablet; AU hospitality profitability and operational efficiency review."
+            }
+          ]
+        },
+        {
+          "id": "6b1317728375ebce2d7944e4",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-04T19:52:38.518Z",
+          "text": "Don't cut your staff. Cut inefficiency.\n\nIntroducing our Hospitality Profitability & Operational Efficiency Review.\n\nIdentify revenue opportunities, improve productivity, optimise costs and protect margins.\n\nhttps://www.accounting-universe.co.uk/hospitality-finance.html?utm_source=x&utm_medium=social&utm_campaign=hospitality_efficiency_review_20261204\n\n#HospitalityUK",
+          "url": "https://x.com/1968713751999168512/status/2128940560673133022",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b131950ebbb563601f0bd0c",
+              "width": 1671,
+              "height": 941,
+              "alt": "Restaurant manager using a tablet; AU hospitality profitability and operational efficiency review."
             }
           ]
         }
