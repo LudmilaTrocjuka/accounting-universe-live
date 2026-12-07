@@ -125,3 +125,18 @@ test('Fallback discards expired described articles and undated or future retriev
  const result=await collectNews({previous,now:clock,fetcher:async()=>{throw Error('offline');}});
  assert.equal(result.articles.length,0);assert.equal(result.sourceStatus[0].status,'unavailable');
 });
+
+test('API returns short cache for partial collection, no-store on total failure, and 503 without fallback',async()=>{
+ const {createHandler}=require('../api/news');
+ async function request(data,method='GET'){
+  const res={headers:{},setHeader(k,v){this.headers[k]=v;},status(n){this.code=n;return this;},json(v){this.body=v;return this;}};
+  await createHandler(async()=>data,{} )({method},res);return res;
+ }
+ const sources=SOURCES.map(s=>({name:s.name}));
+ let res=await request({sources,liveSources:['BBPA'],articles:[{}]});
+ assert.equal(res.code,200);assert.equal(res.headers['Cache-Control'],'public, s-maxage=300');
+ res=await request({sources,liveSources:[],articles:[{live:false}]});assert.equal(res.code,200);assert.equal(res.headers['Cache-Control'],'no-store');
+ res=await request({sources,liveSources:[],articles:[]});assert.equal(res.code,503);assert.equal(res.headers['Cache-Control'],'no-store');
+ res=await request({sources,liveSources:SOURCES.map(s=>s.name),articles:[{}]});assert.equal(res.code,200);assert.match(res.headers['Cache-Control'],/s-maxage=3600/);
+ res=await request({},'POST');assert.equal(res.code,405);
+});
