@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-04T20:25:00.000Z",
+  "lastCheckedAt": "2026-12-07T13:38:24.188Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -74,7 +74,9 @@
     "6b114c7a0a5253c3b97b670d",
     "6b114c7ca89de4ba5f57039c",
     "6b1317706a4ff8487fad70ee",
-    "6b1317728375ebce2d7944e4"
+    "6b1317728375ebce2d7944e4",
+    "6b132c186a4ff8487fb8b506",
+    "6b132c16eeb274c85c0cffb2"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be"
@@ -1344,6 +1346,51 @@
               "width": 1671,
               "height": 941,
               "alt": "Restaurant manager using a tablet; AU hospitality profitability and operational efficiency review."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vat-registration-pre-registration-vat-recovery",
+      "title": "VAT registration and pre-registration VAT recovery",
+      "summary": "How the effective date of VAT registration affects eligible recovery of VAT on goods and services purchased before registration.",
+      "publishedAt": "2026-12-07T13:37:58.230Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b132c186a4ff8487fb8b506",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-07T13:37:58.230Z",
+          "text": "Registered for VAT?\n\nReclaim eligible VAT paid before your Effective Date of Registration (EDR):\n\n• Up to 4 years for goods\n• Up to 6 months for services\n\nSubject to HMRC conditions.\n\nhttps://www.accounting-universe.co.uk/?utm_source=x&utm_medium=social&utm_campaign=vat_preregistration_20261207\n\n#VAT #HMRC #UKBusiness #VATRegistration #Accounting",
+          "url": "https://x.com/1968713751999168512/status/2129933435414212960",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b132d61326f2aef2c6d5c4f",
+              "width": 1672,
+              "height": 941,
+              "alt": "VAT registration infographic explaining eligible pre-registration VAT recovery."
+            }
+          ]
+        },
+        {
+          "id": "6b132c16eeb274c85c0cffb2",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-07T13:38:24.188Z",
+          "text": "Registered for VAT? Don't overlook the VAT you paid before registration.\n\nYour Effective Date of Registration (EDR) is more than an administrative date. It determines when you must account for VAT and helps establish which pre-registration costs may qualify for VAT recovery.\n\nSubject to HMRC conditions, businesses may reclaim VAT on:\n\n• Goods purchased up to four years before registration, provided they are still held (or incorporated into goods still held) and used for qualifying business activities.\n• Services received up to six months before registration.\n\nImagine a newly VAT-registered restaurant with eligible purchases:\n\n• Kitchen equipment: £20,000 + £4,000 VAT.\n• Furniture: £10,000 + £2,000 VAT.\n• Professional services: £3,000 + £600 VAT.\n\nPotential VAT recovery: £6,600.\n\nValid VAT evidence and eligibility checks are essential. Qualifying amounts should normally be included in the first VAT return.\n\nChoosing an earlier voluntary registration date also requires careful consideration, as it may create additional output VAT liabilities.\n\nAt AU Finance & Advisory, we help businesses review pre-registration expenditure and identify eligible VAT recovery opportunities.\n\nhttps://www.accounting-universe.co.uk/?utm_source=linkedin&utm_medium=social&utm_campaign=vat_preregistration_20261207\n\n#VAT #VATRegistration #UKBusiness #HospitalityUK #Accounting",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7535699232972959744",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b132d24ebbb563601f14d7d",
+              "width": 1672,
+              "height": 941,
+              "alt": "VAT registration infographic explaining eligible pre-registration VAT recovery."
             }
           ]
         }
