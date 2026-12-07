@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'fix/industry-insights-*']
-    paths: ['lib/news.js', 'api/news.js', 'scripts/refresh-news.cjs', 'tests/news.test.cjs', 'tests/fixtures/**', 'script.js', '.github/workflows/news-refresh.yml']
+    paths: ['lib/news.js', 'api/news.js', 'scripts/refresh-news.cjs', 'tests/news.test.cjs', 'tests/fixtures/**', 'data/bbpa-verified.json', 'script.js', '.github/workflows/news-refresh.yml']
 permissions:
   contents: read
 concurrency:

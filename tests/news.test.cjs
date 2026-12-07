@@ -140,3 +140,17 @@ test('API returns short cache for partial collection, no-store on total failure,
  res=await request({sources,liveSources:SOURCES.map(s=>s.name),articles:[{}]});assert.equal(res.code,200);assert.match(res.headers['Cache-Control'],/s-maxage=3600/);
  res=await request({},'POST');assert.equal(res.code,405);
 });
+
+test('Manually verified BBPA article is an expiring fallback, never an automatic success',async()=>{
+ const manualBBPA=require('../data/bbpa-verified.json').articles;
+ const sourceStatus=[{name:'BBPA',lastSuccessAt:'2026-11-20T09:27:24.129Z'}];
+ const fetcher=async()=>{throw Error('HTTP 403');};
+ let result=await collectNews({previous:{sourceStatus},manualBBPA,fetcher,now:Date.parse('2026-12-07T13:40:00Z')});
+ assert.equal(result.articles.length,1);assert.equal(result.articles[0].date,'2026-12-02');assert.equal(result.articles[0].live,false);
+ assert.equal(result.articles[0].verificationMethod,'manual');
+ const bbpa=result.sourceStatus.find(s=>s.name==='BBPA');
+ assert.equal(bbpa.status,'cached');assert.equal(bbpa.lastSuccessAt,sourceStatus[0].lastSuccessAt);
+ assert.equal(bbpa.manualVerifiedAt,'2026-12-07');assert(!result.liveSources.includes('BBPA'));
+ result=await collectNews({previous:result,manualBBPA,fetcher,now:Date.parse('2026-12-14T00:00:00Z')});
+ assert.equal(result.articles.length,0);assert.equal(result.sourceStatus.find(s=>s.name==='BBPA').status,'unavailable');
+});

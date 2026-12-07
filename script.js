@@ -217,7 +217,7 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
         const summary=document.createElement('p');summary.className='insights-summary';
         summary.textContent=item.summary;card.append(summary);
       }
-      if(item.live===false){const saved=document.createElement('p');saved.className='insights-status';saved.textContent='Saved article · Last retrieved '+(item.retrievedAt?day(item.retrievedAt):'date unavailable');card.append(saved);}
+      if(item.live===false){const saved=document.createElement('p');saved.className='insights-status';saved.textContent=(item.verificationMethod==='manual'?'Manually verified article · Checked ':'Saved article · Last retrieved ')+(item.retrievedAt?day(item.retrievedAt):'date unavailable');card.append(saved);}
       card.append(link);grid.append(card);
     });
     if(more)more.hidden=latestBySource.length<=limit;
