@@ -201,37 +201,25 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
       const visual=document.createElement('div');visual.className='insights-visual';
       const photo=document.createElement('img');photo.alt='';photo.loading='lazy';photo.decoding='async';photo.width=640;photo.height=240;
       const topic=(item.title||'').toLowerCase();
-      // Original topic-specific editorial illustrations; no third-party image rights required.
+      // Licensed stock photographs, selected by article subject, not publisher category.
+      const stock=id=>'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=800';
       const themes=[
-        [/identity|verification|passport/,'IDENTITY CHECK','ID'],
-        [/self assessment|tax return/,'SELF ASSESSMENT','FORM'],
-        [/tax news|tax update|tax complexity/,'TAX NEWS','NEWS'],
-        [/adviser|advisor|agent registration|acsp/,'PROFESSIONAL REGISTRATION','ADVICE'],
-        [/budget|business rates|relief/,'BUSINESS RATES','CHART'],
-        [/airline|airways|flight|travel|tourism/,'TRAVEL INDUSTRY','PLANE'],
-        [/payroll|wage|employment|staff/,'PAYROLL','FORM'],
-        [/vat|tax|duty/,'TAX GUIDANCE','FORM'],
-        [/cash flow|forecast|lease|accounting/,'FINANCIAL MANAGEMENT','CHART'],
-        [/pub|beer|hospitality|restaurant/,'HOSPITALITY','HOSP'],
+        [/identity|verification|passport/,[20805604]],
+        [/self assessment|tax return/,[6694492,8962449]],
+        [/tax news|tax update|tax complexity/,[33175669,8296948]],
+        [/adviser|advisor|agent registration|acsp/,[7433848,6964119,7734579]],
+        [/budget|business rates|hospitality|restaurant/,['/images/restaurant-bright.jpg']],
+        [/airline|airways|flight|travel|tourism/,['/images/travel-bright.jpg']],
+        [/pub|beer/,['/images/pub-bar-taps.jpg']],
+        [/payroll|wage|employment|staff/,[8297220,4476378]],
+        [/vat|tax|duty/,[8962448,8297030,33175651]],
+        [/cash flow|forecast|lease|accounting/,['/images/cashflow-forecast.jpg',6962993]]
       ];
-      const theme=themes.find(t=>t[0].test(topic))||[null,item.source.toUpperCase(),'NEWS'];
-      const hash=Array.from(item.url||item.title).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,0);
-      const palette=['#173e58','#24594e','#34466b','#45566b','#315c70','#554a65'];
-      const bg=palette[hash%palette.length];
-      const icons={
-        ID:'<rect x="28" y="35" width="160" height="112" rx="12"/><circle cx="70" cy="75" r="18"/><path d="M43 125 Q70 90 97 125 M110 65h57 M110 85h57 M110 105h38"/><path d="m150 137 15 15 30-35"/>',
-        FORM:'<rect x="48" y="15" width="120" height="155" rx="8"/><path d="M68 45h80 M68 65h80 M68 85h80 M68 105h45 M68 125h45"/><rect x="125" y="105" width="65" height="70" rx="6"/><path d="M140 123h35 M140 142h35 M140 158h35"/>',
-        NEWS:'<rect x="22" y="24" width="170" height="145" rx="6"/><path d="M42 47h130 M42 62h130 M42 130h130 M42 145h130 M110 83h62 M110 99h62 M110 115h62"/><rect x="42" y="80" width="50" height="37"/>',
-        ADVICE:'<circle cx="55" cy="48" r="22"/><circle cx="157" cy="48" r="22"/><path d="M15 130v-25q40-50 80 0v25 M117 130v-25q40-50 80 0v25 M25 145h170"/><rect x="78" y="92" width="55" height="42" rx="4"/>',
-        CHART:'<path d="M25 20v150h175 M45 145l40-48 38 18 58-75 M160 40h21v21"/><rect x="45" y="120" width="20" height="25"/><rect x="90" y="110" width="20" height="35"/><rect x="135" y="90" width="20" height="55"/>',
-        PLANE:'<path d="m15 90 75-15 35-60 18 4-15 58 65 30-4 13-65-13-25 55-14-4 7-56-70 2z"/><path d="M20 175h180"/>',
-        HOSP:'<path d="M25 25v55q0 20 25 20t25-20V25 M50 25v145 M155 25q-35 45-35 80h35v65 M155 25v80"/><circle cx="105" cy="95" r="70" opacity=".3"/>'
-      };
-      const xml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-      const words=String(item.title||'').split(/\s+/);const rows=[];let line='';for(const w of words){if(line.length+w.length>37&&line){rows.push(line);line=w;}else line+=(line?' ':'')+w;}if(line)rows.push(line);
-      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240"><rect width="640" height="240" fill="'+bg+'"/><circle cx="'+(510+hash%80)+'" cy="120" r="150" fill="#ffffff" opacity=".07"/><g transform="translate(420 32) scale(.9)" fill="none" stroke="#e5c58b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+icons[theme[2]]+'</g><text x="24" y="35" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.5" fill="#e5c58b">'+xml(theme[1])+'</text>'+rows.slice(0,5).map((v,i)=>'<text x="24" y="'+(72+i*29)+'" font-family="Arial,sans-serif" font-size="22" font-weight="600" fill="white">'+xml(v)+'</text>').join('')+'<text x="24" y="222" font-family="Arial,sans-serif" font-size="12" fill="#ffffff">'+xml(item.source)+' · AU Industry Insights</text></svg>';
-      photo.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-      photo.alt='Original topic illustration: '+item.title;
+      const pool=(themes.find(t=>t[0].test(topic))||[null,[7734579,8439657,33175651]])[1];
+      const used=new Set([...grid.querySelectorAll('.insights-visual img')].map(img=>img.getAttribute('src')));
+      const chosen=pool.map(p=>typeof p==='number'?stock(p):p).find(p=>!used.has(p));
+      if(chosen)photo.src=chosen;else visual.hidden=true;
+      photo.alt='Thematic stock photograph illustrating '+item.title;
       photo.addEventListener('error',()=>{visual.hidden=true;},{once:true});visual.append(photo);
       const illustration=document.createElement('span');illustration.className='insights-illustration-label';illustration.textContent='Topic illustration';visual.append(illustration);
       card.append(source,visual);
