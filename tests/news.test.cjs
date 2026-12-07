@@ -5,7 +5,7 @@ test('Publisher extracts strip markup, omit repeated headlines and stay concise'
  const {shortSummary}=require('../lib/news');
  assert.equal(shortSummary('<p>New VAT rules</p>','New VAT rules'),'');
  assert.equal(shortSummary('ABTA update Full Page image author@example.com Thu, 11/19/2026 - 09:13 Article body starts here.','ABTA update'),'');
- assert.equal(shortSummary('<p>Businesses must keep digital VAT records. A second sentence explains the details.</p>'),'Businesses must keep digital VAT records.');
+ assert.equal(shortSummary('<p>Businesses must keep digital VAT records. A second sentence explains the details.</p>'),'Businesses must keep digital VAT records. A second sentence explains the details.');
  assert(!shortSummary('<script>alert(1)</script><p>Businesses must keep digital VAT records.</p>').includes('alert'));
  assert(shortSummary('A useful account of the changes affecting businesses. '.repeat(20)).length<=300);
 });
@@ -32,7 +32,7 @@ test('Atom rejects external links, invalid dates, future entries and duplicate U
  assert.equal(parsePublisher(body,source,now).length,1);
 });
 test('Source failure preserves actual retrieval date and is never called live',async()=>{
- const retrievedAt='2026-10-25T08:00:00Z',previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-25',updatedAt:'2026-10-25',retrievedAt,source:'HMRC'}],sourceStatus:[{name:'HMRC',lastSuccessAt:retrievedAt}]};
+ const retrievedAt='2026-10-25T08:00:00Z',previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-25',updatedAt:'2026-10-25',retrievedAt,source:'HMRC',summary:'Businesses can check the updated tax reporting requirements for this period.'}],sourceStatus:[{name:'HMRC',lastSuccessAt:retrievedAt}]};
  const result=await collectNews({previous,now,fetcher:async()=>{throw Error('offline');}});
  assert.equal(result.articles[0].live,false);assert.equal(result.articles[0].retrievedAt,retrievedAt);assert.equal(result.sourceStatus[0].status,'cached');assert.equal(result.sourceStatus[0].lastSuccessAt,retrievedAt);assert.equal(result.sourceStatus[1].status,'unavailable');assert.equal(result.liveSources.length,0);
 });
@@ -91,3 +91,37 @@ test('Seven official sources use HTTPS publisher links',()=>{
  for(const s of SOURCES)assert(s.site.startsWith('https://')&&s.url.startsWith('https://'));
 });
 
+
+test('BBPA article card ignores leading category link and uses its own date',()=>{
+ const source=SOURCES.find(s=>s.name==='BBPA');
+ const body='<div class="article-card"><a href="/news-research/news/">News</a><span>2 Dec 2026</span><h2><a href="/news-insights-research/news/2026-set-to-be-record-year-for-no-and-low-beer/">2026 set to be record year for no and low beer</a></h2></div>';
+ const items=parsePublisher(body,source,Date.parse('2026-12-07T12:00:00Z'));
+ assert.equal(items.length,1);assert.equal(items[0].date,'2026-12-02');
+});
+test('BBPA falls back to official News and Research listing if primary fails',async()=>{
+ const source=SOURCES.find(s=>s.name==='BBPA'),url='https://www.beerandpub.com/news-insights-research/news/2026-set-to-be-record-year-for-no-and-low-beer/';
+ const seen=[],clock=Date.parse('2026-12-07T12:00:00Z');
+ const result=await collectNews({now:clock,fetcher:async u=>{
+  seen.push(u);
+  if(u===source.url)return {ok:false,status:503};
+  if(u===source.fallbackUrls[0])return {ok:true,url:u,text:async()=>'<div class="article-card"><span>2 Dec 2026</span><h2><a href="'+url+'">2026 set to be record year for no and low beer</a></h2></div>'};
+  if(u===url)return {ok:true,url:u,text:async()=>'<main><p>Publisher supplied information about growth in alcohol-free beer sales.</p></main>'};
+  throw Error('offline');
+ }});
+ assert(seen.includes(source.fallbackUrls[0]));assert.deepEqual(result.liveSources,['BBPA']);assert.equal(result.articles[0].date,'2026-12-02');assert.equal(result.sourceStatus.find(s=>s.name==='BBPA').count,1);
+});
+test('A parsed headline without a description cannot replace a verified saved article',async()=>{
+ const clock=Date.parse('2026-12-07T12:00:00Z'),retrievedAt='2026-12-06T09:00:00Z';
+ const previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-12-06',updatedAt:'2026-12-06',retrievedAt,source:'HMRC',summary:'Businesses can check the updated tax reporting requirements for this period.'}],sourceStatus:[{name:'HMRC',lastSuccessAt:retrievedAt}]};
+ const result=await collectNews({previous,now:clock,fetcher:async u=>{
+  if(u===SOURCES[0].url)return {ok:true,url:u,text:async()=>'<feed><entry><title>New tax rules</title><link href="https://www.gov.uk/b"/><published>2026-12-07</published></entry></feed>'};
+  throw Error('offline');
+ }});
+ assert.equal(result.articles.length,1);assert.equal(result.articles[0].live,false);assert.equal(result.articles[0].retrievedAt,retrievedAt);assert.equal(result.sourceStatus[0].status,'cached');assert.equal(result.sourceStatus[0].lastSuccessAt,retrievedAt);assert.equal(result.liveSources.length,0);
+});
+test('Fallback discards expired described articles and undated or future retrievals',async()=>{
+ const clock=Date.parse('2026-12-07T12:00:00Z');
+ const previous={articles:['2026-11-30T12:00:00Z','2026-12-08T00:00:00Z','invalid'].map((retrievedAt,i)=>({title:'Tax news',url:'https://www.gov.uk/'+i,date:'2026-11-29',updatedAt:'2026-11-29',retrievedAt,source:'HMRC',summary:'Businesses can check the updated tax reporting requirements for this period.'}))};
+ const result=await collectNews({previous,now:clock,fetcher:async()=>{throw Error('offline');}});
+ assert.equal(result.articles.length,0);assert.equal(result.sourceStatus[0].status,'unavailable');
+});

@@ -4,8 +4,8 @@ module.exports=async(req,res)=>{
  if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
  try{
   const data=await collectNews({previous:snapshot});
-  res.setHeader('Cache-Control','public, s-maxage=3600, stale-while-revalidate=300');
+  res.setHeader('Cache-Control',data.liveSources.length===0?'no-store':data.liveSources.length<data.sources.length?'public, s-maxage=300':'public, s-maxage=3600, stale-while-revalidate=300');
   res.setHeader('X-Content-Type-Options','nosniff');
-  return res.status(200).json(data);
+  return res.status(data.liveSources.length===0&&data.articles.length===0?503:200).json(data);
  }catch(error){console.error('news_collection_failed',error.name);res.setHeader('Cache-Control','no-store');return res.status(503).json({error:'Publisher updates temporarily unavailable'});}
 };

@@ -256,15 +256,17 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
       }
     }catch(_){
       // Static verified publisher links remain available if live API is down.
-      if (!articles.length) {
+      {
         try {
           const backup=await fetch('/data/news.json',{headers:{Accept:'application/json'},cache:'no-store'});
           if (!backup.ok) throw Error('backup unavailable');
           const saved=await backup.json();
           articles=Array.isArray(saved.articles)?saved.articles:[];
-          show();
         } catch (_) {}
       }
+      const now=Date.now();
+      articles=articles.filter(a=>{const age=now-Date.parse(a.retrievedAt),publicationAge=now-Date.parse(a.updatedAt||a.date);return Number.isFinite(age)&&age>=0&&age<7*86400000&&Number.isFinite(publicationAge)&&publicationAge>=-86400000&&publicationAge<=45*86400000;}).map(a=>({...a,live:false}));
+      show();
       status.textContent=articles.length?'Showing saved original publisher links; live updates are temporarily unavailable.':'News updates are temporarily unavailable. View the official sources below.';
       if(lastChecked)lastChecked.textContent='Latest live publisher check could not be completed; no new verification time is claimed.';
     }

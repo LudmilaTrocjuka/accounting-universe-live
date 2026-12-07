@@ -4,15 +4,37 @@ on:
     - cron: '23 */6 * * *'
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['lib/news.js', 'api/news.js', 'scripts/refresh-news.cjs', '.github/workflows/news-refresh.yml']
+    branches: [main, 'fix/industry-insights-*']
+    paths: ['lib/news.js', 'api/news.js', 'scripts/refresh-news.cjs', 'tests/news.test.cjs', 'tests/fixtures/**', 'script.js', '.github/workflows/news-refresh.yml']
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: official-news-refresh
   cancel-in-progress: false
 jobs:
+  verify:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/news.test.cjs
+      - run: node --check script.js
+      - name: Read-only live publisher check
+        run: |
+          node scripts/refresh-news.cjs --dry-run
+          git diff --exit-code
   refresh:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
