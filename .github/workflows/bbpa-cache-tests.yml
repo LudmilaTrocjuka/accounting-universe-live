@@ -1,0 +1,22 @@
+name: BBPA fallback regression tests
+on:
+  pull_request:
+    paths:
+      - 'lib/news.js'
+      - 'tests/bbpa-cache.test.cjs'
+      - '.github/workflows/bbpa-cache-tests.yml'
+  push:
+    branches:
+      - 'fix/bbpa-cache-retention-20261208'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: node --test tests/bbpa-cache.test.cjs
