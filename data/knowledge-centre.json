@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-11T11:32:39.934Z",
+  "lastCheckedAt": "2026-12-11T17:58:49Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -80,7 +80,9 @@
     "6b1acdd277f57f7ee1e140f8",
     "6b1acdd409500076f035768f",
     "6b1ad0e7debf858b01a7b7b6",
-    "6b1ad0e6b5c6fd31b672a622"
+    "6b1ad0e6b5c6fd31b672a622",
+    "6b1ad0eac5714f8d6e1a1fe9",
+    "6b1ad0e9debf858b01a7b7b9"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be"
@@ -1482,6 +1484,51 @@
             {
               "type": "image",
               "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1adef822be469f314dd260",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self-assessment-llp-members-2025-26",
+      "title": "Self Assessment 2025/26 — Part 3: LLP Members",
+      "summary": "How individual LLP members report their allocated share of taxable partnership profit rather than drawings, and how the partnership and personal tax returns relate.",
+      "publishedAt": "2026-12-11T14:17:23.299Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b1ad0eac5714f8d6e1a1fe9",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-11T15:43:51.437Z",
+          "text": "Self Assessment 2025/26 — Part 3: LLPs\n\nIndividual LLP members normally declare their allocated taxable profit, not drawings. The LLP files a separate partnership return.\n\nDeadline: 31 January 2027.\n\nhttps://www.accounting-universe.co.uk/knowledge-centre.html?utm_source=x&utm_medium=social&utm_campaign=llp_self_assessment_20261212#self-assessment-llp-members-2025-26\n\n#SelfAssessment #LLP #UKTax",
+          "url": "https://x.com/1968713751999168512/status/2131414667389981106",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1adf61fbe1550b19104fa8",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "id": "6b1ad0e9debf858b01a7b7b9",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-11T14:17:23.299Z",
+          "text": "Self Assessment 2025/26 — Part 3: Limited Liability Partnerships (LLPs)\n\nYour share of profit is not necessarily the cash you withdraw.\n\nAn LLP is a separate legal entity, but an LLP carrying on business with a view to profit is normally transparent for tax purposes.\n\nThe nominated member submits the partnership tax return (SA800), showing the partnership's taxable results and each member's allocated share.\n\nIndividual members normally declare their share on their personal Self Assessment return (SA100 with SA104 partnership pages).\n\nFor example, if an LLP has £80,000 of taxable profit allocated equally between two individual members, each normally declares £40,000 — even if each withdraws only £25,000.\n\nCorporate members and members falling within the salaried member rules require different treatment.\n\nThe standard online filing and personal tax payment deadline is 31 January 2027.\n\nAU Finance & Advisory can help coordinate LLP and individual members' tax returns.\n\nBook your free initial consultation:\nhttps://www.accounting-universe.co.uk/?utm_source=linkedin&utm_medium=social&utm_campaign=llp_self_assessment_20261212#contact\n\n#SelfAssessment #LLP #PartnershipTax #UKTax #HMRC",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7537158595692359680",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1adf50b2e8cfd728d1b513",
               "width": 1672,
               "height": 941,
               "alt": ""
