@@ -3,12 +3,5 @@
     "api/news.js": {
       "maxDuration": 30
     }
-  },
-  "redirects": [
-    {
-      "source": "/hospitality-finance.html",
-      "destination": "/#hospitality-profitability-review",
-      "permanent": false
-    }
-  ]
+  }
 }
