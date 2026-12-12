@@ -4,6 +4,8 @@ on:
     paths:
       - 'lib/news.js'
       - 'tests/bbpa-cache.test.cjs'
+      - 'tests/news.test.cjs'
+      - 'tests/fixtures/**'
       - '.github/workflows/bbpa-cache-tests.yml'
   push:
     branches:
@@ -19,4 +21,4 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - run: node --test tests/bbpa-cache.test.cjs
+      - run: node --test tests/news.test.cjs tests/bbpa-cache.test.cjs
