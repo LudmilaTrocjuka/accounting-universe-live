@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-11T17:58:49Z",
+  "lastCheckedAt": "2026-12-13T07:57:39Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -82,7 +82,8 @@
     "6b1ad0e7debf858b01a7b7b6",
     "6b1ad0e6b5c6fd31b672a622",
     "6b1ad0eac5714f8d6e1a1fe9",
-    "6b1ad0e9debf858b01a7b7b9"
+    "6b1ad0e9debf858b01a7b7b9",
+    "6b1da067dc8c1eba03063fc8"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be"
@@ -1534,6 +1535,25 @@
               "alt": ""
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "financial-reporting-project-support",
+      "title": "Financial Reporting: project support",
+      "summary": "AU Finance & Advisory offers financial reporting support for projects.",
+      "publishedAt": "2026-12-12T19:26:48.188Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b1da067dc8c1eba03063fc8",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-12T19:26:48.188Z",
+          "text": "Looking for Financial Reporting help on a project? Check out our services at AU Finance & Advisory. Know someone who could benefit? Share this or tag someone you know!",
+          "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537598851709296641",
+          "thread": [],
+          "assets": []
         }
       ]
     }
