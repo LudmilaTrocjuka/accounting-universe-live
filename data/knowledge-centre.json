@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-13T07:57:39Z",
+  "lastCheckedAt": "2026-12-13T17:49:37.784Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -83,10 +83,12 @@
     "6b1ad0e6b5c6fd31b672a622",
     "6b1ad0eac5714f8d6e1a1fe9",
     "6b1ad0e9debf858b01a7b7b9",
-    "6b1da067dc8c1eba03063fc8"
+    "6b1da067dc8c1eba03063fc8",
+    "6b1edab1bee0e9daaef5a89e"
   ],
   "excludedPostIds": [
-    "6ae604ee30d4e6cba295b4be"
+    "6ae604ee30d4e6cba295b4be",
+    "6b1ed15fea027c08c197e45f"
   ],
   "entries": [
     {
@@ -1540,8 +1542,8 @@
     },
     {
       "id": "financial-reporting-project-support",
-      "title": "Financial Reporting: project support",
-      "summary": "AU Finance & Advisory offers financial reporting support for projects.",
+      "title": "Professional Accounting & Financial Management Support",
+      "summary": "Specialist accounting, financial reporting, management accounts, financial control and business advisory services for the UK hospitality and travel industries.",
       "publishedAt": "2026-12-12T19:26:48.188Z",
       "guideUrl": null,
       "posts": [
@@ -1550,9 +1552,26 @@
           "status": "sent",
           "service": "linkedin",
           "sentAt": "2026-12-12T19:26:48.188Z",
-          "text": "Looking for Financial Reporting help on a project? Check out our services at AU Finance & Advisory. Know someone who could benefit? Share this or tag someone you know!",
+          "text": "Looking for professional accounting and financial management support for your business?\n\nAU Finance & Advisory provides specialist services to the UK hospitality and travel industries:\n• Accounting\n• Financial reporting\n• Management accounts\n• Financial control\n• Business advisory\n\nFinancial clarity. Business confidence.\n\nBook your free consultation:\nhttps://lnkd.in/dmCwFDez\ninfo@accounting-universe.co.uk",
           "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537598851709296641",
           "thread": [],
+          "assets": []
+        },
+        {
+          "id": "6b1edab1bee0e9daaef5a89e",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-13T17:49:37.784Z",
+          "text": "Looking for professional accounting and financial management support?\n\nAU Finance & Advisory provides specialist services to the UK hospitality and travel industries:\n• Accounting\n• Financial reporting\n• Management accounts\n• Financial control\n• Business advisory",
+          "url": "https://x.com/1968713751999168512/status/2132171094110941400",
+          "thread": [
+            {
+              "text": "Looking for professional accounting and financial management support?\n\nAU Finance & Advisory provides specialist services to the UK hospitality and travel industries:\n• Accounting\n• Financial reporting\n• Management accounts\n• Financial control\n• Business advisory"
+            },
+            {
+              "text": "Financial clarity. Business confidence.\n\nBook your free consultation:\nhttps://www.accounting-universe.co.uk/?utm_source=x&utm_medium=social&utm_campaign=au_services_20261213\ninfo@accounting-universe.co.uk"
+            }
+          ],
           "assets": []
         }
       ]
