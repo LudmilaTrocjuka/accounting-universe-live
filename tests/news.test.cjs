@@ -7,7 +7,8 @@ test('Publisher extracts strip markup, omit repeated headlines and stay concise'
  assert.equal(shortSummary('ABTA update Full Page image author@example.com Thu, 11/19/2026 - 09:13 Article body starts here.','ABTA update'),'');
  assert.equal(shortSummary('<p>Businesses must keep digital VAT records. A second sentence explains the details.</p>'),'Businesses must keep digital VAT records.');
  assert(!shortSummary('<script>alert(1)</script><p>Businesses must keep digital VAT records.</p>').includes('alert'));
- assert(shortSummary('A useful account of the changes affecting businesses. '.repeat(20)).length<=300);
+ assert.equal(shortSummary('A useful account of the changes affecting businesses. '.repeat(20)),'A useful account of the changes affecting businesses.');
+ assert(shortSummary('A substantive publisher extract '+('about business reporting requirements '.repeat(20))+'.').length<=300);
 });
 test('Missing extract uses original article metadata and survives publisher failure',async()=>{
  const {addArticleSummaries}=require('../lib/news');
@@ -32,11 +33,19 @@ test('Atom rejects external links, invalid dates, future entries and duplicate U
  assert.equal(parsePublisher(body,source,now).length,1);
 });
 test('Source failure preserves actual retrieval date and is never called live',async()=>{
- const retrievedAt='2026-10-25T08:00:00Z',previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-25',updatedAt:'2026-10-25',retrievedAt,source:'HMRC'}],sourceStatus:[{name:'HMRC',lastSuccessAt:retrievedAt}]};
+ const retrievedAt='2026-10-25T08:00:00Z',summary='Businesses must keep accurate digital records for tax reporting.',previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-25',updatedAt:'2026-10-25',retrievedAt,source:'HMRC',summary:summary+' A second sentence is not needed.'}],sourceStatus:[{name:'HMRC',lastSuccessAt:retrievedAt}]};
  const result=await collectNews({previous,now,fetcher:async()=>{throw Error('offline');}});
+ assert.equal(result.articles.length,1);assert.equal(result.articles[0].summary,summary);
+ assert.equal(result.articles[0].date,'2026-10-25');assert.equal(result.articles[0].updatedAt,'2026-10-25');
  assert.equal(result.articles[0].live,false);assert.equal(result.articles[0].retrievedAt,retrievedAt);assert.equal(result.sourceStatus[0].status,'cached');assert.equal(result.sourceStatus[0].lastSuccessAt,retrievedAt);assert.equal(result.sourceStatus[1].status,'unavailable');assert.equal(result.liveSources.length,0);
 });
 
+
+test('Cached headline without a verified description is not published',async()=>{
+ const previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-25',updatedAt:'2026-10-25',retrievedAt:'2026-10-25T08:00:00Z',source:'HMRC'}]};
+ const result=await collectNews({previous,now,fetcher:async()=>{throw Error('offline');}});
+ assert.equal(result.articles.length,0);
+});
 
 test('BBPA current article cards with dates are recognised',()=>{
  const source=SOURCES.find(s=>s.name==='BBPA');
@@ -75,7 +84,7 @@ test('ACCA listing recognises dated professional updates',()=>{
  assert.equal(items[0].source,'ACCA');
 });
 test('Cached publisher news older than seven days is removed',async()=>{
- const previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-01',updatedAt:'2026-10-01',retrievedAt:'2026-10-01T00:00:00Z',source:'HMRC'}]};
+ const previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-01',updatedAt:'2026-10-01',retrievedAt:'2026-10-01T00:00:00Z',source:'HMRC',summary:'Businesses must keep accurate digital records for tax reporting.'}]};
  const result=await collectNews({previous,now:Date.parse('2026-11-09T12:00:00Z'),fetcher:async()=>{throw Error('offline');}});
  assert.equal(result.articles.length,0);
 });
