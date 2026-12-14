@@ -74,18 +74,6 @@
       "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
     {
-      "title": "Digital reporting for Lifetime ISAs",
-      "url": "https://www.gov.uk/guidance/digital-reporting-for-lifetime-isas",
-      "date": "2026-11-30",
-      "dateKind": "updated",
-      "updatedAt": "2026-11-30",
-      "source": "HMRC",
-      "category": "uk-business",
-      "summary": "Find out the software requirements for reporting Lifetime ISA payments, transfers and withdrawals to HMRC.",
-      "live": true,
-      "retrievedAt": "2026-12-01T06:53:13.096Z"
-    },
-    {
       "title": "How vaping duty stamps work",
       "url": "https://www.gov.uk/guidance/how-vaping-duty-stamps-work",
       "date": "2026-11-30",
@@ -142,18 +130,6 @@
       "source": "ACCA",
       "category": "uk-business",
       "summary": "Our checklist provides a practical assessment of your firm’s compliance",
-      "live": true,
-      "retrievedAt": "2026-12-01T06:53:13.096Z"
-    },
-    {
-      "title": "Budget 2026: large-scale disappointment. ACCA’s survey of members delivered some revealing insights",
-      "url": "https://www.accaglobal.com/gb/en/technical-activities/uk-tech/in-practice-ezine-archive/In-Practice-archive-2026/November-December/Budget-2026-large-scale-disappointment.html?cq_ck=1795511406864",
-      "date": "2026-11-26",
-      "dateKind": "published",
-      "updatedAt": "2026-11-26",
-      "source": "ACCA",
-      "category": "uk-business",
-      "summary": "ACCA’s member survey highlights dissatisfaction with the Budget, particularly employment costs and regulatory burdens. Almost half of respondents reported reduced investment expectations.",
       "live": true,
       "retrievedAt": "2026-12-01T06:53:13.096Z"
     },
@@ -603,7 +579,7 @@
       "status": "ok",
       "checkedAt": "2026-12-01T06:53:13.096Z",
       "lastSuccessAt": "2026-12-01T06:53:13.096Z",
-      "count": 8
+      "count": 7
     },
     {
       "name": "Companies House",
@@ -617,7 +593,7 @@
       "status": "ok",
       "checkedAt": "2026-12-01T06:53:13.096Z",
       "lastSuccessAt": "2026-12-01T06:53:13.096Z",
-      "count": 8
+      "count": 7
     },
     {
       "name": "ICAEW",
@@ -631,7 +607,7 @@
       "status": "ok",
       "checkedAt": "2026-12-01T06:53:13.096Z",
       "lastSuccessAt": "2026-12-01T06:53:13.096Z",
-      "count": 8
+      "count": 7
     },
     {
       "name": "BBPA",
@@ -645,7 +621,7 @@
       "status": "ok",
       "checkedAt": "2026-12-01T06:53:13.096Z",
       "lastSuccessAt": "2026-12-01T06:53:13.096Z",
-      "count": 8
+      "count": 6
     }
   ],
   "liveSources": [
