@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-13T17:49:37.784Z",
+  "lastCheckedAt": "2026-12-14T08:32:04.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -84,7 +84,8 @@
     "6b1ad0eac5714f8d6e1a1fe9",
     "6b1ad0e9debf858b01a7b7b9",
     "6b1da067dc8c1eba03063fc8",
-    "6b1edab1bee0e9daaef5a89e"
+    "6b1edab1bee0e9daaef5a89e",
+    "6b1f24d45f81751efe357521"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -1573,6 +1574,24 @@
             }
           ],
           "assets": []
+        },
+        {
+          "id": "6b1f24d45f81751efe357521",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-13T23:05:58.157Z",
+          "text": "Financial clarity. Business confidence.\n\nBook your free consultation:\nhttps://www.accounting-universe.co.uk/?utm_source=x&utm_medium=social&utm_campaign=au_services_20261213\ninfo@accounting-universe.co.uk",
+          "url": "https://x.com/1968713751999168512/status/2132250704244883834",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-hospitality-finance-advisory.png",
+              "width": 1672,
+              "height": 941,
+              "alt": "AU Finance & Advisory banner with a blue-and-gold circular logo, a British hotel and restaurant, and an invitation to book a free 30-minute initial consultation."
+            }
+          ]
         }
       ]
     }
