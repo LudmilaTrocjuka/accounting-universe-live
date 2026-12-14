@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-14T08:32:04.000Z",
+  "lastCheckedAt": "2026-12-14T14:56:25.636Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -85,7 +85,9 @@
     "6b1ad0e9debf858b01a7b7b9",
     "6b1da067dc8c1eba03063fc8",
     "6b1edab1bee0e9daaef5a89e",
-    "6b1f24d45f81751efe357521"
+    "6b1f24d45f81751efe357521",
+    "6b1fdc8782e66d9765de6576",
+    "6b1fdc8982e66d9765de6581"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -99,7 +101,9 @@
     "6aebf7c3ff03f6944a1f893a",
     "6aebf7c101b5398f87a808cf",
     "6ae0a4d355e456f4b3c5b6ce",
-    "6ae0a4c5c8df6b6a012117dc"
+    "6ae0a4c5c8df6b6a012117dc",
+    "6b1fd86f48491a1b49a667b5",
+    "6b1fd872799ad0f88f33fdcd"
   ],
   "entries": [
     {
@@ -1439,6 +1443,51 @@
               "width": 1536,
               "height": 1024,
               "alt": "AU Finance & Advisory circular logo, specialist accounting and business advisory services for UK pubs and restaurants, and a free 30-minute initial consultation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "making-tax-digital-april-2027-readiness",
+      "title": "Making Tax Digital for Income Tax: are you ready for April 2027?",
+      "summary": "How the £30,000 qualifying income threshold for 2025/26 determines whether digital records and quarterly HMRC updates are generally required from 6 April 2027.",
+      "publishedAt": "2026-12-14T12:16:28.760Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b1fdc8782e66d9765de6576",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-14T12:16:28.760Z",
+          "text": "Making Tax Digital for Income Tax: are you ready for April 2027?\n\nIf your combined gross income from self-employment and property exceeded £30,000 in 2025/26, you will generally need to use Making Tax Digital from 6 April 2027, unless an exemption applies.\n\nTwo important points:\n\n1. The threshold is based on income before expenses, not profit.\n2. You will need to keep digital records using compatible software and submit quarterly updates to HMRC.\n\nCheck your qualifying income when preparing your 2025/26 tax return. Getting your software and records ready in January is far easier than leaving it until the last week of March.\n\nNot sure whether Making Tax Digital applies to you? Contact us and we will help you check.\n\nhttps://www.accounting-universe.co.uk/\n\n#MakingTaxDigital #MTD #HMRC #UKAccounting",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7538215331908055040",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1fddeeac3d6597a85efe60",
+              "width": 1672,
+              "height": 941,
+              "alt": "AU Making Tax Digital for Income Tax: 6 April 2027, over £30,000 combined gross self-employment and property income, digital records, quarterly updates and Contact us."
+            }
+          ]
+        },
+        {
+          "id": "6b1fdc8982e66d9765de6581",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-14T12:17:18.121Z",
+          "text": "Making Tax Digital from 6 April 2027?\n\nIf your 2025/26 gross self-employment and property income exceeded £30,000, you generally need digital records and quarterly HMRC updates, unless exempt.\n\nNot sure? Contact us.\nhttps://www.accounting-universe.co.uk/ #MTD",
+          "url": "https://x.com/1968713751999168512/status/2132449849714905386",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b1fde38d60484284ce28e80",
+              "width": 1672,
+              "height": 941,
+              "alt": "AU Making Tax Digital for Income Tax: 6 April 2027, over £30,000 combined gross self-employment and property income, digital records, quarterly updates and Contact us."
             }
           ]
         }
