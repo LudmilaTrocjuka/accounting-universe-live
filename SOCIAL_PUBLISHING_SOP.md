@@ -5,6 +5,7 @@ Effective 16 November 2026. Applies to Buffer publishing on LinkedIn (AU Finance
 NEVER publish, schedule or replace an AU social post without the user's explicit approval of the FINAL text, FINAL image OR video and destination URL. Approval of a concept or older version is not permission to swap attachments later. Prepare a complete post package and conduct QA before requesting approval. If user explicitly approves publishing, post promptly but do not report success until status is verified.
 
 ## 1. Editorial accuracy
+- CONTENT WITHDRAWAL (authorised 14 December 2026): exclude investment preparation, investment advice, refinancing, financing, lender readiness and related funding offers or mentions from AU public marketing. Check text, headlines, hashtags, ALT text, images/video and landing pages. Keep the existing company name and approved logo; continue to describe accounting, bookkeeping, tax compliance, payroll, management reporting and operational business support accurately. Do not restore withdrawn website content through a later social-to-website sync.
 - Find a genuinely current, relevant UK accounting/finance/business development topic; check recent AU publishing history and avoid duplication.
 - Verify material facts, laws, scope, applicability and dates against official sources. Avoid unsupported claims.
 - Write clear, natural British English. LinkedIn: substantive, engaging, readable and specific, with a client-relevant takeaway. X: concise, well under the platform character limit after URL treatment, one or two relevant hashtags.

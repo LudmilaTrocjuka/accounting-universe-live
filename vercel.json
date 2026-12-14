@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/business-plans-investment-preparation.html",
+      "destination": "/business-planning.html",
+      "permanent": true
+    },
+    {
+      "source": "/business-refinancing-lender-readiness.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/news.js": {
       "maxDuration": 30

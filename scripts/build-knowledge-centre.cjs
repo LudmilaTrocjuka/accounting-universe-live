@@ -1,12 +1,14 @@
 const fs=require('node:fs');
 const path=require('node:path');
+const {hasWithdrawnPublicTopic}=require('../lib/public-content-policy.cjs');
 const root=path.resolve(__dirname,'..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/knowledge-centre.json'),'utf8'));
 let home=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=s=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date(s));
 const safeUrl=s=>{try{const u=new URL(s,'https://www.accounting-universe.co.uk');return u.protocol==='https:'?u.href:null;}catch{return null;}};
-const entries=[...data.entries].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
+const excludedPostIds=new Set(data.excludedPostIds||[]);
+const entries=data.entries.filter(e=>!e.posts.some(p=>excludedPostIds.has(p.id))&&!hasWithdrawnPublicTopic(e)).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
 if(new Set(entries.map(e=>e.id)).size!==entries.length)throw Error('Duplicate knowledge entry IDs');
 for(const e of entries){if(!/^[a-z0-9-]+$/.test(e.id)||!e.title||!e.summary||!Number.isFinite(Date.parse(e.publishedAt)))throw Error('Invalid entry');for(const p of e.posts){if(p.status!=='sent'||!safeUrl(p.url))throw Error('Only verified sent social posts are allowed');}}
 const latestPosts=e=>{const result=[];for(const service of ['linkedin','twitter']){const p=e.posts.filter(p=>p.service===service).sort((a,b)=>b.sentAt.localeCompare(a.sentAt))[0];if(p)result.push(p);}return result;};
