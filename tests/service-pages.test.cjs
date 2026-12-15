@@ -11,7 +11,7 @@ test('All second-level services and packages are linked from the homepage and si
 });
 test('Package starting prices match the homepage, detail pages and package finder',()=>{
  const home=read('index.html'), finder=read('script.js');
- for(const [tier,price] of [['Starter','175'],['Standard','375'],['Premium','625']]){
+ for(const [tier,price] of [['Starter','195'],['Standard','395'],['Premium','695']]){
   assert.ok(home.includes('From £'+price+'<span>/mo</span>'),tier+' homepage price');
   assert.ok(read('accounting-'+tier.toLowerCase()+'.html').includes('From £'+price+' per month, excluding VAT.'),tier+' detail price');
   assert.ok(finder.includes(tier+' — from £'+price+'/month + VAT'),tier+' finder price');

@@ -109,9 +109,9 @@ if (finder) {
   const enquire = document.getElementById('finder-enquire');
   let currentTier = null;
   const options = {
-    starter: { title: 'Starter — from £175/month + VAT', reason: 'For straightforward records and up to 50 transactions per month. We will confirm your software, account count and any extra services when we quote.' },
-    standard: { title: 'Standard — from £375/month + VAT', reason: 'For growing businesses, 51–200 monthly transactions, or businesses requiring regular VAT and management reporting subject to agreed scope.' },
-    premium: { title: 'Premium — from £625/month + VAT', reason: 'For more than 200 transactions or specialist, multi-currency or management-accounting requirements. The volume, services and final monthly fee are agreed individually.' }
+    starter: { title: 'Starter — from £195/month + VAT', reason: 'For straightforward records and up to 50 transactions per month. We will confirm your software, account count and any extra services when we quote.' },
+    standard: { title: 'Standard — from £395/month + VAT', reason: 'For growing businesses, 51–200 monthly transactions, or businesses requiring regular VAT and management reporting subject to agreed scope.' },
+    premium: { title: 'Premium — from £695/month + VAT', reason: 'For more than 200 transactions or specialist, multi-currency or management-accounting requirements. The volume, services and final monthly fee are agreed individually.' }
   };
   check.addEventListener('click', () => {
     const missing = [industry, transactions, needs].find(field => !field.value);
