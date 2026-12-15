@@ -1351,3 +1351,34 @@ main#main .fees-options article {
 #insights .insights-filter.active { background:#267D55; border-color:#267D55; color:#fff; }
 @media(max-width:1000px){#insights .insights-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:640px){#insights .insights-grid{grid-template-columns:1fr;}#insights .insights-visual img{height:170px;}}
+
+/* Pricing comparison, additional and specialist service fees (15 December 2026) */
+#pricing .pricing-detail { margin-top: 2.5rem; }
+#pricing .pricing-detail > h3 { margin-bottom: .65rem; }
+#pricing .pricing-table-wrap { overflow-x: auto; border: 1px solid #a7b9ad; border-radius: .75rem; background: #fff; max-width: 100%; }
+#pricing .pricing-table { width: 100%; min-width: 630px; border-collapse: collapse; color: #26382f; font-size: .95rem; line-height: 1.4; }
+#pricing .pricing-table th, #pricing .pricing-table td { padding: .8rem 1rem; text-align: center; border-bottom: 1px solid #dce5de; vertical-align: middle; }
+#pricing .pricing-table th:first-child { text-align: left; width: 40%; }
+#pricing .pricing-table thead th { background: #16472f; color: #fff; font-weight: 700; }
+#pricing .pricing-table tbody th { font-weight: 500; }
+#pricing .pricing-table tbody tr:nth-child(even) { background: #f3f8f4; }
+#pricing .pricing-table tbody tr:last-child > * { border-bottom: 0; }
+#pricing .pricing-table tbody .included { color: #17613c; font-weight: 700; }
+#pricing .pricing-table tbody .not-included { color: #66776c; }
+#pricing .pricing-table.specialist-price-table { min-width: 0; }
+#pricing .specialist-price-table th:first-child { width: 60%; }
+#pricing .specialist-price-table td { text-align: left; }
+#pricing .specialist-price-table thead th:last-child { text-align: left; }
+#pricing .pricing-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+#pricing .pricing-extras { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+#pricing .pricing-extra { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid #a7b9ad; border-radius: .75rem; background: #fff; color: #26382f; }
+#pricing .pricing-extra h4 { font-size: 1.1rem; line-height: 1.3; margin: 0 0 .65rem; }
+#pricing .pricing-extra p { margin: 0 0 .75rem; }
+#pricing .pricing-extra .extra-rate { margin: auto 0 0; font-weight: 700; color: #16472f; padding-top: .5rem; }
+#pricing .pricing-terms ul { padding-left: 1.4rem; }
+#pricing .pricing-terms li { margin-bottom: .45rem; }
+#pricing .pricing-final-cta { text-align: center; padding: 1.5rem; margin-top: 1.5rem; background: #f3f8f4; border: 1px solid #a7b9ad; border-radius: .75rem; }
+#pricing .pricing-final-cta h3 { margin-bottom: .5rem; }
+#pricing .pricing-final-cta p { margin-bottom: 1rem; }
+@media (max-width: 900px) { #pricing .pricing-extras { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) { #pricing .pricing-extras { grid-template-columns: 1fr; } #pricing .pricing-table th,#pricing .pricing-table td { padding: .65rem .6rem; } #pricing .pricing-table { font-size: .87rem; } #pricing .pricing-table.specialist-price-table { min-width: 0; } }
