@@ -9,9 +9,13 @@ test('All second-level services and packages are linked from the homepage and si
  const home=read('index.html'), sitemap=read('sitemap.xml');
  for(const r of routes){const html=read(r);assert.ok(home.includes('href="/'+r+'"'),r+' homepage link');assert.ok(sitemap.includes('https://www.accounting-universe.co.uk/'+r+'</loc>'),r+' sitemap');assert.match(html,/<html lang="en-GB"/);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,r+' H1');assert.ok(html.includes('rel="canonical" href="https://www.accounting-universe.co.uk/'+r+'"'),r+' canonical');assert.match(html,/accountinguniverselimited\.zohobookings\.eu/);assert.doesNotMatch(html,/href=["'][^"']+\.(?:pptx?|pdf|xlsx?)(?:["'?#])/i,r+' no document downloads');}
 });
-test('Existing package starting prices are preserved and hospitality route is accessible',()=>{
- const home=read('index.html');
- for(const price of ['125','245','445'])assert.ok(home.includes('From £'+price+'<span>/mo</span>'));
+test('Package starting prices match the homepage, detail pages and package finder',()=>{
+ const home=read('index.html'), finder=read('script.js');
+ for(const [tier,price] of [['Starter','195'],['Standard','395'],['Premium','695']]){
+  assert.ok(home.includes('From £'+price+'<span>/mo</span>'),tier+' homepage price');
+  assert.ok(read('accounting-'+tier.toLowerCase()+'.html').includes('From £'+price+' per month, excluding VAT.'),tier+' detail price');
+  assert.ok(finder.includes(tier+' — from £'+price+'/month + VAT'),tier+' finder price');
+ }
  const config=JSON.parse(read('vercel.json'));assert.ok(!(config.redirects||[]).some(r=>r.source==='/hospitality-finance.html'));
 });
 test('Hospitality industry navigation and advisory card lead to different pages',()=>{const h=read('index.html');const card=h.match(/<article class="advisory-card">\s*<span class="advisory-index">01 · HOSPITALITY<\/span>[\s\S]*?<\/article>/)[0];assert.ok(card.includes('href="/hospitality-financial-management-control.html"'));assert.ok(h.includes('<li><a href="hospitality-finance.html">Hospitality</a>'));const service=read('hospitality-financial-management-control.html');assert.ok(service.includes('<h1>Hospitality Financial Management &amp; Control</h1>'));assert.doesNotMatch(service,/<h[123][^>]*>[^<]*Tronc/i);});
