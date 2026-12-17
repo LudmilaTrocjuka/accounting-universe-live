@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-15T07:56:57.378Z",
+  "lastCheckedAt": "2026-12-17T18:05:00.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -89,7 +89,12 @@
     "6b1fdc8782e66d9765de6576",
     "6b1fdc8982e66d9765de6581",
     "6b2043aebe2b8b6287bebeaa",
-    "6b2043aebe2b8b6287bebea9"
+    "6b2043aebe2b8b6287bebea9",
+    "6b23cb6f4e080d0247791340",
+    "6b23c4110cb356db2bc13bee",
+    "6b23c4105c420610f2d9b8ad",
+    "6b23c1c57003560018774e1d",
+    "6b23c1b7918b6a14d147418e"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -1521,6 +1526,105 @@
           "url": "https://www.linkedin.com/feed/update/urn:li:share:7537968230443679745",
           "thread": [],
           "assets": []
+        }
+      ]
+    },
+    {
+      "id": "pub-profit-per-pint-christmas-2026",
+      "title": "£5 a pint. Just 12p in profit. Where does the rest go?",
+      "summary": "A practical stock check for pubs to compare draught beer used during a busy Christmas shift with sales recorded on the till.",
+      "publishedAt": "2026-12-17T11:04:38.442Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b23cb6f4e080d0247791340",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-17T11:45:53.162Z",
+          "text": "£5 a pint. Just 12p in profit.\n\nBBPA forecasts over 16 million pints tomorrow and around 19 million on Christmas Eve.\n\nWith margins this tight, how much are spillages, stock losses and unrecorded sales costing your pub?\n\nhttps://www.beerandpub.com/\n#UKPubs #Hospitality",
+          "url": "https://x.com/1968713751999168512/status/2133529107224793384",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-bbpa-christmas-pint-2026.png?v=bbpa2",
+              "width": 1672,
+              "height": 941,
+              "alt": "A pint of beer on a festive pub bar. £5 a pint. Just 12p in profit. Source: British Beer & Pub Association (BBPA)."
+            }
+          ]
+        },
+        {
+          "id": "6b23c4110cb356db2bc13bee",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-17T11:26:37.994Z",
+          "text": "£5 a pint. Just 12p in profit. Where does the rest go?\n\nAccording to the British Beer & Pub Association (BBPA), the average pub makes just 12p in profit on a £5 pint.\n\nWith Christmas just around the corner, UK pubs are expected to serve:\n\n🍺 Over 16 million pints on Friday, 18 December\n🍺 Around 19 million pints on Christmas Eve\n\nWith such tight margins, even small operational losses can have a significant impact on profitability.\n\nHere’s a practical check for Saturday morning.\n\nChoose one of your best-selling draught lagers and compare the volume used during Friday’s trading with the pints and half-pints recorded on your till.\n\nAllow for line cleaning, spillages and any complimentary drinks that were not recorded.\n\nCan you explain the difference?\n\nNow imagine that difference across every product, every trading day and every venue you operate.\n\nHow much could it be costing your business annually?\n\nAt AU Finance & Advisory, our Hospitality Profitability & Operational Efficiency Review helps hospitality businesses identify stock losses, assess operating costs and uncover opportunities to improve profitability.\n\nWe wish all our hospitality clients and colleagues a busy, successful and profitable festive season!\n\n📩 info@accounting-universe.co.uk\n🌐 www.accounting-universe.co.uk\n\nSource: British Beer & Pub Association (BBPA)\nhttps://www.beerandpub.com/\n\n#UKHospitality #PubIndustry #Profitability #StockControl #HospitalityAccounting #FinancialManagement",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7539289951335686144",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b23c6a32134fcc028594f38",
+              "width": 1672,
+              "height": 941,
+              "alt": "A pint of beer on a festive pub bar. £5 a pint. Just 12p in profit. Source: British Beer & Pub Association (BBPA)."
+            }
+          ]
+        },
+        {
+          "id": "6b23c4105c420610f2d9b8ad",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-17T11:34:21.727Z",
+          "text": "£5 a pint. Just 12p in profit.\n\nBBPA forecasts over 16 million pints tomorrow and around 19 million on Christmas Eve.\n\nWith margins this tight, how much are spillages, stock losses and unrecorded sales costing your pub?\n\nhttps://www.beerandpub.com/\n#UKPubs #Hospitality",
+          "url": "https://x.com/1968713751999168512/status/2133526207144558911",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://buffer-media-uploads.s3.amazonaws.com/6adb9976a35a024926063dd9/6b23c7451bd2259e1fa17eea",
+              "width": 1672,
+              "height": 941,
+              "alt": "A pint of beer on a festive pub bar. £5 a pint. Just 12p in profit. Source: British Beer & Pub Association (BBPA)."
+            }
+          ]
+        },
+        {
+          "id": "6b23c1c57003560018774e1d",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-17T11:04:38.442Z",
+          "text": "£5 a pint. Just 12p in profit.\n\nBBPA forecasts over 16 million pints tomorrow and around 19 million on Christmas Eve.\n\nWith margins this tight, how much are spillages, stock losses and unrecorded sales costing your pub?\n\nhttps://www.beerandpub.com/\n#UKPubs #Hospitality",
+          "url": "https://x.com/1968713751999168512/status/2133518726934786092",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-bbpa-christmas-pint-2026.png",
+              "width": 1672,
+              "height": 941,
+              "alt": "A pint of beer on a festive pub bar. £5 a pint. Just 12p in profit. Source: British Beer & Pub Association (BBPA)."
+            }
+          ]
+        },
+        {
+          "id": "6b23c1b7918b6a14d147418e",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-17T11:04:46.254Z",
+          "text": "£5 a pint. Just 12p in profit. Where does the rest go?\n\nAccording to the British Beer & Pub Association (BBPA), the average pub makes just 12p in profit on a £5 pint.\n\nWith Christmas just around the corner, UK pubs are expected to serve:\n\n🍺 Over 16 million pints on Friday, 18 December\n🍺 Around 19 million pints on Christmas Eve\n\nWith such tight margins, even small operational losses can have a significant impact on profitability.\n\nHere’s a practical check for Saturday morning.\n\nChoose one of your best-selling draught lagers and compare the volume used during Friday’s trading with the pints and half-pints recorded on your till.\n\nAllow for line cleaning, spillages and any complimentary drinks that were not recorded.\n\nCan you explain the difference?\n\nNow imagine that difference across every product, every trading day and every venue you operate.\n\nHow much could it be costing your business annually?\n\nAt AU Finance & Advisory, our Hospitality Profitability & Operational Efficiency Review helps hospitality businesses identify stock losses, assess operating costs and uncover opportunities to improve profitability.\n\nWe wish all our hospitality clients and colleagues a busy, successful and profitable festive season!\n\n📩 info@accounting-universe.co.uk\n🌐 www.accounting-universe.co.uk\n\nSource: British Beer & Pub Association (BBPA)\nhttps://www.beerandpub.com/\n\n#UKHospitality #PubIndustry #Profitability #StockControl #HospitalityAccounting #FinancialManagement",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7539284449004421121",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-bbpa-christmas-pint-2026.png",
+              "width": 1672,
+              "height": 941,
+              "alt": "A pint of beer on a festive pub bar. £5 a pint. Just 12p in profit. Source: British Beer & Pub Association (BBPA)."
+            }
+          ]
         }
       ]
     }
