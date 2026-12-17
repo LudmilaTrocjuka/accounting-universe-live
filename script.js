@@ -175,11 +175,88 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
   let articles=[],filter='all',limit=7,busy=false;
   const labels={hospitality:'Hospitality',pubs:'Pubs & Bars',travel:'Travel',ecommerce:'E-commerce','uk-business':'UK Tax & Business'};
   const day=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'}).format(new Date(value));
+  // Reviewed stories stay visible even when a publisher feed is unavailable.
+  const highlights = [
+    {
+      "source": "BBPA",
+      "category": "pubs",
+      "date": "2026-12-17",
+      "title": "BBPA forecasts 19 million pints on Christmas Eve",
+      "summary": "The BBPA expects UK pubs to serve more than 16 million pints on 18 December and estimates that the average pub keeps just 12p in profit on a £5 pint.",
+      "url": "https://www.itv.com/news/2026-12-16/pubs-braced-for-busiest-day-of-year-on-christmas-eve",
+      "via": "ITV News"
+    },
+    {
+      "source": "ICAEW",
+      "category": "uk-business",
+      "date": "2026-12-16",
+      "title": "Tax news in brief: Christmas helpline hours",
+      "summary": "ICAEW sets out when businesses can reach HMRC over Christmas and New Year so they can plan calls ahead of filing deadlines.",
+      "url": "https://www.icaew.com/insights/tax-news/2026/dec-2026/tax-news-in-brief-16-december-2026"
+    },
+    {
+      "source": "UKHospitality",
+      "category": "hospitality",
+      "date": "2026-12-15",
+      "title": "Scottish hospitality venues face a £12m business rates rise",
+      "summary": "UKHospitality Scotland estimates that more than 1,400 venues face higher bills as the £100,000 rateable value cap on relief stays in place.",
+      "url": "https://www.ukhospitality.org.uk/1400-scottish-hospitality-businesses-hit-with-12m-rates-hike/"
+    },
+    {
+      "source": "HMRC",
+      "category": "uk-business",
+      "date": "2026-12-15",
+      "title": "VAT reverse charge on services bought from abroad",
+      "summary": "HMRC outlines proposed changes to the VAT reverse charge for businesses buying overseas services, due from 1 April 2027 subject to parliamentary approval.",
+      "url": "https://www.gov.uk/government/publications/revenue-and-customs-brief-17-2026-vat-reverse-charge-on-services-received-from-abroad"
+    },
+    {
+      "source": "ABTA",
+      "category": "travel",
+      "date": "2026-12-11",
+      "title": "Package travel rules for AI booking agents",
+      "summary": "ABTA and ABTOT have asked the government and the competition regulator to clarify how package travel rules apply to AI agents.",
+      "url": "https://www.abta.com/news/abta-writes-cma-and-government-over-ai-concerns"
+    },
+    {
+      "source": "Companies House",
+      "category": "uk-business",
+      "date": "2026-12-10",
+      "title": "Filing your company accounts",
+      "summary": "Companies House explains how to prepare and file annual accounts and what directors need to check before submission.",
+      "url": "https://www.gov.uk/government/publications/filing-your-companies-house-accounts",
+      "dateKind": "updated"
+    },
+    {
+      "source": "ACCA",
+      "category": "uk-business",
+      "date": "2026-11-26",
+      "title": "Preparing payroll for mandatory reporting of benefits in kind",
+      "summary": "ACCA explains what employers and payroll teams should review before real-time reporting of benefits in kind begins in April 2027.",
+      "url": "https://www.accaglobal.com/gb/en/technical-activities/uk-tech/in-practice-ezine-archive/In-Practice-archive-2026/November-December/Preparation-mandatory-reporting-benefits-in-kind.html"
+    }
+  ];
+  function withHighlights(feed) {
+    const today = new Date().toISOString().slice(0, 10);
+    const picks = highlights.filter(item => {
+      if (item.source === 'BBPA') return today <= '2026-12-24';
+      return Date.parse(today) - Date.parse(item.date) < 45 * 86400000;
+    });
+    const bySource = new Map(picks.map(item => [item.source, item]));
+    const updates = feed.filter(item => {
+      const date = item.updatedAt || item.date;
+      if (!date || Date.parse(today) - Date.parse(date) >= 45 * 86400000) return false;
+      const pick = bySource.get(item.source);
+      if (!pick || item.category !== pick.category) return true;
+      return date > '2026-12-16' && item.source !== 'BBPA';
+    });
+    return [...picks, ...updates];
+  }
   function show(){
-    // Always rank individual articles by their actual publication/update date,
-    // regardless of publisher, availability or retrieval time.
-    const matching=articles.filter(a=>filter==='all'||a.category===filter)
-      .sort((a,b)=>(b.updatedAt||b.date||'').localeCompare(a.updatedAt||a.date||'') ||
+    const matching=articles.filter(a=>filter==='all'||a.category===filter||
+      (filter==='hospitality' && a.source==='BBPA' && a.via))
+      .sort((a,b)=>Number(Boolean(b.via))-Number(Boolean(a.via)) ||
+        (b.updatedAt||b.date||'').localeCompare(a.updatedAt||a.date||'') ||
         (b.date||'').localeCompare(a.date||'') || a.source.localeCompare(b.source));
     // Keep only the latest matching article from each publisher.
     const seenSources=new Set();
@@ -197,7 +274,7 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
       const card=document.createElement('article');card.className='insights-card insights-visual-card';
       const sourceKeys={'HMRC':'hmrc','Companies House':'companies-house','ACCA':'acca','ICAEW':'icaew','UKHospitality':'ukhospitality','BBPA':'bbpa','ABTA':'abta'};
       card.dataset.source=sourceKeys[item.source]||'other';
-      const source=document.createElement('div');source.className='insights-publisher';source.textContent=item.source;
+      const source=document.createElement('div');source.className='insights-publisher';source.textContent=item.via ? item.source+' via '+item.via : item.source;
       const visual=document.createElement('div');visual.className='insights-visual';
       const photo=document.createElement('img');photo.alt='';photo.loading='lazy';photo.decoding='async';photo.width=640;photo.height=240;
       const topic=(item.title||'').toLowerCase();
@@ -264,30 +341,32 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
     try{
       const response=await fetch('/api/news',{headers:{Accept:'application/json'},signal:AbortSignal.timeout(25000)});
       if(!response.ok)throw Error('news unavailable');
-      const data=await response.json();articles=Array.isArray(data.articles)?data.articles:[];show();
+      const data=await response.json();articles=withHighlights(Array.isArray(data.articles)?data.articles:[]);show();
       if(lastChecked){
         const checked=new Date(data.checkedAt),sources=Array.isArray(data.sourceStatus)?data.sourceStatus:[];
         const clock=Number.isFinite(checked.getTime())?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Europe/London'}).format(checked):'unavailable';
         const ok=sources.filter(s=>s.status==='ok').length;
         const missing=sources.filter(s=>s.status!=='ok').map(s=>s.name+' ('+(s.status==='cached'?'saved articles':'unavailable')+')');
-        lastChecked.textContent='Publisher check: '+clock+' (UK time). Updated '+ok+'/'+sources.length+' sources. Scheduled collection every 6 hours; live results cached for up to 1 hour.'+(missing.length?' Needs attention: '+missing.join(', ')+'.':'');
+        lastChecked.textContent='Automatic feed check: '+clock+' (UK time). Live feeds: '+ok+'/'+sources.length+'. Scheduled collection every 6 hours; live results cached for up to 1 hour.'+(missing.length?' Feed fallback: '+missing.join(', ')+'.':'');
       }
     }catch(_){
       // Static verified publisher links remain available if live API is down.
-      if (!articles.length) {
+      if (!articles.length || articles.every(item=>highlights.includes(item))) {
         try {
           const backup=await fetch('/data/news.json',{headers:{Accept:'application/json'},cache:'no-store'});
           if (!backup.ok) throw Error('backup unavailable');
           const saved=await backup.json();
-          articles=Array.isArray(saved.articles)?saved.articles:[];
+          articles=withHighlights(Array.isArray(saved.articles)?saved.articles:[]);
           show();
         } catch (_) {}
       }
-      status.textContent=articles.length?'Showing saved original publisher links; live updates are temporarily unavailable.':'News updates are temporarily unavailable. View the official sources below.';
+      status.textContent=articles.length?'Showing saved articles; live updates are temporarily unavailable.':'News updates are temporarily unavailable. View the official sources below.';
       if(lastChecked)lastChecked.textContent='Latest live publisher check could not be completed; no new verification time is claimed.';
     }
     finally{busy=false;}
   }
+  articles = withHighlights([]);
+  if (articles.length) show();
   refresh();
   setInterval(()=>{if(!document.hidden)refresh();},15*60*1000);
 })();
