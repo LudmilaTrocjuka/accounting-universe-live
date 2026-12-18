@@ -1386,3 +1386,28 @@ main#main .fees-options article {
 
 /* Original AU mark on all service, guide and policy pages. */
 .site-header img.logo.au-approved-logo{object-fit:contain;display:block;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+
+/* AU approved gold accent — booking actions only, across all service pages. */
+:root { --au-booking-gold: #e5c28a; --au-booking-ink: #20364d; }
+.site-header a.header-cta, .site-header a.header-cta:visited,
+a.btn[href*="zohobookings.eu"], a.btn[href*="zohobookings.eu"]:visited,
+#presentations a.au-primary[href="#contact"], #pricing .pricing-final-cta a.btn {
+  background: var(--au-booking-gold) !important;
+  color: var(--au-booking-ink) !important;
+  border-color: var(--au-booking-gold) !important;
+  text-decoration: none;
+}
+.site-header a.header-cta:hover, .site-header a.header-cta:focus-visible,
+a.btn[href*="zohobookings.eu"]:hover, a.btn[href*="zohobookings.eu"]:focus-visible,
+#presentations a.au-primary[href="#contact"]:hover, #presentations a.au-primary[href="#contact"]:focus-visible,
+#pricing .pricing-final-cta a.btn:hover, #pricing .pricing-final-cta a.btn:focus-visible {
+  background: #f0d7aa !important;
+  border-color: #f0d7aa !important;
+  color: var(--au-booking-ink) !important;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .au-service-page a.btn[href*="zohobookings.eu"] { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
+  #insights .insights-filters { flex-wrap: wrap; max-width: 100%; overflow-x: visible; }
+  #insights .insights-filter { max-width: 100%; white-space: normal; }
+}
