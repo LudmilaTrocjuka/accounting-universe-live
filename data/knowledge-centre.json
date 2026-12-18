@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-17T18:05:00.000Z",
+  "lastCheckedAt": "2026-12-18T18:05:00.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -94,7 +94,9 @@
     "6b23c4110cb356db2bc13bee",
     "6b23c4105c420610f2d9b8ad",
     "6b23c1c57003560018774e1d",
-    "6b23c1b7918b6a14d147418e"
+    "6b23c1b7918b6a14d147418e",
+    "6b25294318f908a548d2c5a5",
+    "6b252950860507697de77952"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -1623,6 +1625,51 @@
               "width": 1672,
               "height": 941,
               "alt": "A pint of beer on a festive pub bar. £5 a pint. Just 12p in profit. Source: British Beer & Pub Association (BBPA)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abta-festive-travel-financial-controls-2026",
+      "title": "5.5 million people. Millions of travel plans. What happens behind the scenes?",
+      "summary": "A festive travel update based on ABTA's forecast, highlighting the financial controls behind bookings, supplier payments, commissions and customer money protection.",
+      "publishedAt": "2026-12-18T12:38:41.637Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b25294318f908a548d2c5a5",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-18T12:38:49.397Z",
+          "text": "5.5 MILLION PEOPLE. MILLIONS OF TRAVEL PLANS.\nWHAT HAPPENS BEHIND THE SCENES?\n\nAccording to ABTA, an estimated 5.5 million people will travel abroad over the Christmas and New Year period, with 18 and 21 December expected to be the busiest departure days.\n\nFrom the winter sunshine of the Canary Islands to the Christmas markets of Vienna, the ski slopes of Switzerland and the magical landscapes of Lapland, millions of travellers are looking forward to creating unforgettable memories.\n\nBut behind every carefully planned holiday is a business working hard to make it happen.\n\nAnd behind every successful travel business is a complex financial operation that customers rarely see.\n\n✈️ Supplier payments and booking reconciliations\n🌍 Multi-currency transactions and exchange rate exposure\n🏨 Hotel commissions and supplier statements\n💳 Customer payments, refunds and chargebacks\n📊 Cash flow management and financial forecasting\n🔐 Customer money protection and financial compliance\n\nWhile travellers are packing their suitcases, finance teams are ensuring that everything adds up.\n\nAs 2026 draws to a close and the travel industry prepares for another busy January booking season, it is an excellent opportunity for business owners to reflect on their financial performance, operational efficiency and priorities for 2027.\n\nHow well is your financial operation supporting your business ambitions for the year ahead?\n\nAt AU Finance & Advisory, we understand the financial complexities of the travel industry and the importance of reliable financial information, effective controls and informed business decisions.\n\nWe wish everyone working across the travel industry a successful festive season, smooth departures and a prosperous New Year.\n\n📩 info@accounting-universe.co.uk\n🌐 www.accounting-universe.co.uk\n\nSource: ABTA – The Travel Association, 18 December 2026\n\nRead the original ABTA article\nhttps://www.abta.com/news/abta-estimates-five-and-half-million-head-abroad-great-christmas-and-new-year-getaway\n\n#TravelIndustry #TravelAgents #TravelTrade #TourOperators #TravelAccounting #FinancialManagement #BusinessAdvisory #TravelBusiness #ChristmasTravel",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7539670504299900928",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-abta-festive-travel-2026.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "id": "6b252950860507697de77952",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-18T12:38:41.637Z",
+          "text": "5.5 million people are expected to travel abroad this festive season.\n\nBehind every holiday is a world of bookings, payments, commissions and financial controls.\n\nWho’s looking after the numbers behind the journey?\n\nhttps://www.abta.com/news/abta-estimates-five-and-half-million-head-abroad-great-christmas-and-new-year-getaway\n\n#TravelIndustry #TravelAgents",
+          "url": "https://x.com/1968713751999168512/status/2133904784482533483",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-abta-festive-travel-2026.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
             }
           ]
         }
