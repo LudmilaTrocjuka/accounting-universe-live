@@ -1411,3 +1411,11 @@ a.btn[href*="zohobookings.eu"]:hover, a.btn[href*="zohobookings.eu"]:focus-visib
   #insights .insights-filters { flex-wrap: wrap; max-width: 100%; overflow-x: visible; }
   #insights .insights-filter { max-width: 100%; white-space: normal; }
 }
+
+/* Consultation action class on the Tips & Tronc page. */
+a.button[href*="zohobookings.eu"], a.button[href*="zohobookings.eu"]:visited { background: var(--au-booking-gold) !important; color: var(--au-booking-ink) !important; border-color: var(--au-booking-gold) !important; }
+a.button[href*="zohobookings.eu"]:hover, a.button[href*="zohobookings.eu"]:focus-visible { background: #f0d7aa !important; color: var(--au-booking-ink) !important; border-color: #f0d7aa !important; }
+@media (max-width: 780px) {
+  #pricing > .container > img { width: 100%; max-width: 100%; left: auto; right: auto; transform: none; }
+  a.button[href*="zohobookings.eu"] { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
+}
