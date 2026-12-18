@@ -50,3 +50,18 @@ html,body{max-width:100%;overflow-x:clip!important}
 @media(max-width:480px){.au-service-prices{grid-template-columns:1fr}.au-service-price{padding:1rem}.au-intentions{padding:1rem}}
 
 .cookie-banner{z-index:1000!important}.review-contact{color:#20364d!important}.nav-panel a:focus-visible{outline:3px solid #d5a856}.site-header .brand .logo{object-fit:contain}
+
+/* Compact phone header and contained pricing photograph. */
+@media (max-width: 650px) {
+  .site-header .header-layout .brand { flex: 1 1 auto; min-width: 0; gap: 7px; }
+  .site-header .header-layout .brand .logo.au-approved-logo { width: 44px !important; height: 44px !important; flex: 0 0 44px !important; }
+  .site-header .brand-copy { min-width: 0; }
+  .site-header .brand-name { font-size: clamp(13px,3.6vw,15px) !important; white-space: normal; line-height: 1.2; }
+  .site-header .review-nav { flex: 0 0 auto; }
+  .site-header .review-mobile { white-space: nowrap; padding: 9px 10px; font-size: 14px; min-height: 44px; }
+  #pricing > .container > img { width: 100%; max-width: 100%; left: auto; right: auto; transform: none; }
+}
+@media (max-width: 360px) {
+  .site-header .header-layout { padding-inline: 12px !important; }
+  .site-header .header-layout .brand .logo.au-approved-logo { width: 36px !important; height: 36px !important; flex-basis: 36px !important; }
+}
