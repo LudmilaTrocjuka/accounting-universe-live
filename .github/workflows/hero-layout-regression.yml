@@ -140,7 +140,13 @@ jobs:
                       const label=h.textContent.trim().replace(/\s+/g,' ');
                       return {label,tag:h.tagName,width:box.width,left:box.left,right:box.right,lines:rows.length,font:style.fontFamily,size:parseFloat(style.fontSize),hero:!!h.closest('.au-hero'),clipped:rects.some(r=>r.left<box.left-2||r.right>box.right+2)};
                     });
-                    return {viewport,containers,inner,headings};
+                    const controls=[...document.querySelectorAll('main a.btn,main a.button,main a.au-primary,main a.au-secondary,main button,main #full-package-comparison > summary')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0&&e.textContent.trim()).map(e=>{
+                      const b=e.getBoundingClientRect(),walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),rects=[];
+                      while(walker.nextNode()){const n=walker.currentNode;if(!n.textContent.trim())continue;const range=document.createRange();range.selectNodeContents(n);for(const r of range.getClientRects())if(r.width>0&&r.height>0)rects.push({left:r.left,right:r.right,top:r.top});}
+                      const rows=[];for(const r of rects)if(!rows.some(y=>Math.abs(y-r.top)<4))rows.push(r.top);
+                      return {label:e.textContent.trim().replace(/\s+/g,' '),width:b.width,lines:rows.length,clipped:rects.some(r=>r.left<b.left-2||r.right>b.right+2)};
+                    });
+                    return {viewport,containers,inner,headings,controls};
                   });
                   assert(result.containers.length>=2,path+' public layout containers must exist');
                   for(const c of result.containers){
@@ -153,6 +159,14 @@ jobs:
                       assert(h.size>=16,width+' '+path+' heading smaller than readable minimum: '+h.label);
                       assert(h.font.includes('Aptos'),width+' '+path+' inconsistent heading font: '+h.label+' '+h.font);
                       if(!h.hero&&h.label.length<=38&&h.width>=220) assert(h.lines<=2,width+' '+path+' short heading exceeds two lines: '+h.label+' ('+h.lines+')');
+                    }
+                    for(const control of result.controls){
+                      assert(!control.clipped,width+' '+path+' clipped action label: '+control.label);
+                      if(control.label.length<=40&&control.width>=190) assert(control.lines<=2,width+' '+path+' short action exceeds two lines: '+control.label);
+                    }
+                    if(path==='/'){
+                      const specialist=result.headings.find(h=>h.label==='Explore specialist accounting and financial control services');
+                      assert(specialist&&specialist.lines<=2,'Specialist pathways heading must fit in at most two lines on a phone');
                     }
                     const longer=result.headings.filter(h=>!h.hero&&h.lines>2).map(h=>h.label+' ('+h.lines+')');
                     if(longer.length)console.log('Readability exceptions '+width+'px '+path+': '+longer.join(' | '));

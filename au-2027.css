@@ -357,3 +357,17 @@ html,body{max-width:100%;overflow-x:clip!important}
     white-space: nowrap;
   }
 }
+
+
+/* The longer nested industries heading uses the existing small-heading tier
+   and can break only between its two meaningful phrases on phones. */
+@media (max-width: 650px) {
+  body main#main #specialist-pathways {
+    font-size: var(--au-mobile-h4, 16px) !important;
+    line-height: 1.28 !important;
+  }
+  body main#main #specialist-pathways > span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
