@@ -57,6 +57,21 @@ jobs:
               } else {
                 assert(d.photo.left>=-1&&d.photo.right<=d.viewport+1&&d.photo.top>=d.copy.bottom-1,'Responsive hero must stay inside viewport and stack below text');
               }
+              const fullComparison = page.locator('#full-package-comparison');
+              const comparisonToggle = fullComparison.locator('summary');
+              assert(await comparisonToggle.isVisible(),'Comparison toggle must be visible');
+              assert.equal(await fullComparison.evaluate(el=>el.open),false,'Full comparison must start collapsed');
+              await comparisonToggle.evaluate(el=>el.click());
+              assert.equal(await fullComparison.evaluate(el=>el.open),true,'Full comparison must open on click');
+              await comparisonToggle.evaluate(el=>el.click());
+              assert.equal(await fullComparison.evaluate(el=>el.open),false,'Full comparison must close on second click');
+              const compact = await page.locator('#compare-packages .pricing-compact-wrap').evaluate(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,viewport:document.documentElement.clientWidth}));
+              assert(compact.left>=-1&&compact.right<=compact.viewport+1,'Compact comparison must fit the viewport');
+              if(width>=1000) {
+                const outsourced = await page.locator('#outsourced > .au-out-layout').evaluate(el=>({left:el.firstElementChild.getBoundingClientRect().left,right:el.lastElementChild.getBoundingClientRect().right,viewport:document.documentElement.clientWidth,copy:el.firstElementChild.getBoundingClientRect().width,image:el.lastElementChild.getBoundingClientRect().width}));
+                assert(outsourced.left<=49&&outsourced.viewport-outsourced.right<=49,'Outsourced block must use full-width gutters');
+                assert(Math.abs(outsourced.copy-outsourced.image)<2,'Outsourced text and photo must have equal column widths');
+              }
               console.log('PASS '+width+'px');
               await page.close();
             }
