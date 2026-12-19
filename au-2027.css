@@ -164,3 +164,59 @@ html,body{max-width:100%;overflow-x:clip!important}
   }
   .au-hero .au-hero-photo img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 }
+
+
+/* Approved service pillars: equal status, equal blue headers and wider desktop grid.
+   Keep this scoped to Services; no changes to other page sections. */
+#services > .au-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(18px, 2vw, 48px);
+}
+#services .au-section-head { max-width: none; }
+#services .au-group { min-width: 0; border-color: #b9cadb; }
+#services .au-group .au-group-head {
+  box-sizing: border-box;
+  background: #254d78;
+  color: #fff;
+  padding: 20px;
+}
+#services .au-group .au-group-head h3 {
+  color: #fff !important;
+  font-weight: 700;
+}
+#services .au-group .au-group-head p { color: #edf4fa !important; }
+@media (min-width: 941px) {
+  #services .au-group-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 1.35vw, 36px);
+    align-items: start;
+  }
+  #services .au-group .au-group-head {
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    min-height: clamp(155px, 8.6vw, 220px);
+    padding: clamp(16px, 1.4vw, 30px);
+  }
+  #services .au-group .au-group-head p {
+    min-height: 2.5em;
+    font-size: clamp(13px, .8vw, 17px);
+    line-height: 1.25;
+    margin: 0;
+  }
+  #services .au-group .au-group-head h3 {
+    min-height: 2.4em;
+    font-size: clamp(22px, 1.65vw, 32px) !important;
+    line-height: 1.2;
+    margin: 0;
+  }
+  #services .au-group ul { padding-inline: clamp(16px, 1.3vw, 28px); }
+  #services .au-group li { padding-block: clamp(13px, .9vw, 22px); }
+  #services .au-group li > a { font-size: clamp(15px, 1vw, 21px); }
+  #services .au-group li p { font-size: clamp(13px, .8vw, 18px); }
+}
+@media (max-width: 940px) {
+  #services .au-group .au-group-head { min-height: 0; }
+}

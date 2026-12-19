@@ -37,10 +37,18 @@ jobs:
                 const h = section.querySelector('h1');
                 const copy = section.querySelector('.au-hero-copy');
                 const box = el => {const b=el.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
+                const pillars = [...document.querySelectorAll('#services .au-group')].map(card=>{const header=card.querySelector('.au-group-head');return {card:box(card),header:box(header),background:getComputedStyle(header).backgroundColor,title:getComputedStyle(header.querySelector('h3')).color}});
                 const lines = [...h.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()||n.nodeName==='EM').map(n=>{const range=document.createRange();range.selectNodeContents(n);return {text:n.textContent.trim(),rects:[...range.getClientRects()].map(r=>({left:r.left,right:r.right,top:r.top}))}});
-                return {viewport:document.documentElement.clientWidth,section:box(section),photo:box(img),copy:box(copy),lines,original:img.naturalWidth>0&&img.src.endsWith('/images/hero-hospitality-team.jpg')};
+                return {pillars,viewport:document.documentElement.clientWidth,section:box(section),photo:box(img),copy:box(copy),lines,original:img.naturalWidth>0&&img.src.endsWith('/images/hero-hospitality-team.jpg')};
               });
               assert(d.original, 'Original hero photo must load');
+              assert(d.pillars.length===3,'Three service pillars must remain');
+              assert(d.pillars.every(p=>p.background==='rgb(37, 77, 120)'&&p.title==='rgb(255, 255, 255)'),'Pillars must share identical blue headers and white titles');
+              if(width>=1000){
+                const first=d.pillars[0], last=d.pillars[2];
+                assert(d.pillars.every(p=>Math.abs(p.card.width-first.card.width)<2&&Math.abs(p.header.height-first.header.height)<2&&Math.abs(p.card.top-first.card.top)<2),'Desktop pillars must have equal width, equal header height and align');
+                assert(first.card.left<=49&&d.viewport-last.card.right<=49,'Excessive desktop side margins');
+              }
               if(width>=1000) {
                 assert(Math.abs(d.photo.left)<1&&Math.abs(d.photo.right-d.viewport)<2,'Desktop photo must occupy full viewport width');
                 assert(Math.abs(d.photo.height-d.section.height)<2,'Desktop photo must fill the hero section');
