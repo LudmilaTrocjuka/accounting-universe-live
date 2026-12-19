@@ -35,63 +35,115 @@ const enquiryType = document.getElementById('enquiry-type');
 const appointmentFields = document.getElementById('appointment-fields');
 const preferredDate = document.getElementById('preferred-date');
 const preferredTime = document.getElementById('preferred-time');
+const appointmentStatus = document.getElementById('appointment-date-status');
 const submitBtn = form?.querySelector('button[type="submit"]');
+const consultationRules = window.AUConsultation;
 let sending = false;
-if (form && statusEl && tsField && enquiryType && appointmentFields && preferredDate && preferredTime && submitBtn) {
-  const ukParts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  const valueFor = key => ukParts.find(p=>p.type===key)?.value;
-  preferredDate.min = [valueFor('year'),valueFor('month'),valueFor('day')].join('-');
+if (form && statusEl && tsField && enquiryType && appointmentFields && preferredDate && preferredTime && appointmentStatus && submitBtn && consultationRules) {
   tsField.value = String(Date.now());
+  function refreshSlots() {
+    const now = new Date();
+    const oldTime = preferredTime.value;
+    preferredDate.min = consultationRules.londonNow(now).date;
+    const error = preferredDate.value ? consultationRules.dateError(preferredDate.value, now) : '';
+    const slots = consultationRules.slots(preferredDate.value, now);
+    const isConsult = enquiryType.value === 'consultation';
+    preferredDate.setCustomValidity(isConsult ? error : '');
+    preferredTime.replaceChildren(new Option(
+      !preferredDate.value ? 'Choose a date first' : slots.length ? 'Choose a start time' : 'No request times for this date', ''
+    ));
+    slots.forEach(slot => preferredTime.add(new Option(slot.label, slot.value)));
+    if (slots.some(slot => slot.value === oldTime)) preferredTime.value = oldTime;
+    preferredTime.disabled = !isConsult || slots.length === 0;
+    appointmentStatus.textContent = isConsult
+      ? error || (preferredDate.value && !slots.length ? 'No remaining consultation times for this date. Please select another date.' : '')
+      : '';
+  }
   function updateEnquiryMode() {
     const isConsult = enquiryType.value === 'consultation';
-    appointmentFields.classList.toggle('hidden',!isConsult);
+    appointmentFields.classList.toggle('hidden', !isConsult);
     preferredDate.required = isConsult;
     preferredTime.required = isConsult;
+    preferredDate.disabled = !isConsult;
+    if (!isConsult) {
+      preferredDate.value = '';
+      preferredTime.value = '';
+    }
+    refreshSlots();
     submitBtn.textContent = isConsult ? 'Request free consultation' : 'Send enquiry';
   }
-  enquiryType.addEventListener('change',updateEnquiryMode);
-  document.querySelectorAll('a[data-enquiry="consultation"]').forEach(link=>link.addEventListener('click',()=>{
-    enquiryType.value='consultation';
+  function showError(message) {
+    statusEl.classList.remove('hidden', 'success');
+    statusEl.classList.add('error');
+    statusEl.textContent = message;
+  }
+  enquiryType.addEventListener('change', updateEnquiryMode);
+  preferredDate.addEventListener('input', refreshSlots);
+  preferredDate.addEventListener('change', refreshSlots);
+  document.querySelectorAll('a[data-enquiry="consultation"]').forEach(link => link.addEventListener('click', () => {
+    enquiryType.value = 'consultation';
     updateEnquiryMode();
   }));
   updateEnquiryMode();
-  form.addEventListener('submit',async e=>{
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    if(sending || !form.reportValidity())return;
-    const values=Object.fromEntries(new FormData(form).entries());
-    const isConsult=values.enquiry_type==='consultation';
-    if(isConsult){
-      const date=new Date(values.preferred_date+'T12:00:00');
-      if(!Number.isFinite(date.getTime()) || [0,6].includes(date.getDay()) || values.preferred_date<preferredDate.min){
-        statusEl.classList.remove('hidden','success');
-        statusEl.classList.add('error');
-        statusEl.textContent='Please select a future weekday.';
+    if (sending) return;
+    const isConsult = enquiryType.value === 'consultation';
+    if (isConsult) {
+      const error = consultationRules.appointmentError(preferredDate.value, preferredTime.value);
+      refreshSlots();
+      if (error) { showError(error); return; }
+    }
+    if (!form.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(form).entries());
+    const payload = {
+      name: values.name, email: values.email, company: values.company,
+      message: values.message, enquiry_type: values.enquiry_type,
+      website: values.website, ts: values.ts
+    };
+    if (isConsult) {
+      payload.preferred_date = values.preferred_date;
+      payload.preferred_time = values.preferred_time;
+    }
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    statusEl.classList.remove('hidden', 'error', 'success');
+    statusEl.textContent = 'Sending…';
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      const json = await response.json();
+      if (!response.ok || !json.ok) {
+        showError(response.status === 400 || response.status === 429
+          ? json.error || 'Please check your details and try again.'
+          : 'Unable to send. Please try again or email us directly.');
         return;
       }
-    }
-    const message=(isConsult ? 'FREE INITIAL 30-MINUTE CONSULTATION REQUEST (NOT A CONFIRMED BOOKING)\nPreferred date: '+values.preferred_date+'\nPreferred start time: '+values.preferred_time+' UK time\n\n' : 'GENERAL ENQUIRY\n\n')+values.message;
-    sending=true;
-    submitBtn.disabled=true;
-    submitBtn.textContent='Sending…';
-    statusEl.classList.remove('hidden','error','success');
-    statusEl.textContent='Sending…';
-    try{
-      const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:values.name,email:values.email,company:values.company,message,website:values.website,ts:values.ts})});
-      const json=await response.json();
-      if(!response.ok || !json.ok)throw new Error(json.error||'Send failed');
       statusEl.classList.add('success');
-      statusEl.textContent=isConsult ? 'Request received. We will confirm the appointment by email; the time is not yet reserved.' : 'Thank you. Your enquiry has been sent.';
+      statusEl.textContent = isConsult
+        ? 'Request received. We will confirm the appointment by email; the time is not yet reserved.'
+        : 'Thank you. Your enquiry has been sent.';
       form.reset();
       updateEnquiryMode();
-    }catch(err){
-      statusEl.classList.add('error');
-      statusEl.textContent='Unable to send. Please try again or email us directly.';
-    }finally{
-      sending=false;
-      submitBtn.disabled=false;
-      submitBtn.textContent=enquiryType.value==='consultation' ? 'Request free consultation' : 'Send enquiry';
-      tsField.value=String(Date.now());
+    } catch (err) {
+      showError('Unable to send. Please try again or email us directly.');
+    } finally {
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = enquiryType.value === 'consultation' ? 'Request free consultation' : 'Send enquiry';
+      tsField.value = String(Date.now());
     }
+  });
+}
+else if (form && statusEl && submitBtn) {
+  // Do not fall back to a browser GET or lose enquiry data if the rules fail to load.
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    statusEl.classList.remove('hidden');
+    statusEl.classList.add('error');
+    statusEl.textContent = 'The form could not load. Please reload or email us directly.';
   });
 }
 
