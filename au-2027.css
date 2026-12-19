@@ -256,10 +256,12 @@ html,body{max-width:100%;overflow-x:clip!important}
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 54px;
-  width: 100%;
+  justify-content: center;
+  gap: .8rem;
+  min-height: 48px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
   cursor: pointer;
   list-style: none;
   padding: .95rem 1.2rem;
@@ -269,7 +271,7 @@ html,body{max-width:100%;overflow-x:clip!important}
   color: #fff;
   font-size: clamp(1rem, 1.2vw, 1.2rem);
   font-weight: 700;
-  text-align: left;
+  text-align: center;
 }
 #compare-packages .pricing-comparison-disclosure > summary::-webkit-details-marker { display: none; }
 #compare-packages .pricing-comparison-disclosure > summary:hover { background: #356da3; border-color: #356da3; }
@@ -280,7 +282,7 @@ html,body{max-width:100%;overflow-x:clip!important}
 #compare-packages .pricing-comparison-disclosure > .pricing-table-wrap { margin-top: .8rem; }
 #compare-packages .comparison-scroll-hint { display: none; }
 @media (max-width: 760px) {
-  #compare-packages .pricing-comparison-disclosure > summary { padding: .85rem 1rem; }
+  #compare-packages .pricing-comparison-disclosure > summary { width: 100%; padding: .85rem 1rem; }
   #compare-packages .comparison-scroll-hint { display: block; margin: .8rem 0 0; }
   #compare-packages .pricing-comparison-disclosure .pricing-table { width: 560px; min-width: 560px; table-layout: fixed; }
   #compare-packages .pricing-comparison-disclosure .pricing-table th:first-child { width: 145px; position: sticky; left: 0; z-index: 1; border-right: 1px solid #dce0e5; }
