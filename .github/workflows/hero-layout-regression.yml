@@ -1,0 +1,57 @@
+name: Hero layout regression
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'au-2027.css', 'styles.css', 'images/hero-hospitality-team.jpg', '.github/workflows/hero-layout-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify approved hero design
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/au-hero-server.log 2>&1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch();
+            for (const width of [320,390,768,1000,1280,1440,1920,2560,3440]) {
+              const page = await browser.newPage({viewport:{width,height:960}});
+              await page.route('**/*', r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              await page.goto('http://127.0.0.1:8765/', {waitUntil:'domcontentloaded'});
+              await page.locator('.au-hero-photo img').evaluate(i=>i.decode());
+              const d = await page.evaluate(() => {
+                const section = document.querySelector('.au-hero');
+                const img = section.querySelector('.au-hero-photo img');
+                const h = section.querySelector('h1');
+                const copy = section.querySelector('.au-hero-copy');
+                const box = el => {const b=el.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
+                const lines = [...h.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()||n.nodeName==='EM').map(n=>{const range=document.createRange();range.selectNodeContents(n);return {text:n.textContent.trim(),rects:[...range.getClientRects()].map(r=>({left:r.left,right:r.right,top:r.top}))}});
+                return {viewport:document.documentElement.clientWidth,section:box(section),photo:box(img),copy:box(copy),lines,original:img.naturalWidth>0&&img.src.endsWith('/images/hero-hospitality-team.jpg')};
+              });
+              assert(d.original, 'Original hero photo must load');
+              if(width>=1000) {
+                assert(Math.abs(d.photo.left)<1&&Math.abs(d.photo.right-d.viewport)<2,'Desktop photo must occupy full viewport width');
+                assert(Math.abs(d.photo.height-d.section.height)<2,'Desktop photo must fill the hero section');
+                assert.deepEqual(d.lines.map(l=>l.text),['Your accounts.','Your financial control.','Your business growth.']);
+                assert(d.lines.every(l=>l.rects.length===1&&l.rects[0].right<=d.viewport),'Each heading phrase must fit on one line');
+              } else {
+                assert(d.photo.left>=-1&&d.photo.right<=d.viewport+1&&d.photo.top>=d.copy.bottom-1,'Responsive hero must stay inside viewport and stack below text');
+              }
+              console.log('PASS '+width+'px');
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
