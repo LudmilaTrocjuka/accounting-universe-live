@@ -2,7 +2,7 @@ name: Hero layout regression
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'au-2027.css', 'styles.css', 'images/hero-hospitality-team.jpg', '.github/workflows/hero-layout-regression.yml']
+    paths: ['*.html', '*.css', 'sitemap.xml', 'images/hero-hospitality-team.jpg', '.github/workflows/hero-layout-regression.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -94,5 +94,46 @@ jobs:
               await page.close();
             }
             await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+
+      - name: Verify all public page widths
+        run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/au-all-widths-server.log 2>&1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const paths = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(https:\/\/www\.accounting-universe\.co\.uk\/[^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+          paths.push('/404.html');
+          (async () => {
+            const browser=await chromium.launch();
+            try {
+              await Promise.all([320,390,768,1440,1920,3440].map(async width=>{
+                const page=await browser.newPage({viewport:{width,height:900}});
+                await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1' ? r.continue() : r.abort());
+                for(const path of paths){
+                  const response=await page.goto('http://127.0.0.1:8766'+path,{waitUntil:'domcontentloaded'});
+                  assert(response.ok(),path+' must load');
+                  const result=await page.evaluate(()=>{
+                    const viewport=document.documentElement.clientWidth;
+                    const box=e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return {name:e.id||String(e.className)||e.tagName,left:b.left,right:viewport-b.right,padLeft:parseFloat(s.paddingLeft)||0,padRight:parseFloat(s.paddingRight)||0,width:b.width}};
+                    const containers=[...document.querySelectorAll('.site-header .header-layout,.au-compact-header .au-compact-layout,main > section > .container,main > section > .au-wrap,main > .container,main.container,main .service-wrap,.au-detail main > .wrap,.au-detail header:not(.site-header) > .wrap,main > article.wrap,footer .wrap,footer .container')].filter(e=>e.getBoundingClientRect().width>0).map(box);
+                    const inner=[...document.querySelectorAll('#contact-form,#software .au-software-credentials')].map(e=>({box:box(e),parent:box(e.parentElement)}));
+                    return {viewport,containers,inner};
+                  });
+                  assert(result.containers.length>=2,path+' public layout containers must exist');
+                  for(const c of result.containers){
+                    assert(Math.abs(c.left)<=2&&Math.abs(c.right)<=2, width+' '+path+' '+c.name+' outer page gaps: '+c.left+', '+c.right);
+                    assert(c.padLeft<=50&&c.padRight<=50,width+' '+path+' '+c.name+' excessive side padding');
+                  }
+                  for(const {box,parent} of result.inner){
+                    assert(Math.abs(box.left-parent.left-parent.padLeft)<2&&Math.abs(box.right-parent.right-parent.padRight)<2,width+' '+path+' '+box.name+' must fill its parent');
+                  }
+                }
+                console.log('PASS '+width+'px: '+paths.length+' public pages');
+                await page.close();
+              }));
+            } finally { await browser.close(); }
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
