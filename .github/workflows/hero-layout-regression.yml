@@ -26,7 +26,7 @@ jobs:
           const assert = require('node:assert/strict');
           (async () => {
             const browser = await chromium.launch();
-            for (const width of [320,390,768,1000,1280,1440,1920,2560,3440]) {
+            for (const width of [320,360,375,390,414,430,650,768,1000,1280,1440,1920,2560,3440]) {
               const page = await browser.newPage({viewport:{width,height:960}});
               await page.route('**/*', r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
               await page.goto('http://127.0.0.1:8765/', {waitUntil:'domcontentloaded'});
@@ -49,11 +49,14 @@ jobs:
                 assert(d.pillars.every(p=>Math.abs(p.card.width-first.card.width)<2&&Math.abs(p.header.height-first.header.height)<2&&Math.abs(p.card.top-first.card.top)<2),'Desktop pillars must have equal width, equal header height and align');
                 assert(first.card.left<=49&&d.viewport-last.card.right<=49,'Excessive desktop side margins');
               }
+              assert.deepEqual(d.lines.map(l=>l.text),['Your accounts.','Your financial control.','Your business growth.']);
+              assert(d.lines.every(l=>l.rects.length===1&&l.rects[0].left>=-1&&l.rects[0].right<=d.viewport+1),'Each heading phrase must fit on one line on every screen');
+              assert(d.lines.every((l,i)=>i===0||l.rects[0].top>d.lines[i-1].rects[0].top),'Hero slogan must occupy exactly three distinct lines');
+              if(width<=650) assert(d.lines.every(l=>l.rects[0].left>=d.copy.left-1&&l.rects[0].right<=d.copy.right+1),'Phone slogan must fit within the padded copy area');
               if(width>=1000) {
                 assert(Math.abs(d.photo.left)<1&&Math.abs(d.photo.right-d.viewport)<2,'Desktop photo must occupy full viewport width');
                 assert(Math.abs(d.photo.height-d.section.height)<2,'Desktop photo must fill the hero section');
-                assert.deepEqual(d.lines.map(l=>l.text),['Your accounts.','Your financial control.','Your business growth.']);
-                assert(d.lines.every(l=>l.rects.length===1&&l.rects[0].right<=d.viewport),'Each heading phrase must fit on one line');
+
               } else {
                 assert(d.photo.left>=-1&&d.photo.right<=d.viewport+1&&d.photo.top>=d.copy.bottom-1,'Responsive hero must stay inside viewport and stack below text');
               }

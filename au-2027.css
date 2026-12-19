@@ -328,3 +328,17 @@ html,body{max-width:100%;overflow-x:clip!important}
 @media (max-width: 650px) {
   #presentations .au-service-prices { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Phone hero: preserve the three approved phrases as exactly three lines. */
+@media (max-width: 650px) {
+  .au-hero .au-hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .au-hero .au-hero-copy { min-width: 0; }
+  .au-hero .au-hero-copy h1 {
+    font-size: clamp(20px, 8.25vw, 42px) !important;
+    line-height: 1.12 !important;
+    white-space: nowrap;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
