@@ -289,3 +289,42 @@ html,body{max-width:100%;overflow-x:clip!important}
   #compare-packages .pricing-comparison-disclosure .pricing-table tbody th:first-child { background: #fff; }
   #compare-packages .pricing-comparison-disclosure .pricing-table tbody tr:nth-child(even) th:first-child { background: #f3f5f8; }
 }
+
+
+/* Practical business examples use the same wide layout as Services. */
+#presentations > .au-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(18px, 2vw, 48px);
+}
+#presentations .au-section-head { max-width: none; }
+#presentations .au-service-prices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.35vw, 32px);
+  align-items: stretch;
+}
+#presentations .au-service-price {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 1.4vw, 30px);
+  min-width: 0;
+}
+#presentations .au-service-price h3 {
+  font-size: clamp(20px, 1.45vw, 30px);
+  line-height: 1.25;
+  margin: 0 0 .35em;
+}
+#presentations .au-service-price p,
+#presentations .au-service-price a {
+  font-size: clamp(15px, .95vw, 21px);
+  line-height: 1.55;
+}
+#presentations .au-service-price a { margin-top: auto; align-self: flex-start; }
+@media (max-width: 940px) {
+  #presentations .au-service-prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  #presentations .au-service-prices { grid-template-columns: minmax(0, 1fr); }
+}

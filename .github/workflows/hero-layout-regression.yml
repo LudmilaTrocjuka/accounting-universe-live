@@ -77,6 +77,19 @@ jobs:
                 assert(outsourced.left<=49&&outsourced.viewport-outsourced.right<=49,'Outsourced block must use full-width gutters');
                 assert(Math.abs(outsourced.copy-outsourced.image)<2,'Outsourced text and photo must have equal column widths');
               }
+              const examples = await page.locator('#presentations .au-service-price').evaluateAll(cards=>({viewport:document.documentElement.clientWidth,cards:cards.map(el=>{const b=el.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}})}));
+              const e=examples.cards;
+              assert.equal(e.length,6,'All six business examples must remain');
+              assert(e.every(c=>c.left>=-1&&c.right<=examples.viewport+1),'Business example cards must fit the viewport');
+              if(width>=1000) {
+                assert(e[0].left<=49&&examples.viewport-e[2].right<=49,'Business examples must use full-width gutters');
+                assert(e.every(c=>Math.abs(c.width-e[0].width)<2),'Business example cards must have equal widths');
+                for(const start of [0,3]) {
+                  assert(e.slice(start,start+3).every(c=>Math.abs(c.top-e[start].top)<2&&Math.abs(c.height-e[start].height)<2),'Business example rows must align');
+                }
+              } else if(width<=650) {
+                assert(e.every((c,i)=>i===0||c.top>=e[i-1].bottom-1),'Phone business examples must stack vertically');
+              }
               console.log('PASS '+width+'px');
               await page.close();
             }
