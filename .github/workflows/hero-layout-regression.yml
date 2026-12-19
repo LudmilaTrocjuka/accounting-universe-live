@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
     paths: ['*.html', '*.css', 'sitemap.xml', 'images/hero-hospitality-team.jpg', '.github/workflows/hero-layout-regression.yml']
+  pull_request:
+    branches: [main]
+    paths: ['*.html', '*.css', 'sitemap.xml', 'images/acca-logo.png', '.github/workflows/hero-layout-regression.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -89,7 +92,7 @@ jobs:
                 assert(outsourced.left<=49&&outsourced.viewport-outsourced.right<=49,'Outsourced block must use full-width gutters');
                 assert(Math.abs(outsourced.copy-outsourced.image)<2,'Outsourced text and photo must have equal column widths');
               }
-              const examples = await page.locator('#presentations .au-service-price').evaluateAll(cards=>({viewport:document.documentElement.clientWidth,cards:cards.map(el=>{const b=el.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}})}));
+              const examples = await page.locator('#presentations .case-card').evaluateAll(cards=>({viewport:document.documentElement.clientWidth,cards:cards.map(el=>{const b=el.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}})}));
               const e=examples.cards;
               assert.equal(e.length,6,'All six business examples must remain');
               assert(e.every(c=>c.left>=-1&&c.right<=examples.viewport+1),'Business example cards must fit the viewport');
@@ -102,6 +105,30 @@ jobs:
               } else if(width<=650) {
                 assert(e.every((c,i)=>i===0||c.top>=e[i-1].bottom-1),'Phone business examples must stack vertically');
               }
+              const groups=page.locator('#services .au-group-disclosure');
+              assert.equal(await groups.count(),3);
+              for(const group of await groups.all()){
+                assert.equal(await group.evaluate(e=>e.open),false,'Service pillar starts collapsed');
+                const count=await group.locator('a[href]').count();
+                assert(count>=4,'Service links preserved');
+                await group.locator('summary').evaluate(e=>e.click());
+                assert.equal(await group.evaluate(e=>e.open),true);
+                assert(await group.locator('a[href]').first().isVisible());
+                await group.locator('summary').evaluate(e=>e.click());
+              }
+              const logo=page.locator('.director-acca-logo');
+              await logo.evaluate(i=>i.decode());
+              assert.equal(await logo.evaluate(i=>i.naturalWidth),674,'Original ACCA image must load');
+              if(width>=1000) {
+                for (const section of ['#about','#contact']) {
+                  const cards=await page.locator(section+' .about-team-grid>.about-profile').evaluateAll(es=>es.map(e=>({w:e.offsetWidth,h:e.offsetHeight})));
+                  assert.equal(cards.length,2);
+                  assert(Math.abs(cards[0].w-cards[1].w)<2&&Math.abs(cards[0].h-cards[1].h)<2,'Both directors must have equal card sizes');
+                }
+              }
+              assert.equal(await page.locator('#contact-form').getAttribute('action'),'/api/contact');
+              assert.equal(await page.locator('#presentations .case-card a.case-link').count(),6);
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Page must not overflow horizontally');
               console.log('PASS '+width+'px');
               await page.close();
             }
@@ -130,7 +157,7 @@ jobs:
                   const result=await page.evaluate(()=>{
                     const viewport=document.documentElement.clientWidth;
                     const box=e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return {name:e.id||String(e.className)||e.tagName,left:b.left,right:viewport-b.right,padLeft:parseFloat(s.paddingLeft)||0,padRight:parseFloat(s.paddingRight)||0,width:b.width}};
-                    const containers=[...document.querySelectorAll('.site-header .header-layout,.au-compact-header .au-compact-layout,main > section > .container,main > section > .au-wrap,main > .container,main.container,main .service-wrap,.au-detail main > .wrap,.au-detail header:not(.site-header) > .wrap,main > article.wrap,footer .wrap,footer .container')].filter(e=>e.getBoundingClientRect().width>0).map(box);
+                    const containers=[...document.querySelectorAll('.site-header .header-layout,.au-compact-header .au-compact-layout,main > section > .container,main > section > .au-wrap,main > .container,main.container,main .service-wrap,main .case-wrap,.au-detail main > .wrap,.au-detail header:not(.site-header) > .wrap,main > article.wrap,footer .wrap,footer .container')].filter(e=>e.getBoundingClientRect().width>0).map(box);
                     const inner=[...document.querySelectorAll('#contact-form,#software .au-software-credentials')].map(e=>({box:box(e),parent:box(e.parentElement)}));
                     const headings=[...document.querySelectorAll('main h1,main h2,main h3,main h4,main h5,main h6')].filter(h=>h.getBoundingClientRect().width>0&&h.getBoundingClientRect().height>0&&h.textContent.trim()).map(h=>{
                       const box=h.getBoundingClientRect(),style=getComputedStyle(h);
@@ -165,8 +192,8 @@ jobs:
                       if(control.label.length<=40&&control.width>=190) assert(control.lines<=2,width+' '+path+' short action exceeds two lines: '+control.label);
                     }
                     if(path==='/'){
-                      const specialist=result.headings.find(h=>h.label==='Explore specialist accounting and financial control services');
-                      assert(specialist&&specialist.lines<=2,'Specialist pathways heading must fit in at most two lines on a phone');
+                      const specialist=result.headings.find(h=>h.label==='Industries we understand');
+                      assert(specialist&&specialist.lines<=2,'Compact industries heading must fit in at most two lines on a phone');
                     }
                     const longer=result.headings.filter(h=>!h.hero&&h.lines>2).map(h=>h.label+' ('+h.lines+')');
                     if(longer.length)console.log('Readability exceptions '+width+'px '+path+': '+longer.join(' | '));

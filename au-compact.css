@@ -1,0 +1,110 @@
+/* Compact site structure, preserving the approved palette and original AU logo */
+[hidden] {display:none!important}
+#services .au-group li{padding-block:.65rem}
+#services .au-group li a{line-height:1.28}
+#services .au-group ul{margin-bottom:0}
+#services .au-section-head{margin-bottom:1.1rem}
+#services .au-scope{margin:.75rem 0 0}
+#industries .sector-hubs{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin:.75rem 0 1.25rem}
+.sector-hubs a,.sector-link,.case-link{font-weight:700;color:#214e77;text-decoration:underline;text-underline-offset:3px}
+.industry-card-body{display:flex;flex-direction:column;align-items:flex-start;height:100%}
+.industry-card-body .sector-link{margin-top:auto;padding-top:.45rem}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case-card{display:flex;flex-direction:column;gap:.55rem;background:#fff;border:1px solid #cfdae3;border-radius:10px;padding:1.15rem;min-width:0}
+.case-card h3{margin:0;color:#19476a;font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.3}
+.case-card p{margin:0;color:#35465a;line-height:1.45}
+.case-card .case-link{margin-top:auto}
+.case-stat{background:#edf3f9;padding:.6rem .8rem;border-radius:6px;display:flex;gap:.35rem .7rem;align-items:baseline;flex-wrap:wrap}
+.case-stat strong{font-size:clamp(1.35rem,2vw,1.75rem);letter-spacing:-.025em;color:#19476a;white-space:nowrap}
+.case-stat span{font-size:.87rem;font-weight:600;color:#3b536b}
+.compact-fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid #d1dce5}
+.compact-fee{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:.9rem 0;border-bottom:1px solid #d1dce5;min-width:0}
+.compact-fee h4{margin:0!important;color:#163b65;font-size:1rem!important;line-height:1.35!important}
+.compact-fee strong{font-size:.95rem;color:#214e77;text-align:right;max-width:48%;line-height:1.4}
+.fee-scope summary{display:inline-block;font-size:.8rem!important;font-weight:600;color:#365b7c;cursor:pointer;text-decoration:underline;margin-top:3px}
+.fee-scope p{margin:.4rem 0 0;font-size:.9rem}
+.review-disclosure{border:1px solid #ccd9e5;background:#f4f7fa;border-radius:7px;padding:0 1rem;margin:1rem 0}
+.review-disclosure>summary{cursor:pointer;font-weight:700;color:#244b70;padding:.85rem 0;list-style-position:inside}
+.review-disclosure[open]{padding-bottom:.8rem}
+.review-disclosure .service-panel{margin:.5rem 0}
+#about .au-intentions{margin:0;border:0;background:transparent;padding:.3rem 0}
+
+.case-hero{background:#21496d;color:#fff;padding:clamp(2rem,4vw,4rem) 0}
+.case-hero a,.case-hero h1,.case-hero p{color:#fff}
+.case-hero h1{font-size:clamp(1.75rem,4vw,3rem);line-height:1.13;margin:.8rem 0}
+.case-hero p{margin:0;max-width:850px}
+.case-wrap{width:100%;max-width:none;box-sizing:border-box;margin:0 auto;padding-inline:var(--au-page-gutter)}
+.case-content{padding:1.5rem 0 3rem}
+.case-notice{margin:0 0 1.7rem;border-left:4px solid #b98b38;background:#fff7e2;padding:12px 16px;color:#433716;font-size:.92rem}
+.case-content h2{color:#21496d;font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.25;margin:1.4rem 0 .6rem}
+.case-content p{line-height:1.6}
+.case-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:1.2rem 0}
+.case-metrics article{border:1px solid #d1dce5;background:#fff;padding:1rem 1.2rem;border-radius:8px;display:flex;flex-direction:column;gap:4px}
+.case-metrics strong{color:#21496d;font-size:clamp(1.2rem,2.7vw,2.2rem);line-height:1.15;letter-spacing:-.03em}
+.case-metrics span{font-size:.95rem;color:#3f5060}
+.case-panel{padding:1.2rem clamp(1rem,2.5vw,2rem);background:#fff;border:1px solid #d2dce5;border-radius:8px;margin:1.25rem 0}
+.case-panel h2:first-child{margin-top:0}
+.case-chart{display:grid;gap:12px;margin:1.25rem 0 1.75rem}
+.case-bar-row{display:grid;grid-template-columns:minmax(125px,200px) 1fr 100px;align-items:center;gap:12px;font-size:.95rem}
+.case-bar-track{height:20px;background:#edf1f5;border-radius:3px;overflow:hidden}
+.case-bar{display:block;height:100%;background:#356e9e;border-radius:3px}
+.case-bar.negative{background:#a25b37}
+.case-bar-row strong{text-align:right;color:#244b70;font-variant-numeric:tabular-nums}
+.case-table-wrap{overflow:auto;max-width:100%}
+.case-table-wrap table{border-collapse:collapse;width:100%;min-width:440px;font-size:.94rem;font-variant-numeric:tabular-nums}
+.case-table-wrap td,.case-table-wrap th{padding:.75rem;text-align:right;border-bottom:1px solid #d6e0e8;white-space:nowrap}
+.case-table-wrap th:first-child{text-align:left}
+.case-table-wrap thead{background:#e8eff6;color:#21496d}
+.case-action{display:flex;gap:12px;flex-wrap:wrap;margin:1.6rem 0}
+.sector-pathways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:1rem 0}
+.sector-pathways article{border:1px solid #d3dee6;padding:1rem;border-radius:8px;background:#fff}
+.sector-pathways h3{font-size:1.14rem;margin:0 0 .4rem}
+.sector-pathways p{margin:0}
+@media(min-width:1000px){#services .au-group-grid{align-items:stretch}}
+@media(max-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.case-grid,.compact-fees,.sector-pathways{grid-template-columns:1fr}.case-card{padding:1rem;gap:.45rem}.case-stat{padding:.5rem .65rem}.compact-fee{gap:.65rem}.compact-fee h4{font-size:.95rem!important}.compact-fee strong{font-size:.9rem;max-width:45%}.case-wrap{width:100%}.case-metrics{gap:7px}.case-metrics article{padding:.7rem .55rem}.case-metrics strong{font-size:clamp(1rem,5vw,1.4rem)}.case-metrics span{font-size:.78rem;line-height:1.25}.case-bar-row{grid-template-columns:minmax(100px,1fr) minmax(65px,1.2fr) 63px;gap:7px;font-size:.8rem}.case-bar-track{height:16px}.case-action>a{width:100%;text-align:center}}
+/* Keep the expanded comparison inside its own scrolling region on phones. */
+#compare-packages .pricing-table-wrap{position:relative;isolation:isolate;max-width:100%;min-width:0;overflow-x:auto;contain:inline-size layout paint}
+#compare-packages .pricing-table td{position:relative}
+#compare-packages .pricing-table .pricing-sr-only{position:absolute;left:1px;top:1px}
+
+@media (max-width: 650px) { body main .au-hero .au-hero-copy > .au-eyebrow { font-size: clamp(10.5px, 3.25vw, 13px) !important; letter-spacing: .045em; white-space: nowrap; } }
+
+/* Each service pillar is a native disclosure; all service links remain intact. */
+#services .au-group-grid{align-items:start}
+#services .au-group-disclosure>summary.au-group-head{position:relative;display:grid;align-content:center;gap:6px;cursor:pointer;list-style:none;padding-inline-end:56px!important;text-align:left;min-height:110px;text-wrap:initial}
+#services .au-group-disclosure>summary::-webkit-details-marker{display:none}
+#services .au-group-disclosure>summary .au-group-head p,#services .au-group-disclosure>summary.au-group-head p{min-height:0;margin:0}
+#services .au-group-disclosure>summary.au-group-head h3{min-height:0;margin:0}
+#services .au-group-disclosure>summary.au-group-head::after{content:"+";display:grid;place-items:center;position:absolute;right:17px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:1px solid #ffffff85;border-radius:6px;color:#fff;font-size:23px;font-weight:600;line-height:1}
+#services .au-group-disclosure[open]>summary.au-group-head::after{content:"−"}
+#services .au-group-disclosure>summary.au-group-head:hover{background:#285b8a}
+#services .au-group-disclosure>summary.au-group-head:focus-visible{outline:3px solid #e5c28a;outline-offset:-4px}
+#services .au-group-disclosure[open]>ul{padding-block:.35rem}
+@media(min-width:941px){#services .au-group-disclosure>summary.au-group-head{min-height:clamp(128px,9vw,162px)}}
+@media(max-width:940px){#services .au-group-disclosure>summary.au-group-head{min-height:0;padding:16px 56px 16px 18px!important}}
+
+/* Equal director profile cards, with contact controls at the same baseline. */
+#about .about-team-grid,#contact .about-team-grid{align-items:stretch}
+#about .about-team-grid>.about-profile,#contact .about-team-grid>.about-profile{box-sizing:border-box;min-width:0;height:100%;display:flex;flex-direction:column;padding:clamp(18px,2vw,30px)}
+#about .about-team-grid>.about-profile h4,#contact .about-team-grid>.about-profile h3{margin-top:0}
+#about .about-profile .director-contact,#contact .about-profile .director-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin: auto 0 0;padding-top:1.15rem;border-top:1px solid #d5e0e9}
+.director-contact br{display:none}
+#about .director-contact .btn,#contact .director-contact .btn{min-width:144px;text-align:center;margin:0}
+#about .director-contact a:not(.btn),#contact .director-contact a:not(.btn){color:#21496d;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+#about #professional-credentials{margin-bottom:1.25rem}
+#about #professional-credentials .au-acca-qualification{padding:1.2rem;flex-direction:column;align-items:flex-start;gap:1rem;margin:.75rem 0 0}
+#about #professional-credentials .director-acca-logo{width:330px!important;height:auto!important;max-width:100%;flex:0 0 auto;object-fit:contain;display:block}
+@media(min-width:761px){#about .about-team-grid{grid-auto-rows:1fr}}
+@media(min-width:541px){#contact .about-team-grid{grid-auto-rows:1fr}}
+@media(max-width:760px){#about .about-team-grid>.about-profile,#contact .about-team-grid>.about-profile{height:auto}#about #professional-credentials .director-acca-logo{width:280px!important}}
+@media(max-width:450px){#about #professional-credentials .au-acca-qualification{flex-direction:column;text-align:center}#about .director-contact,#contact .director-contact{justify-content:flex-start}}
+
+@media (min-width:761px) and (max-width:1070px){#about #professional-credentials .au-acca-qualification{flex-direction:column;align-items:flex-start}}
+
+
+.case-action a{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.15rem;border:1px solid #254d78;border-radius:6px;color:#254d78;font-weight:700;text-decoration:none}
+.case-action .au-primary{background:var(--au-action-gold);color:var(--au-action-ink)}
+.au-service-page .service-panel p,.au-service-page .service-scope p,.case-content p{max-width:85ch}
+@media (max-width:650px){.case-wrap{width:100%;padding-inline:var(--au-page-gutter)}}
+@media(min-width:941px){#services .au-group-disclosure>summary.au-group-head{min-height:clamp(180px,9vw,220px);height:clamp(180px,9vw,220px)}}
