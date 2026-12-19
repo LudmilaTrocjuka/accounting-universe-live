@@ -51,3 +51,36 @@
   .site-header .header-layout { padding-inline: 10px !important; }
   .site-header .header-layout .au-brand-lockup { gap: 6px; }
 }
+
+
+/* AU button hierarchy: gold means contacting our team; navigation remains blue.
+   Match action destinations centrally, including generated knowledge-centre pages. */
+:root {
+  --au-action-gold: #e5c28a;
+  --au-action-gold-hover: #f0d7aa;
+  --au-action-ink: #20364d;
+}
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href$="#contact"],
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href^="tel:"],
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href^="mailto:"],
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href*="zohobookings.eu"],
+.site-header a.header-cta[href],
+.site-header a.review-contact[href],
+#contact-form button[type="submit"] {
+  background: var(--au-action-gold) !important;
+  border-color: var(--au-action-gold) !important;
+  color: var(--au-action-ink) !important;
+  text-decoration: none !important;
+}
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href$="#contact"]:is(:hover,:focus-visible),
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href^="tel:"]:is(:hover,:focus-visible),
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href^="mailto:"]:is(:hover,:focus-visible),
+:is(a.btn, a.button, a.au-primary, a.au-secondary, a.header-cta, a.review-contact)[href*="zohobookings.eu"]:is(:hover,:focus-visible),
+.site-header a.header-cta[href]:is(:hover,:focus-visible),
+.site-header a.review-contact[href]:is(:hover,:focus-visible),
+#contact-form button[type="submit"]:is(:hover,:focus-visible) {
+  background: var(--au-action-gold-hover) !important;
+  border-color: var(--au-action-gold-hover) !important;
+  color: var(--au-action-ink) !important;
+  outline-offset: 3px;
+}
