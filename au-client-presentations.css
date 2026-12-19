@@ -1,0 +1,56 @@
+/* AU's public client examples — responsive web content, not source-file downloads. */
+.au-presentation-intro,.au-presentation-band{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#eff4f8;border:1px solid #c9d7e3;border-radius:7px;padding:18px 22px;color:#20364d}
+.au-presentation-intro{margin:0 0 22px}
+.au-presentation-band{margin:20px var(--au-page-gutter,24px);min-width:0}
+.au-presentation-intro strong,.au-presentation-band strong{font-size:1.15rem;line-height:1.3;color:#254d78}
+.au-presentation-intro p,.au-presentation-band p{margin:5px 0 0;color:#41576b;line-height:1.45}
+.au-presentation-link{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #285783;background:#285783;color:#fff!important;padding:12px 15px;text-decoration:none!important;border-radius:4px;font-weight:650;font-size:15px;line-height:1.4;min-height:44px;box-sizing:border-box;text-align:left;overflow-wrap:normal}
+.au-presentation-link:hover,.au-presentation-link:focus-visible{background:#254d78;text-decoration:underline!important}
+.au-presentation-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.au-presentation-band .au-presentation-actions{justify-content:flex-end}
+.au-presentation-page{font-family:Aptos,"Segoe UI",Arial,sans-serif;color:#20364d}
+.au-presentation-page .case-wrap{box-sizing:border-box;width:100%;max-width:none!important;margin:0;padding-inline:var(--au-page-gutter,24px)!important;min-width:0}
+.au-presentation-page .au-presentation-hero{background:#254d78;color:#fff;padding:clamp(25px,4vw,48px) 0}
+.au-presentation-page .au-presentation-hero h1{color:#fff;font-size:clamp(1.7rem,3.2vw,3rem);line-height:1.16;max-width:none;margin:.5rem 0 1rem}
+.au-presentation-page .au-presentation-hero p{color:#fff;font-size:1.12rem;margin:.5rem 0;max-width:90ch}
+.au-presentation-page .au-presentation-crumb a{color:#fff;font-size:15px;text-decoration:underline}
+.au-presentation-page .au-deck-content{display:grid;gap:24px;padding-block:28px 42px}
+.au-presentation-page h2{color:#254d78;font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.28;margin:0 0 12px}
+.au-presentation-page h3{color:#254d78;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.3;margin:0}
+.au-presentation-page p,.au-presentation-page li{font-size:1rem;line-height:1.55;overflow-wrap:break-word}
+.au-deck-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.au-deck-pair>article,.au-deck-pair>section,.au-case-summary,.au-catalogue-card{padding:clamp(15px,2vw,27px);border:1px solid #d0dae4;border-radius:7px;min-width:0;background:#fff}
+.au-case-summary{background:#f4f7fb}
+.au-case-summary p:last-child{margin-bottom:0}
+.au-illustrative,.au-chart-note{color:#536578;font-size:.95rem!important}
+.au-chart{display:grid;gap:13px;margin:20px 0}
+.au-chart-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1.1fr) minmax(55px,max-content);gap:10px;align-items:center;font-size:.92rem;line-height:1.3;min-width:0}
+.au-chart-row strong{font-size:.92rem;text-align:right;white-space:nowrap}
+.au-chart-track{height:20px;background:#edf2f7;position:relative;border-radius:3px;overflow:hidden}
+.au-chart-track.signed:after{content:"";position:absolute;left:50%;top:0;bottom:0;background:#64758b;width:1px}
+.au-chart-bar{position:absolute;top:0;bottom:0;background:#356e9f;border-radius:2px}
+.au-chart-bar.negative{background:#b26c48}
+.au-chart-takeaway{font-weight:650;color:#254d78}
+.au-chart-data summary{cursor:pointer;color:#254d78;font-size:15px;font-weight:650;padding:8px 0}
+.au-chart-data table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+.au-chart-data th,.au-chart-data td{text-align:left;padding:8px;border-bottom:1px solid #d0dae4;overflow-wrap:break-word}
+.au-chart-data td:last-child,.au-chart-data thead th:last-child{text-align:right}
+.au-catalogue-group h2{padding:13px 15px;border-radius:5px;background:#254d78;color:#fff!important}
+.au-catalogue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.au-catalogue-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.au-catalogue-card p{flex:1;margin:0}
+.au-presentation-footer{background:#254d78;color:white;padding:20px 0}
+.au-presentation-footer .container{width:100%;max-width:none!important;box-sizing:border-box;padding-inline:var(--au-page-gutter,24px)!important}
+.au-presentation-footer p,.au-presentation-footer a{color:#fff}
+.au-presentation-page .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:950px){.au-catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .au-presentation-intro,.au-presentation-band{flex-direction:column;align-items:stretch;padding:16px;margin-block:16px}
+ .au-presentation-band .au-presentation-actions{justify-content:flex-start}
+ .au-presentation-band .au-presentation-actions>*{width:100%;min-width:0;white-space:normal}
+ .au-presentation-intro .au-presentation-link{width:100%}
+ .au-deck-pair,.au-catalogue-grid{grid-template-columns:1fr}
+ .au-presentation-page .au-deck-content{gap:16px}
+ .au-chart-row{grid-template-columns:minmax(0,1fr) minmax(45px,0.8fr) minmax(48px,max-content);gap:7px}
+ .au-presentation-page .au-presentation-actions>*{width:100%;justify-content:center}
+}
