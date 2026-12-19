@@ -65,3 +65,102 @@ html,body{max-width:100%;overflow-x:clip!important}
   .site-header .header-layout { padding-inline: 12px !important; }
   .site-header .header-layout .brand .logo.au-approved-logo { width: 36px !important; height: 36px !important; flex-basis: 36px !important; }
 }
+
+
+/* Approved full-bleed desktop hero. The original photograph spans the complete
+   monitor width; only the text receives a contrast gradient. Mobile remains stacked. */
+@media (min-width: 1000px) {
+  .au-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 0;
+    background: #254d78;
+  }
+  .au-hero .au-hero-inner {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: clamp(48px, 5vw, 108px) clamp(28px, 5vw, 144px);
+    min-height: clamp(520px, 43vw, 940px);
+  }
+  .au-hero .au-hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+  }
+  .au-hero .au-hero-photo img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center 37%;
+  }
+  .au-hero .au-hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(14,35,60,.96) 0%, rgba(20,45,72,.9) 26%, rgba(27,52,80,.74) 42%, rgba(27,52,80,.27) 62%, rgba(27,52,80,0) 84%);
+  }
+  .au-hero .au-hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(57%, 1140px);
+    min-width: 0;
+  }
+  .au-hero .au-eyebrow { color: #f1e1c4; font-size: clamp(12px, .85vw, 17px) !important; }
+  .au-hero .au-hero-copy h1 {
+    color: #fff;
+    font-size: clamp(39px, 3.65vw, 88px) !important;
+    line-height: 1.1 !important;
+    white-space: nowrap;
+    letter-spacing: -.037em;
+  }
+  .au-hero .au-hero-copy h1 em { color: #c3dcf0; }
+  .au-hero .au-hero-copy > p:not(.au-eyebrow) {
+    color: #f5f8fb;
+    max-width: min(100%, 800px);
+    font-size: clamp(17px, 1.17vw, 24px);
+  }
+  .au-hero .au-hero-actions .au-primary {
+    background: #356da3;
+    border-color: #9ab9da;
+    color: #fff !important;
+  }
+  .au-hero .au-hero-actions .au-primary:hover { background: #427dac; }
+  .au-hero .au-hero-actions .au-secondary {
+    background: transparent;
+    border-color: #dceafa;
+    color: #fff !important;
+  }
+  .au-hero .au-hero-actions .au-secondary:hover { background: rgba(255,255,255,.12); }
+  .au-hero .au-photo-note {
+    left: auto;
+    right: clamp(28px, 5vw, 144px);
+    bottom: clamp(18px, 2vw, 40px);
+    z-index: 2;
+    width: auto;
+    max-width: 43%;
+    padding: 11px 16px;
+    background: rgba(14,35,60,.82);
+    border-radius: 5px;
+    font-size: clamp(13px, .85vw, 17px);
+  }
+}
+@media (min-width: 651px) and (max-width: 999px) {
+  .au-hero .au-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .au-hero .au-hero-copy h1 {
+    font-size: clamp(39px, 5.5vw, 54px) !important;
+    white-space: nowrap;
+  }
+  .au-hero .au-hero-photo img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+}
