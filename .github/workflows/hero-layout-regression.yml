@@ -121,7 +121,7 @@ jobs:
           (async () => {
             const browser=await chromium.launch();
             try {
-              await Promise.all([320,390,768,1440,1920,3440].map(async width=>{
+              await Promise.all([320,360,390,430,768,1440,1920,3440].map(async width=>{
                 const page=await browser.newPage({viewport:{width,height:900}});
                 await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1' ? r.continue() : r.abort());
                 for(const path of paths){
@@ -132,12 +132,30 @@ jobs:
                     const box=e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return {name:e.id||String(e.className)||e.tagName,left:b.left,right:viewport-b.right,padLeft:parseFloat(s.paddingLeft)||0,padRight:parseFloat(s.paddingRight)||0,width:b.width}};
                     const containers=[...document.querySelectorAll('.site-header .header-layout,.au-compact-header .au-compact-layout,main > section > .container,main > section > .au-wrap,main > .container,main.container,main .service-wrap,.au-detail main > .wrap,.au-detail header:not(.site-header) > .wrap,main > article.wrap,footer .wrap,footer .container')].filter(e=>e.getBoundingClientRect().width>0).map(box);
                     const inner=[...document.querySelectorAll('#contact-form,#software .au-software-credentials')].map(e=>({box:box(e),parent:box(e.parentElement)}));
-                    return {viewport,containers,inner};
+                    const headings=[...document.querySelectorAll('main h1,main h2,main h3,main h4,main h5,main h6')].filter(h=>h.getBoundingClientRect().width>0&&h.getBoundingClientRect().height>0&&h.textContent.trim()).map(h=>{
+                      const box=h.getBoundingClientRect(),style=getComputedStyle(h);
+                      const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),rects=[];
+                      while(walker.nextNode()){const n=walker.currentNode;if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const b of r.getClientRects())if(b.width>0&&b.height>0)rects.push({left:b.left,right:b.right,top:b.top});}
+                      const rows=[];for(const r of rects)if(!rows.some(y=>Math.abs(y-r.top)<4))rows.push(r.top);
+                      const label=h.textContent.trim().replace(/\s+/g,' ');
+                      return {label,tag:h.tagName,width:box.width,left:box.left,right:box.right,lines:rows.length,font:style.fontFamily,size:parseFloat(style.fontSize),hero:!!h.closest('.au-hero'),clipped:rects.some(r=>r.left<box.left-2||r.right>box.right+2)};
+                    });
+                    return {viewport,containers,inner,headings};
                   });
                   assert(result.containers.length>=2,path+' public layout containers must exist');
                   for(const c of result.containers){
                     assert(Math.abs(c.left)<=2&&Math.abs(c.right)<=2, width+' '+path+' '+c.name+' outer page gaps: '+c.left+', '+c.right);
                     assert(c.padLeft<=50&&c.padRight<=50,width+' '+path+' '+c.name+' excessive side padding');
+                  }
+                  if(width<=650){
+                    for(const h of result.headings){
+                      assert(!h.clipped,width+' '+path+' clipped heading: '+h.label);
+                      assert(h.size>=16,width+' '+path+' heading smaller than readable minimum: '+h.label);
+                      assert(h.font.includes('Aptos'),width+' '+path+' inconsistent heading font: '+h.label+' '+h.font);
+                      if(!h.hero&&h.label.length<=38&&h.width>=220) assert(h.lines<=2,width+' '+path+' short heading exceeds two lines: '+h.label+' ('+h.lines+')');
+                    }
+                    const longer=result.headings.filter(h=>!h.hero&&h.lines>2).map(h=>h.label+' ('+h.lines+')');
+                    if(longer.length)console.log('Readability exceptions '+width+'px '+path+': '+longer.join(' | '));
                   }
                   for(const {box,parent} of result.inner){
                     assert(Math.abs(box.left-parent.left-parent.padLeft)<2&&Math.abs(box.right-parent.right-parent.padRight)<2,width+' '+path+' '+box.name+' must fill its parent');
