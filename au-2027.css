@@ -249,76 +249,38 @@ html,body{max-width:100%;overflow-x:clip!important}
 }
 
 
-/* Compact comparison, with the complete original table available on demand.
-   Native details works with mouse, touch and keyboard on every viewport. */
-#compare-packages .pricing-compact-wrap {
-  border: 1px solid #9fb0c1;
-  border-radius: .75rem;
-  overflow: hidden;
-  max-width: 100%;
-  background: #fff;
-}
-#compare-packages .pricing-compact-table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  color: #20364d;
-  text-align: center;
-  font-size: .95rem;
-  line-height: 1.35;
-}
-#compare-packages .pricing-compact-feature { width: 34%; }
-#compare-packages .pricing-compact-table th,
-#compare-packages .pricing-compact-table td {
-  padding: .72rem .65rem;
-  overflow-wrap: anywhere;
-  border-bottom: 1px solid #dce0e5;
-  vertical-align: middle;
-}
-#compare-packages .pricing-compact-table tr > :first-child { text-align: left; }
-#compare-packages .pricing-compact-table thead th { background: #254d78; color: #fff; }
-#compare-packages .pricing-compact-table thead th span { display: block; margin-top: .25rem; color: #e5c28a; font-weight: 700; }
-#compare-packages .pricing-compact-table tbody th { font-weight: 600; }
-#compare-packages .pricing-compact-table tbody tr:nth-child(odd) { background: #f3f5f8; }
-#compare-packages .pricing-compact-table tbody tr:last-child > * { border-bottom: 0; }
-#compare-packages .pricing-compact-table .included { color: #173c61; font-weight: 700; }
-#compare-packages .pricing-compact-table .not-included { color: #566e87; }
-#compare-packages .pricing-comparison-disclosure { margin-top: 1rem; min-width: 0; }
+/* Single collapsed comparison bar. The whole original comparison table
+   stays hidden until the visitor opens it, on both desktop and mobile. */
+#compare-packages .pricing-comparison-disclosure { min-width: 0; margin-top: 0; }
 #compare-packages .pricing-comparison-disclosure > summary {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 1rem;
-  min-height: 44px;
+  min-height: 54px;
   width: 100%;
   cursor: pointer;
   list-style: none;
-  padding: .85rem 1rem;
-  border: 1px solid #285783;
+  padding: .95rem 1.2rem;
+  border: 1px solid #254d78;
   border-radius: .5rem;
-  background: #fff;
-  color: #254d78;
+  background: #254d78;
+  color: #fff;
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
   font-weight: 700;
-  text-align: center;
+  text-align: left;
 }
 #compare-packages .pricing-comparison-disclosure > summary::-webkit-details-marker { display: none; }
-#compare-packages .pricing-comparison-disclosure > summary:hover { background: #edf4fa; }
+#compare-packages .pricing-comparison-disclosure > summary:hover { background: #356da3; border-color: #356da3; }
 #compare-packages .pricing-comparison-disclosure > summary:focus-visible { outline: 3px solid #356da3; outline-offset: 3px; }
-#compare-packages .comparison-symbol::after { content: "+"; font-size: 1.25em; line-height: 1; }
+#compare-packages .comparison-symbol::after { content: "+"; font-size: 1.5em; line-height: 1; }
 #compare-packages .pricing-comparison-disclosure[open] .comparison-symbol::after { content: "−"; }
-#compare-packages .pricing-comparison-disclosure .comparison-label-open,
-#compare-packages .pricing-comparison-disclosure[open] .comparison-label-closed { display: none; }
-#compare-packages .pricing-comparison-disclosure[open] .comparison-label-open { display: inline; }
+#compare-packages .comparison-intro { margin: 1rem 0 .7rem; }
 #compare-packages .pricing-comparison-disclosure > .pricing-table-wrap { margin-top: .8rem; }
 #compare-packages .comparison-scroll-hint { display: none; }
 @media (max-width: 760px) {
-  #compare-packages .pricing-compact-feature { width: 32%; }
-  #compare-packages .pricing-compact-table { font-size: clamp(.72rem, 2.9vw, .88rem); }
-  #compare-packages .pricing-compact-table th,
-  #compare-packages .pricing-compact-table td { padding: .65rem .25rem; }
-  #compare-packages .pricing-compact-table thead th { font-size: clamp(.7rem, 2.8vw, .86rem); }
-  #compare-packages .pricing-compact-table thead th span { font-size: .95em; }
+  #compare-packages .pricing-comparison-disclosure > summary { padding: .85rem 1rem; }
   #compare-packages .comparison-scroll-hint { display: block; margin: .8rem 0 0; }
   #compare-packages .pricing-comparison-disclosure .pricing-table { width: 560px; min-width: 560px; table-layout: fixed; }
   #compare-packages .pricing-comparison-disclosure .pricing-table th:first-child { width: 145px; position: sticky; left: 0; z-index: 1; border-right: 1px solid #dce0e5; }

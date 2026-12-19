@@ -61,12 +61,17 @@ jobs:
               const comparisonToggle = fullComparison.locator('summary');
               assert(await comparisonToggle.isVisible(),'Comparison toggle must be visible');
               assert.equal(await fullComparison.evaluate(el=>el.open),false,'Full comparison must start collapsed');
+              const closed = await fullComparison.evaluate(el=>({height:el.getBoundingClientRect().height,bar:el.querySelector('summary').getBoundingClientRect().height,container:el.parentElement.getBoundingClientRect().height,left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,viewport:document.documentElement.clientWidth}));
+              assert(Math.abs(closed.height-closed.bar)<2&&Math.abs(closed.container-closed.bar)<2,'Only the comparison bar may be visible initially');
+              assert(closed.left>=-1&&closed.right<=closed.viewport+1,'Comparison bar must fit the viewport');
+              assert.equal(await fullComparison.locator('tbody tr').count(),16,'Full original comparison must remain intact');
               await comparisonToggle.evaluate(el=>el.click());
               assert.equal(await fullComparison.evaluate(el=>el.open),true,'Full comparison must open on click');
+              const expanded = await fullComparison.evaluate(el=>el.getBoundingClientRect().height);
+              assert(expanded>closed.height+100,'Full comparison content must be revealed on click');
               await comparisonToggle.evaluate(el=>el.click());
               assert.equal(await fullComparison.evaluate(el=>el.open),false,'Full comparison must close on second click');
-              const compact = await page.locator('#compare-packages .pricing-compact-wrap').evaluate(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right,viewport:document.documentElement.clientWidth}));
-              assert(compact.left>=-1&&compact.right<=compact.viewport+1,'Compact comparison must fit the viewport');
+              assert(Math.abs(await fullComparison.evaluate(el=>el.getBoundingClientRect().height)-closed.height)<2,'Comparison must collapse back to the bar');
               if(width>=1000) {
                 const outsourced = await page.locator('#outsourced > .au-out-layout').evaluate(el=>({left:el.firstElementChild.getBoundingClientRect().left,right:el.lastElementChild.getBoundingClientRect().right,viewport:document.documentElement.clientWidth,copy:el.firstElementChild.getBoundingClientRect().width,image:el.lastElementChild.getBoundingClientRect().width}));
                 assert(outsourced.left<=49&&outsourced.viewport-outsourced.right<=49,'Outsourced block must use full-width gutters');
