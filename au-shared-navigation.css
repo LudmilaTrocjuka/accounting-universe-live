@@ -1,0 +1,29 @@
+/* One header and navigation, all public templates. Existing brand palette retained. */
+.site-header{position:relative!important;background:#254d78!important;border-bottom:1px solid #394b5e!important;color:#fff}
+.site-header .header-layout{display:flex;justify-content:space-between;align-items:center;gap:clamp(12px,1.3vw,24px);box-sizing:border-box;min-height:80px!important;width:100%;margin:0;max-width:none!important}
+.site-header .review-nav,.site-header .review-menu{display:flex;align-items:center;gap:clamp(10px,1.2vw,20px)}
+.site-header .review-menu>a,.site-header .review-menu summary,.site-header .review-contact{font-size:14px;font-weight:600;color:#fff;text-decoration:none;white-space:nowrap;line-height:1.35}
+.site-header .review-menu a:hover,.site-header .review-menu summary:hover{text-decoration:underline}
+.site-header .review-contact{background:#e5c28a;color:#20364d;padding:12px 16px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
+.site-header .review-mobile,.site-header .review-menu .review-contact-mobile{display:none}
+.site-header .nav-group{position:relative}
+.site-header .nav-group summary{cursor:pointer;list-style:none}
+.site-header .nav-group summary::-webkit-details-marker{display:none}
+.site-header .nav-group summary:after{content:" ▾"}
+.site-header .nav-panel{position:absolute;top:calc(100% + 15px);left:-10px;z-index:101;background:#fff;border-radius:5px;border:1px solid #d8dce0;padding:9px;min-width:260px;box-shadow:0 12px 25px #0002}
+.site-header .nav-panel a{display:block;color:#285783;padding:12px;text-decoration:none;font-size:15px;line-height:1.4}
+.site-header :is(a,button,summary):focus-visible{outline:3px solid #e5c28a;outline-offset:3px}
+@media(max-width:1200px){
+ .site-header .review-mobile{display:block;color:white;border:1px solid #68839e;border-radius:5px;padding:10px 12px;background:transparent;font-weight:650;cursor:pointer;min-height:44px}
+ .site-header .review-menu{display:none;position:absolute;top:100%;left:0;right:0;z-index:101;background:#285783;padding:18px 20px;flex-direction:column;align-items:stretch;gap:4px;max-height:70vh;overflow-y:auto}
+ .site-header .review-menu.open{display:flex}
+ .site-header .review-menu>a,.site-header .review-menu summary{padding:10px 6px;font-size:15px;white-space:normal}
+ .site-header .nav-panel{position:static;background:#315d88;box-shadow:none;border:0;min-width:0}
+ .site-header .nav-panel a{color:white;white-space:normal;font-size:15px}
+}
+@media(max-width:680px){
+ .site-header .header-layout{gap:7px!important}
+ .site-header .review-nav>.review-contact{display:none}
+ .site-header .review-menu .review-contact-mobile{display:flex}
+ .site-header .review-mobile{padding:8px 9px;font-size:13px;white-space:nowrap}
+}
