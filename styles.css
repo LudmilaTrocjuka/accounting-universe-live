@@ -1419,3 +1419,38 @@ a.button[href*="zohobookings.eu"]:hover, a.button[href*="zohobookings.eu"]:focus
   #pricing > .container > img { width: 100%; max-width: 100%; left: auto; right: auto; transform: none; }
   a.button[href*="zohobookings.eu"] { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
 }
+
+/* Keep the cookie consent actions inside the phone's layout viewport. */
+@media (max-width: 680px) {
+  .cookie-banner {
+    box-sizing: border-box;
+    left: 1rem;
+    right: auto;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: calc(100vw - 2rem);
+    max-width: calc(100% - 2rem);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cookie-banner > p { margin: 0; overflow-wrap: anywhere; }
+  .cookie-banner .cta-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+  .cookie-banner .btn { min-width: 0; min-height: 44px; white-space: normal; text-align: center; }
+}
+
+/* On touch browsers use the dynamic viewport rather than an enlarged layout viewport. */
+@supports (height: 100dvh) {
+  @media (max-width: 680px) {
+    .cookie-banner {
+      top: calc(100dvh - max(1rem, env(safe-area-inset-bottom)));
+      bottom: auto;
+      transform: translateY(-100%);
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+    }
+  }
+}
