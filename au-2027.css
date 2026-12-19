@@ -220,3 +220,30 @@ html,body{max-width:100%;overflow-x:clip!important}
 @media (max-width: 940px) {
   #services .au-group .au-group-head { min-height: 0; }
 }
+
+
+/* Match the full-width service layout on wide displays, using the same
+   responsive side gutters. Keep the original copy and photograph. */
+#outsourced > .au-out-layout {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(18px, 2vw, 48px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 64px);
+}
+#outsourced .au-out-layout > * { min-width: 0; }
+#outsourced .au-out-layout > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+@media (max-width: 940px) {
+  #outsourced > .au-out-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
