@@ -60,6 +60,15 @@ jobs:
               } else {
                 assert(d.photo.left>=-1&&d.photo.right<=d.viewport+1&&d.photo.top>=d.copy.bottom-1,'Responsive hero must stay inside viewport and stack below text');
               }
+              if(width<=650) {
+                const servicesTitle = await page.locator('#services .au-section-head h2').evaluate(h=>{
+                  const b=h.getBoundingClientRect();
+                  return {left:b.left,right:b.right,lines:[...h.querySelectorAll('.au-services-heading-line')].map(s=>{const r=document.createRange();r.selectNodeContents(s);return {text:s.textContent,rects:[...r.getClientRects()].map(r=>({left:r.left,right:r.right,top:r.top}))}})};
+                });
+                assert.deepEqual(servicesTitle.lines.map(l=>l.text),['Financial support for','every stage of your business']);
+                assert(servicesTitle.lines.every(l=>l.rects.length===1&&l.rects[0].left>=servicesTitle.left-1&&l.rects[0].right<=servicesTitle.right+1),'Mobile services heading lines must not wrap or clip');
+                assert(servicesTitle.lines[1].rects[0].top>servicesTitle.lines[0].rects[0].top,'Mobile services heading must occupy two distinct lines');
+              }
               const fullComparison = page.locator('#full-package-comparison');
               const comparisonToggle = fullComparison.locator('summary');
               assert(await comparisonToggle.isVisible(),'Comparison toggle must be visible');

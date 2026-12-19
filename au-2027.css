@@ -342,3 +342,18 @@ html,body{max-width:100%;overflow-x:clip!important}
     text-size-adjust: 100%;
   }
 }
+
+
+/* Phone services heading: two meaningfully grouped lines, without clipping. */
+@media (max-width: 650px) {
+  #services .au-section-head h2 {
+    font-size: clamp(18px, 6.1vw, 30px) !important;
+    line-height: 1.16 !important;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  #services .au-services-heading-line {
+    display: block;
+    white-space: nowrap;
+  }
+}
