@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-18T18:05:00.000Z",
+  "lastCheckedAt": "2026-12-21T18:05:00.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -96,7 +96,9 @@
     "6b23c1c57003560018774e1d",
     "6b23c1b7918b6a14d147418e",
     "6b25294318f908a548d2c5a5",
-    "6b252950860507697de77952"
+    "6b252950860507697de77952",
+    "6b2588e46fd6c774bcc483f2",
+    "6b26808187352906be259437"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -1667,6 +1669,51 @@
             {
               "type": "image",
               "source": "https://www.accounting-universe.co.uk/images/au-abta-festive-travel-2026.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hospitality-card-settlement-reconciliation",
+      "title": "Does your till reconcile to your bank?",
+      "summary": "An illustrative pub example shows how to reconcile card takings, merchant fees, refunds and settlement timing to bank receipts.",
+      "publishedAt": "2026-12-21T10:02:29.541Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b2588e46fd6c774bcc483f2",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-21T10:03:11.149Z",
+          "text": "Does your till reconcile to your bank?\n\nA busy festive shift is not finished when the till closes.\n\nImagine a pub records £2,400 in card takings. If its payment provider deducts £36 in merchant fees and there are no other adjustments, the expected bank settlement is £2,364.\n\nBut sales and settlements may fall on different dates. Refunds, chargebacks and other adjustments can also create differences.\n\nThree checks for hospitality operators:\n• Match EPOS card takings to payment provider reports.\n• Reconcile settlement amounts, fees and adjustments to bank receipts.\n• Investigate unsettled batches and unexplained differences.\n\nAt AU Finance & Advisory, we help UK pubs, bars and restaurants strengthen financial controls and gain a clearer picture of their business.\n\nBook a free 30-minute consultation:\nhttps://www.accounting-universe.co.uk/hospitality-finance.html?utm_source=linkedin&utm_medium=social&utm_campaign=au_client_growth_dec2026\n\nIllustrative figures, not client data.\n\n#HospitalityFinance #FinancialControl #UKHospitality",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7540718502341500928",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-hospitality-card-settlement-2026-12-21.png",
+              "width": 1672,
+              "height": 941,
+              "alt": "Festive pub bar with a card terminal and illustrative reconciliation: £2,400 card takings minus £36 merchant fees equals £2,364 expected bank settlement."
+            }
+          ]
+        },
+        {
+          "id": "6b26808187352906be259437",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-21T10:02:29.541Z",
+          "text": "£2,400 in card takings. £2,364 in your bank.\n\nCan you explain every difference?\n\nMerchant fees, refunds and settlement delays all matter.\n\nDoes your till reconcile to your bank?\n\nhttps://www.accounting-universe.co.uk/hospitality-finance.html?utm_source=x&utm_medium=social&utm_campaign=au_client_growth_dec2026\n\n#UKHospitality #PubOwners #Restaurants #FinancialControl",
+          "url": "https://x.com/1968713751999168512/status/2134952638642860167",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-hospitality-card-settlement-2026-12-21.png",
               "width": 1672,
               "height": 941,
               "alt": ""
