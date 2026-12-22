@@ -10,22 +10,7 @@ if (toggle && menu) {
   });
 }
 
-// Cookie banner
-const banner = document.getElementById('cookie-banner');
-const acceptBtn = document.getElementById('accept-cookies');
-const rejectBtn = document.getElementById('reject-cookies');
-const COOKIE_KEY = 'cookie-consent';
-function hideBanner() { if (banner) banner.classList.add('hidden'); }
-try {
-  const saved = localStorage.getItem(COOKIE_KEY);
-  if (saved) hideBanner();
-  if (acceptBtn) acceptBtn.addEventListener('click', () => {
-    localStorage.setItem(COOKIE_KEY, 'accepted'); hideBanner();
-  });
-  if (rejectBtn) rejectBtn.addEventListener('click', () => {
-    localStorage.setItem(COOKIE_KEY, 'rejected'); hideBanner();
-  });
-} catch (e) {}
+// Cookie consent is managed by the shared analytics consent script.
 
 // Unified general enquiry and free consultation request form.
 const form = document.getElementById('contact-form');
