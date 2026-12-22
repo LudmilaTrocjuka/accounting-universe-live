@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-21T18:05:00.000Z",
+  "lastCheckedAt": "2026-12-22T18:00:00.000Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -98,7 +98,11 @@
     "6b25294318f908a548d2c5a5",
     "6b252950860507697de77952",
     "6b2588e46fd6c774bcc483f2",
-    "6b26808187352906be259437"
+    "6b26808187352906be259437",
+    "6b26808087352906be25941a",
+    "6b2679b5b69b913abbc67c29",
+    "6b2679b14d1fecd24aad5f78",
+    "6b2588e56fd6c774bcc483f3"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -1717,6 +1721,96 @@
               "width": 1672,
               "height": 941,
               "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "christmas-greetings-2026",
+      "title": "Christmas wishes from AU Finance & Advisory",
+      "summary": "Seasonal greetings to our clients, partners and friends across hospitality and travel.",
+      "publishedAt": "2026-12-22T14:04:16.859Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b2679b5b69b913abbc67c29",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-22T14:04:16.859Z",
+          "text": "To our clients, partners and friends across the hospitality and travel industries, thank you for your trust and support.\n\nWishing you and your loved ones a wonderful Christmas filled with warmth, happiness and memorable moments.\n\nWith warmest wishes,\nAU Finance & Advisory",
+          "url": "https://x.com/1968713751999168512/status/2135375874681610607",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-christmas-london-2026.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "id": "6b2679b14d1fecd24aad5f78",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-22T14:04:41.770Z",
+          "text": "To our clients, partners and friends across the hospitality and travel industries, thank you for your trust and support.\n\nWishing you and your loved ones a wonderful Christmas filled with warmth, happiness and memorable moments.\n\nWith warmest wishes,\nAU Finance & Advisory",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7541141668025139200",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-christmas-london-2026.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "travel-currency-exposure-december-2026",
+      "title": "Are you tracking your currency exposure?",
+      "summary": "An illustrative €5,000 supplier invoice shows how exchange-rate movements can change a UK travel business's sterling costs before transaction fees.",
+      "publishedAt": "2026-12-22T10:02:09.340Z",
+      "guideUrl": "/travel-industry-accounting.html",
+      "posts": [
+        {
+          "id": "6b26808087352906be25941a",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-22T10:02:09.340Z",
+          "text": "Your customers pay in pounds. Your suppliers charge in euros.\n\nA €5,000 supplier invoice could cost £181.16 more because the exchange rate changes.\n\nAre you tracking your currency exposure?\n\nhttps://www.accounting-universe.co.uk/travel-industry-accounting.html?utm_source=x&utm_medium=social&utm_campaign=au_client_growth_dec2026\n\n#TravelIndustry #TravelAgents #TravelFinance #FinancialControl",
+          "url": "https://x.com/1968713751999168512/status/2135314941863149717",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-travel-currency-control-2026-12-22.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "id": "6b2588e56fd6c774bcc483f3",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-22T10:02:56.866Z",
+          "text": "Your customers pay in pounds. Your suppliers charge in euros.\n\nA UK travel business expects to pay a €5,000 supplier invoice. At the quotation rate of £1 = €1.20, the estimated cost is £4,166.67.\n\nIf the payment rate is £1 = €1.15, the sterling cost rises to £4,347.83 — an additional £181.16 before transaction fees.\n\nThe booking has not changed, but the sterling cost has.\n\nAre you tracking:\n• Exchange rates used when preparing quotations?\n• Actual sterling supplier costs and currency differences?\n• Outstanding foreign-currency supplier commitments?\n\nAt AU Finance & Advisory, we help UK travel agencies and tour operators with multi-currency reconciliation, financial control and management reporting.\n\nBook a free 30-minute consultation:\nhttps://www.accounting-universe.co.uk/travel-industry-accounting.html?utm_source=linkedin&utm_medium=social&utm_campaign=au_client_growth_dec2026\n\nIllustrative exchange rates, not a market forecast.\n\n#TravelIndustry #TravelFinance #FinancialManagement",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7541080828278153217",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-travel-currency-control-2026-12-22.png",
+              "width": 1672,
+              "height": 941,
+              "alt": "Mediterranean seaside terrace with an illustrative €5,000 supplier invoice: £4,167 at quotation compared with £4,348 at payment, £181 extra before fees."
             }
           ]
         }
