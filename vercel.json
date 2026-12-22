@@ -4,6 +4,11 @@
       "source": "/business-plans-investment-preparation.html",
       "destination": "/business-planning.html",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "functions": {
