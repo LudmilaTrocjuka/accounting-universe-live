@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-23T05:32:36.386Z",
+  "lastCheckedAt": "2026-12-23T18:00:00Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -106,7 +106,9 @@
     "6b1fd86f48491a1b49a667b5",
     "6b1fd872799ad0f88f33fdcd",
     "6b2b5caf0e2d6912ecd612b6",
-    "6b2b5caca7f3c17585bf2be1"
+    "6b2b5caca7f3c17585bf2be1",
+    "6b2b6070a30292cd83501bd0",
+    "6b2b6114a30292cd83504546"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -2029,6 +2031,51 @@
               "width": 1672,
               "height": 941,
               "alt": "AU free UK hospitality tool graphic showing illustrative £60,000 monthly net sales, 68% gross margin and £5,300 operating contribution, with a call to try the calculator."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "investment-preparation-pitch-support-december-2026",
+      "title": "Investment preparation & pitch support",
+      "summary": "Financial projections, working capital and funding requirements, break-even analysis and scenarios help prepare the financial case for a business’s own investor discussions.",
+      "publishedAt": "2026-12-23T10:00:23.689Z",
+      "guideUrl": "https://www.accounting-universe.co.uk/business-planning.html#investment-preparation",
+      "posts": [
+        {
+          "id": "6b2b6070a30292cd83501bd0",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-23T10:00:42.528Z",
+          "text": "Preparing an investor presentation? Start with a financial case you can explain.\n\nWe prepare financial projections, working capital and funding requirements, break-even analysis and base/downside scenarios for your own investment discussions. An agreed editable financial model and supporting schedules help connect the commercial story with its assumptions.\n\nExplore the service and book a free 30-minute initial consultation:\nhttps://www.accounting-universe.co.uk/business-planning.html?utm_source=linkedin&utm_medium=social&utm_campaign=au_full_service_catalogue_2026_27&utm_content=investment-preparation#investment-preparation\n\n#BusinessPlanning #InvestmentPreparation",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7541442654757355520",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-catalogue-2026-27/investment-preparation.jpg",
+              "width": 1200,
+              "height": 675,
+              "alt": "Investment preparation & pitch support — AU Finance & Advisory graphic: Financial projections; Funding & working capital; Investor pitch documentation. Book a free 30-minute initial consultation."
+            }
+          ]
+        },
+        {
+          "id": "6b2b6114a30292cd83504546",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-23T10:00:23.689Z",
+          "text": "Preparing an investor pitch? AU prepares financial projections, funding requirements and scenario analysis for your own investor discussions.\n\nhttps://www.accounting-universe.co.uk/business-planning.html?utm_source=x&utm_medium=social&utm_campaign=au_full_service_catalogue_2026_27&utm_content=investment-preparation#investment-preparation\n\n#BusinessPlanning #InvestmentPreparation",
+          "url": "https://x.com/1968713751999168512/status/2135676886822842664",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-catalogue-2026-27/investment-preparation.jpg",
+              "width": 1200,
+              "height": 675,
+              "alt": "Investment preparation & pitch support — AU Finance & Advisory graphic: Financial projections; Funding & working capital; Investor pitch documentation. Book a free 30-minute initial consultation."
             }
           ]
         }
