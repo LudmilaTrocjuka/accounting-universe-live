@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {load}=require('cheerio');
 const read=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
-const routes=["business-refinancing-lender-readiness.html","hospitality-financial-management-control.html","financial-modelling-forecasting.html","business-planning.html","hmrc-companies-house-compliance.html","dormant-company-accounts.html","tips-tronc-advisory.html","hospitality-profitability-review.html","annual-accounts-financial-statements.html","corporation-tax-vat-hmrc.html","companies-house-compliance.html","payroll-employee-reporting.html","management-reporting.html","specialist-business-reporting.html","accounting-starter.html","accounting-standard.html","accounting-premium.html"];
+const routes=["investment-preparation.html","outsourced-finance-director.html","making-tax-digital-support.html","xero-setup-migration.html","specialist-vat-toms.html","bookkeeping-reconciliation.html","business-refinancing-lender-readiness.html","hospitality-financial-management-control.html","financial-modelling-forecasting.html","business-planning.html","hmrc-companies-house-compliance.html","dormant-company-accounts.html","tips-tronc-advisory.html","hospitality-profitability-review.html","annual-accounts-financial-statements.html","corporation-tax-vat-hmrc.html","companies-house-compliance.html","payroll-employee-reporting.html","management-reporting.html","specialist-business-reporting.html","accounting-starter.html","accounting-standard.html","accounting-premium.html"];
 test('All second-level services and packages are linked from the homepage and sitemap',()=>{
  const home=read('index.html'), sitemap=read('sitemap.xml');
  for(const r of routes){const html=read(r);assert.ok(home.includes('href="/'+r+'"'),r+' homepage link');assert.ok(sitemap.includes('https://www.accounting-universe.co.uk/'+r+'</loc>'),r+' sitemap');assert.match(html,/<html lang="en-GB"/);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,r+' H1');assert.ok(html.includes('rel="canonical" href="https://www.accounting-universe.co.uk/'+r+'"'),r+' canonical');assert.match(html,/accountinguniverselimited\.zohobookings\.eu/);assert.doesNotMatch(html,/href=["'][^"']+\.(?:pptx?|pdf|xlsx?)(?:["'?#])/i,r+' no document downloads');}
@@ -42,9 +42,9 @@ test('Each service explains its full scope directly and the current three-group 
  }
  const $=load(read('index.html'));
  const groups={
-  accounting:['accounting-starter.html','corporation-tax-vat-hmrc.html','payroll-employee-reporting.html','annual-accounts-financial-statements.html','companies-house-compliance.html','hmrc-companies-house-compliance.html','dormant-company-accounts.html','knowledge-centre.html#making-tax-digital-april-2027-readiness'],
+  accounting:['bookkeeping-reconciliation.html','corporation-tax-vat-hmrc.html','payroll-employee-reporting.html','annual-accounts-financial-statements.html','companies-house-compliance.html','hmrc-companies-house-compliance.html','dormant-company-accounts.html','making-tax-digital-support.html','specialist-vat-toms.html','xero-setup-migration.html'],
   financial:['management-reporting.html','outsourced-financial-controller.html','hospitality-financial-management-control.html','financial-modelling-forecasting.html','cash-flow-forecasting.html','hospitality-profitability-review.html','tips-tronc-advisory.html','specialist-business-reporting.html','travel-agency-reconciliation.html'],
-  advisory:['business-planning.html','business-planning.html#investment-preparation','financial-modelling-forecasting.html#modelling','business-refinancing-lender-readiness.html','#finance-director']
+  advisory:['business-planning.html','investment-preparation.html','financial-modelling-forecasting.html#modelling','business-refinancing-lender-readiness.html','outsourced-finance-director.html']
  };
  for(const [id,destinations] of Object.entries(groups)){
   const group=$('#services details#'+id);
@@ -150,7 +150,7 @@ test('Pricing comparison and services reflect the approved monthly fees and extr
 test('Owner-approved refinancing and investment preparation remain directly accessible in Business Planning & Advisory',()=>{
  const $=load(read('index.html')), advisory=$('#services #advisory');
  assert.equal(advisory.find('a[href="/business-refinancing-lender-readiness.html"]').length,1);
- assert.equal(advisory.find('a[href="/business-planning.html#investment-preparation"]').length,1);
+ assert.equal(advisory.find('a[href="/investment-preparation.html"]').length,1);
  const refinance=load(read('business-refinancing-lender-readiness.html'));
  assert.equal(refinance('h1').text(),'Business Refinancing & Lender Readiness');
  for(const term of [/debt.service/i,/lender.ready/i,/working capital/i,/funding requirements/i])assert.match(refinance('.service-scope').text(),term);
@@ -162,3 +162,6 @@ test('Owner-approved refinancing and investment preparation remain directly acce
  assert.match(investment.text(),/financial model/i);
  assert.ok(!(JSON.parse(read('vercel.json')).redirects||[]).some(r=>['/business-refinancing-lender-readiness.html','/business-planning.html'].includes(r.source)));
 });
+
+
+test('Six approved service pages have distinct searchable landing pages while previous campaign destinations remain valid',()=>{const $=load(read('index.html'));const sm=load(read('sitemap.xml'),{xmlMode:true});const paths=["investment-preparation.html","outsourced-finance-director.html","making-tax-digital-support.html","xero-setup-migration.html","specialist-vat-toms.html","bookkeeping-reconciliation.html"];const titles=new Set(),descs=new Set();for(const p of paths){const page=load(read(p));assert.equal(page('main h1').length,1);assert.equal(page('script[type="application/ld+json"]').length,1);const schema=JSON.parse(page('script[type="application/ld+json"]').text());assert.equal(schema['@type'],'Service');assert.equal(schema.url,'https://www.accounting-universe.co.uk/'+p);assert.equal(schema.name,page('main h1').text());assert.ok(page('.service-scope .scope-item').length>=4);assert.ok($('a[href="/'+p+'"]').length);assert.equal(sm('loc').filter((_,e)=>sm(e).text()===schema.url).length,1);titles.add(page('title').text());descs.add(page('meta[name=description]').attr('content'));for(const href of page('main a[href]').map((_,e)=>page(e).attr('href')).get()){const m=href.match(/^\/([^?#/:]+\.html)(?:[#?].*)?$/);if(m)assert.ok(sm('loc').toArray().some(e=>sm(e).text()==='https://www.accounting-universe.co.uk/'+m[1]),p+' related '+href)}}assert.equal(titles.size,6);assert.equal(descs.size,6);assert.equal(load(read('business-planning.html'))('#investment-preparation').length,1);assert.equal($('#finance-director').length,1);assert.equal($('#additional-accounting-services').length,1);assert.equal(load(read('knowledge-centre.html'))('#making-tax-digital-april-2027-readiness').length,1);});

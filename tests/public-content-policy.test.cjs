@@ -57,10 +57,11 @@ test('Approved organic services and factual accounting terminology are not a bla
 
 // Keep every currently approved catalogue page in the regression suite. This
 // is not an allowlist limiting future additions: it protects this baseline.
-test('All 23 approved catalogue destinations are linked and their actual service copy passes the organic policy',()=>{
+test('All 29 approved catalogue destinations are linked and their actual service copy passes the organic policy',()=>{
  const {load}=require('cheerio');
  const root=path.join(__dirname,'..');
  const pages=[
+  'investment-preparation.html','outsourced-finance-director.html','making-tax-digital-support.html','xero-setup-migration.html','specialist-vat-toms.html','bookkeeping-reconciliation.html',
   'accounting-premium.html','accounting-standard.html','accounting-starter.html',
   'annual-accounts-financial-statements.html','business-planning.html','business-refinancing-lender-readiness.html',
   'cash-flow-forecasting.html','companies-house-compliance.html','corporation-tax-vat-hmrc.html',
