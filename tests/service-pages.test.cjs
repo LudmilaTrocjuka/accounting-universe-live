@@ -3,6 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
+const {load}=require('cheerio');
 const read=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
 const routes=["business-refinancing-lender-readiness.html","hospitality-financial-management-control.html","financial-modelling-forecasting.html","business-planning.html","hmrc-companies-house-compliance.html","dormant-company-accounts.html","tips-tronc-advisory.html","hospitality-profitability-review.html","annual-accounts-financial-statements.html","corporation-tax-vat-hmrc.html","companies-house-compliance.html","payroll-employee-reporting.html","management-reporting.html","specialist-business-reporting.html","accounting-starter.html","accounting-standard.html","accounting-premium.html"];
 test('All second-level services and packages are linked from the homepage and sitemap',()=>{
@@ -18,11 +19,43 @@ test('Package starting prices match the homepage, detail pages and package finde
  }
  const config=JSON.parse(read('vercel.json'));assert.ok(!(config.redirects||[]).some(r=>r.source==='/hospitality-finance.html'));
 });
-test('Hospitality industry navigation and advisory card lead to different pages',()=>{const h=read('index.html');const card=h.match(/<article class="advisory-card">\s*<span class="advisory-index">01 · HOSPITALITY<\/span>[\s\S]*?<\/article>/)[0];assert.ok(card.includes('href="/hospitality-financial-management-control.html"'));assert.ok(h.includes('<li><a href="hospitality-finance.html">Hospitality</a>'));const service=read('hospitality-financial-management-control.html');assert.ok(service.includes('<h1>Hospitality Financial Management &amp; Control</h1>'));assert.doesNotMatch(service,/<h[123][^>]*>[^<]*Tronc/i);});
+test('Hospitality industry and financial-management advisory have distinct direct destinations',()=>{
+ const $=load(read('index.html'));
+ assert.equal($('#industries a[href="/hospitality-finance.html"]').length>=1,true,'Hospitality industry destination');
+ assert.equal($('#financial a[href="/hospitality-financial-management-control.html"]').length,1,'Hospitality financial management destination');
+ const industry=load(read('hospitality-finance.html')), service=load(read('hospitality-financial-management-control.html'));
+ assert.notEqual(industry('h1').text(), service('h1').text());
+ assert.equal(service('h1').text(),'Hospitality Financial Management & Control');
+ assert.doesNotMatch(service('main h1, main h2, main h3').text(),/Tronc/i);
+});
 
 test('Tronc advisory is not embedded in either hospitality finance page',()=>{for(const r of ['hospitality-finance.html','hospitality-financial-management-control.html'])assert.doesNotMatch(read(r),/<h[123][^>]*>[^<]*Tronc/i);assert.match(read('hospitality-finance.html'),/id="service-scope-heading"/);assert.match(read('tips-tronc-advisory.html'),/<h1>Tips, Tronc &amp; Staff Cost Advisory<\/h1>/);});
 
-test('Each service explains its full scope directly on the destination page',()=>{for(const r of routes){const html=read(r);assert.match(html,/id="service-scope-heading"/,r);assert.ok((html.match(/class="scope-item"/g)||[]).length>=3,r);assert.doesNotMatch(html.match(/<section class="service-scope"[\s\S]*?<\/section>/)[0],/<a\b/i,r+' scope should not require navigation');}const h=read('index.html');assert.equal((h.match(/class="services-detail service-direct-link"/g)||[]).length,6);});
+test('Each service explains its full scope directly and the current three-group catalogue links to it',()=>{
+ for(const r of routes){
+  const $=load(read(r)),scope=$('section.service-scope');
+  assert.equal(scope.length,1,r+' scope');
+  assert.equal(scope.find('#service-scope-heading').length,1,r+' scope heading');
+  assert.ok(scope.find('.scope-item').length>=3,r+' scope items');
+  assert.equal(scope.find('a, details').length,0,r+' scope must not require navigation');
+  for(const item of scope.find('.scope-item').toArray()){assert.ok($(item).find('h3').text().trim(),r+' item title');assert.ok($(item).find('p').text().trim().length>=45,r+' substantive item');}
+ }
+ const $=load(read('index.html'));
+ const groups={
+  accounting:['accounting-starter.html','corporation-tax-vat-hmrc.html','payroll-employee-reporting.html','annual-accounts-financial-statements.html','companies-house-compliance.html','hmrc-companies-house-compliance.html','dormant-company-accounts.html','knowledge-centre.html#making-tax-digital-april-2027-readiness'],
+  financial:['management-reporting.html','outsourced-financial-controller.html','hospitality-financial-management-control.html','financial-modelling-forecasting.html','cash-flow-forecasting.html','hospitality-profitability-review.html','tips-tronc-advisory.html','specialist-business-reporting.html','travel-agency-reconciliation.html'],
+  advisory:['business-planning.html','business-planning.html#investment-preparation','financial-modelling-forecasting.html#modelling','business-refinancing-lender-readiness.html','#finance-director']
+ };
+ for(const [id,destinations] of Object.entries(groups)){
+  const group=$('#services details#'+id);
+  assert.equal(group.length,1,id+' group');
+  assert.ok(group.find('summary h3').text().trim(),id+' group label');
+  const actual=group.find('ul a[href]').map((_,el)=>$(el).attr('href')).get();
+  for(const dest of destinations)assert.ok(actual.includes(dest.startsWith('#')?dest:'/'+dest),id+' missing '+dest);
+  assert.equal(new Set(actual).size,actual.length,id+' duplicate links');
+ }
+ assert.ok($('#finance-director').text().includes('Finance Director support'));
+});
 
 const exactCatalogue={
   "annual-accounts-financial-statements.html": [
@@ -89,8 +122,43 @@ const exactCatalogue={
 };
 const legacyRoutes=["hospitality-finance.html","travel-industry-accounting.html","restaurant-accounting.html","outsourced-financial-controller.html","travel-agency-reconciliation.html","cash-flow-forecasting.html"];
 test('All 49 original accounting catalogue positions have separate headings and descriptions in the original order',()=>{let total=0;for(const [r,expected] of Object.entries(exactCatalogue)){const section=read(r).match(/<section class="service-scope"[\s\S]*?<\/section>/)[0];const items=[...section.matchAll(/<div class="scope-item"><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>/g)];assert.deepEqual(items.map(x=>x[1]),expected,r);for(const item of items)assert.ok(item[2].length>100,r+' description');total+=items.length;}assert.equal(total,49);});
-test('Existing industry and specialist pages use the common service format and require no further navigation to understand their scope',()=>{const home=read('index.html');for(const r of legacyRoutes){const h=read(r),s=h.match(/<section class="service-scope"[\s\S]*?<\/section>/)[0];assert.match(h,/<body class="au-service-page">/);assert.equal((s.match(/class="scope-item"/g)||[]).length,4,r);assert.doesNotMatch(s,/<a\b|<details\b/i,r);assert.ok(home.includes('href="/'+r+'"')||home.includes('href="'+r+'"'),r);assert.ok(h.includes('rel="canonical" href="https://www.accounting-universe.co.uk/'+r+'"'));assert.doesNotMatch(h.match(/<main id="main">[\s\S]*?<\/main>/)[0],/href=["']\/?[^"'#:\/]+\.html["']/i,r+' no third-level page');}});
+test('Industry and specialist pages have self-contained scope and only optional onward reading',()=>{
+ const home=load(read('index.html'));
+ const catalogueRoutes=new Set([...routes,...legacyRoutes]);
+ const sitemap=read('sitemap.xml');
+ for(const r of legacyRoutes){
+  const $=load(read(r)), scope=$('main section.service-scope');
+  assert.equal($('body.au-service-page').length,1,r+' common layout');
+  assert.equal(scope.length,1,r+' scope');
+  assert.equal(scope.find('.scope-item').length,4,r+' four scope items');
+  assert.equal(scope.find('a, details').length,0,r+' no navigation needed within scope');
+  for(const item of scope.find('.scope-item').toArray()){assert.ok($(item).find('h3').text().trim(),r+' item title');assert.ok($(item).find('p').text().trim().length>=45,r+' substantive item');}
+  assert.ok(home('a[href="/'+r+'"], a[href="'+r+'"]').length,r+' homepage link');
+  assert.equal($('link[rel=canonical]').attr('href'),'https://www.accounting-universe.co.uk/'+r);
+  // Client presentations, related services and SEO guides are allowed only as
+  // supplementary links outside the complete scope; internal HTML targets
+  // must be discoverable rather than dead links.
+  $('main a[href]').each((_,el)=>{
+   const href=$(el).attr('href'),match=href.match(/^\/?([^#?/:]+\.html)(?:[#?].*)?$/);
+   if(match)assert.ok(catalogueRoutes.has(match[1])||sitemap.includes('https://www.accounting-universe.co.uk/'+match[1]+'</loc>'),r+' unknown linked destination '+href);
+  });
+ }
+});
 
 test('Pricing comparison and services reflect the approved monthly fees and extra rates',()=>{const h=read('index.html');for(const id of ['compare-packages','additional-accounting-services','specialist-service-fees','engagement-terms'])assert.ok(h.includes('id="'+id+'"'));for(const price of ['From £195','From £395','From £695','£50 per hour','£120 per hour','£60 + Companies House filing fee'])assert.ok(h.includes(price));assert.match(h,/Monthly review meeting/);assert.match(h,/Monthly fees are payable in advance/);assert.doesNotMatch(h,/£45 per hour/);for(const tier of ['starter','standard','premium'])assert.match(read('accounting-'+tier+'.html'),/£50 per hour/);});
 
-test('Owner-approved refinancing support is restored as the fourth of eight core service cards without a redirect',()=>{const h=read('index.html');const grid=h.match(/<div class="advisory-grid"[\s\S]*?<\/div>/)[0];assert.equal((grid.match(/class="advisory-card"/g)||[]).length,8);assert.match(grid,/04 · REFINANCING SUPPORT/);assert.match(grid,/08 · HOSPITALITY PERFORMANCE/);assert.match(grid,/href="\/business-refinancing-lender-readiness.html"/);assert.match(read('business-refinancing-lender-readiness.html'),/we do not provide regulated credit broking/i);assert.ok(!(JSON.parse(read('vercel.json')).redirects||[]).some(r=>r.source==='/business-refinancing-lender-readiness.html'));});
+test('Owner-approved refinancing and investment preparation remain directly accessible in Business Planning & Advisory',()=>{
+ const $=load(read('index.html')), advisory=$('#services #advisory');
+ assert.equal(advisory.find('a[href="/business-refinancing-lender-readiness.html"]').length,1);
+ assert.equal(advisory.find('a[href="/business-planning.html#investment-preparation"]').length,1);
+ const refinance=load(read('business-refinancing-lender-readiness.html'));
+ assert.equal(refinance('h1').text(),'Business Refinancing & Lender Readiness');
+ for(const term of [/debt.service/i,/lender.ready/i,/working capital/i,/funding requirements/i])assert.match(refinance('.service-scope').text(),term);
+ assert.match(refinance('main').text(),/we do not provide regulated credit broking/i);
+ const business=load(read('business-planning.html')), investment=business('#investment-preparation');
+ assert.equal(investment.length,1);
+ assert.match(investment.text(),/investor presentations/i);
+ assert.match(investment.text(),/funding and working capital requirements/i);
+ assert.match(investment.text(),/financial model/i);
+ assert.ok(!(JSON.parse(read('vercel.json')).redirects||[]).some(r=>['/business-refinancing-lender-readiness.html','/business-planning.html'].includes(r.source)));
+});
