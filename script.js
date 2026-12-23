@@ -293,6 +293,7 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
     for (const item of feed) {
       const date = item.updatedAt || item.date;
       if (!date || date > today || Date.parse(today)-Date.parse(date)>=45*86400000 || !item.summary || item.summary.trim().length<35) continue;
+      if(item.restored && item.live===false && (!item.retrievedAt || Date.now()-Date.parse(item.retrievedAt)>=(item.source==='BBPA'?30:7)*86400000))continue;
       const prior=selected.get(item.url);
       if(!prior || date>(prior.updatedAt||prior.date))selected.set(item.url,item);
     }
@@ -304,15 +305,16 @@ if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
       .sort((a,b)=>Number(Boolean(b.pinned))-Number(Boolean(a.pinned)) ||
         (b.updatedAt||b.date||'').localeCompare(a.updatedAt||a.date||'') ||
         (b.date||'').localeCompare(a.date||'') || a.source.localeCompare(b.source));
-    // Keep only the latest matching article from each publisher.
+    // Keep the latest matching item from each publisher and reviewed restored articles.
     const seenSources=new Set();
     const latestBySource=matching.filter(item=>{
       if(seenSources.has(item.source))return false;
       seenSources.add(item.source);
       return true;
     });
-    const ordered=[...latestBySource,...matching.filter(item=>!latestBySource.includes(item)&&item.live!==false)];
-    const selected=ordered.slice(0,limit===7?latestBySource.length:latestBySource.length+limit-7);
+    const restored=matching.filter(item=>item.restored&&!latestBySource.includes(item));
+    const ordered=[...latestBySource,...restored,...matching.filter(item=>!latestBySource.includes(item)&&!restored.includes(item)&&item.live!==false)];
+    const selected=ordered.slice(0,latestBySource.length+restored.length+Math.max(0,limit-7));
     grid.replaceChildren();
     status.textContent=selected.length?'Latest publisher updates · Publication and update dates are shown on each article.':'No matching articles available. Please see the original publishers below.';
     selected.forEach(item=>{

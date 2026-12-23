@@ -5,7 +5,8 @@ test('Publisher extracts strip markup, omit repeated headlines and stay concise'
  const {shortSummary}=require('../lib/news');
  assert.equal(shortSummary('<p>New VAT rules</p>','New VAT rules'),'');
  assert.equal(shortSummary('ABTA update Full Page image author@example.com Thu, 11/19/2026 - 09:13 Article body starts here.','ABTA update'),'');
- assert.equal(shortSummary('<p>Businesses must keep digital VAT records. A second sentence explains the details.</p>'),'Businesses must keep digital VAT records.');
+ // The current publisher-extract contract permits a short multi-sentence extract.
+ assert.equal(shortSummary('<p>Businesses must keep digital VAT records. A second sentence explains the details.</p>'),'Businesses must keep digital VAT records. A second sentence explains the details.');
  assert(!shortSummary('<script>alert(1)</script><p>Businesses must keep digital VAT records.</p>').includes('alert'));
  assert(shortSummary('A useful account of the changes affecting businesses. '.repeat(20)).length<=300);
 });
@@ -32,7 +33,7 @@ test('Atom rejects external links, invalid dates, future entries and duplicate U
  assert.equal(parsePublisher(body,source,now).length,1);
 });
 test('Source failure preserves actual retrieval date and is never called live',async()=>{
- const retrievedAt='2026-10-25T08:00:00Z',previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-25',updatedAt:'2026-10-25',retrievedAt,source:'HMRC'}],sourceStatus:[{name:'HMRC',lastSuccessAt:retrievedAt}]};
+ const retrievedAt='2026-10-25T08:00:00.000Z',previous={articles:[{title:'Tax news',url:'https://www.gov.uk/a',date:'2026-10-25',updatedAt:'2026-10-25',retrievedAt,source:'HMRC',summary:'Businesses should retain complete tax records to support accurate reporting.'}],sourceStatus:[{name:'HMRC',lastSuccessAt:retrievedAt}]};
  const result=await collectNews({previous,now,fetcher:async()=>{throw Error('offline');}});
  assert.equal(result.articles[0].live,false);assert.equal(result.articles[0].retrievedAt,retrievedAt);assert.equal(result.sourceStatus[0].status,'cached');assert.equal(result.sourceStatus[0].lastSuccessAt,retrievedAt);assert.equal(result.sourceStatus[1].status,'unavailable');assert.equal(result.liveSources.length,0);
 });

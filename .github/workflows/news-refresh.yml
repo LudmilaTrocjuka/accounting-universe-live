@@ -24,7 +24,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: node --test tests/news.test.cjs
+      - run: node --test tests/news.test.cjs tests/public-content-policy.test.cjs tests/bbpa-cache.test.cjs
       - name: Validate publisher configuration
         run: |
           node -e "const {SOURCES}=require('./lib/news'); const names=SOURCES.map(s=>s.name); for(const name of ['HMRC','Companies House','ACCA','ICAEW','UKHospitality','BBPA','ABTA']) if(!names.includes(name)) throw Error('Missing publisher: '+name);"

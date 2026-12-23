@@ -1,8 +1,14 @@
-name: BBPA fallback regression tests
+name: News and organic public-content regression tests
 on:
   pull_request:
     paths:
       - 'lib/news.js'
+      - 'lib/public-content-policy.cjs'
+      - 'scripts/build-knowledge-centre.cjs'
+      - 'SOCIAL_PUBLISHING_SOP.md'
+      - 'KNOWLEDGE_CENTRE_SYNC.md'
+      - 'tests/news.test.cjs'
+      - 'tests/public-content-policy.test.cjs'
       - 'tests/bbpa-cache.test.cjs'
       - '.github/workflows/bbpa-cache-tests.yml'
   push:
@@ -19,4 +25,4 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts
-      - run: node --test tests/bbpa-cache.test.cjs
+      - run: node --test tests/news.test.cjs tests/public-content-policy.test.cjs tests/bbpa-cache.test.cjs
