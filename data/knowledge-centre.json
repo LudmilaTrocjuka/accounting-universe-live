@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-23T05:21:53.425Z",
+  "lastCheckedAt": "2026-12-23T05:32:36.386Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -104,7 +104,9 @@
     "6b2679b14d1fecd24aad5f78",
     "6b2588e56fd6c774bcc483f3",
     "6b1fd86f48491a1b49a667b5",
-    "6b1fd872799ad0f88f33fdcd"
+    "6b1fd872799ad0f88f33fdcd",
+    "6b2b5caf0e2d6912ecd612b6",
+    "6b2b5caca7f3c17585bf2be1"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -1984,6 +1986,51 @@
           "url": "https://x.com/1968713751999168512/status/2115070767687729492",
           "thread": [],
           "assets": []
+        }
+      ]
+    },
+    {
+      "id": "pub-restaurant-profit-margin-calculator",
+      "title": "Free UK pub and restaurant profit margin calculator",
+      "summary": "An illustrative pub example shows how food and drink gross margins, labour costs and operating costs affect contribution; try AU's free browser-based tool.",
+      "publishedAt": "2026-12-23T05:31:25.621Z",
+      "guideUrl": "https://www.accounting-universe.co.uk/pub-restaurant-profit-margin-calculator.html",
+      "posts": [
+        {
+          "id": "6b2b5caf0e2d6912ecd612b6",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-23T05:31:49.560Z",
+          "text": "£60,000 in monthly sales. But how much is left after costs?\n\nIn our illustrative pub example, food and drink generate a combined gross margin of 68%. After £21,000 in labour costs and £14,500 in other operating costs, the operating contribution is £5,300.\n\nOur new free Pub & Restaurant Profit Margin Calculator lets you enter your own figures and see food and drink margins, labour cost percentage and the effect of a one-percentage-point improvement in gross margin.\n\nNo sign-up required. Your entries stay in your browser.\n\nTry the calculator:\nhttps://www.accounting-universe.co.uk/pub-restaurant-profit-margin-calculator.html?utm_source=linkedin&utm_medium=social&utm_campaign=au_hospitality_calculators_dec2026\n\nIf you would like help understanding your results, book a free 30-minute consultation from the calculator page.\n\nIllustrative figures, not a benchmark or guaranteed result.\n\n#UKHospitality #PubOwners #RestaurantFinance",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7541374985722941440",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-profit-margin-calculator-2026-12-23.png",
+              "width": 1672,
+              "height": 941,
+              "alt": "AU free UK hospitality tool graphic showing illustrative £60,000 monthly net sales, 68% gross margin and £5,300 operating contribution, with a call to try the calculator."
+            }
+          ]
+        },
+        {
+          "id": "6b2b5caca7f3c17585bf2be1",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-23T05:31:25.621Z",
+          "text": "What is left after food, drink, labour and operating costs?\n\nUse AU's free pub & restaurant profit margin calculator. Enter your own figures — no sign-up required.\n\nhttps://www.accounting-universe.co.uk/pub-restaurant-profit-margin-calculator.html?utm_source=x&utm_medium=social&utm_campaign=au_hospitality_calculators_dec2026\n\n#UKHospitality #PubOwners",
+          "url": "https://x.com/1968713751999168512/status/2135609198746456287",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-profit-margin-calculator-2026-12-23.png",
+              "width": 1672,
+              "height": 941,
+              "alt": "AU free UK hospitality tool graphic showing illustrative £60,000 monthly net sales, 68% gross margin and £5,300 operating contribution, with a call to try the calculator."
+            }
+          ]
         }
       ]
     }
