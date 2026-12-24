@@ -1,0 +1,18 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const html = fs.readFileSync(path.join(__dirname, '..', '13-week-cash-flow-forecast-calculator.html'), 'utf8');
+const specs = JSON.parse(html.match(/const specs=(\[.*?\]), form=/)[1]);
+const fn = html.match(/function calculate\(n\)\{[^\n]+\}/)[0];
+const calculate = vm.runInNewContext("const amount=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);"+fn+";calculate;");
+const zeros = Array(24).fill(0);
+test('equal penny balance does not falsely flag a shortfall',()=>{const x=calculate([2000.01,2000,8000.32,8000.33,...zeros]);assert.equal(x.close1,'£2,000.00');assert.equal(x.firstGap,'None in forecast');assert.equal(x.gap,'£0.00');});
+test('one penny shortfall is identified precisely',()=>{const x=calculate([2000.01,2000,8000.32,8000.34,...zeros]);assert.equal(x.close1,'£1,999.99');assert.equal(x.firstGap,'Week 1');assert.equal(x.gap,'£0.01');});
+test('negative opening balance is captured',()=>{const x=calculate([-0.01,0,...Array(26).fill(0)]);assert.equal(x.lowWeek,'Opening');assert.equal(x.firstGap,'Opening');assert.equal(x.gap,'£0.01');});
+test('published example remains unchanged',()=>{const x=calculate(specs.map(s=>s.val));assert.equal(x.end,'£10,000.00');assert.equal(x.lowest,'£1,500.00');assert.equal(x.firstGap,'Week 6');assert.equal(x.gap,'£500.00');});
+test('largest permitted receipts stay exact at integer-pence scale',()=>{const x=calculate([1e9,0,...Array.from({length:13},()=>[1e9,0]).flat()]);assert.equal(x.end,'£14,000,000,000.00');assert.equal(x.firstGap,'None in forecast');assert.equal(x.gap,'£0.00');});
+test('all closing periods equal independently accumulated penny balances',()=>{const flows=Array.from({length:26},(_,i)=>(i*2779+123)%100000);let p=200001;const x=calculate([p/100,2000,...flows.map(v=>v/100)]);const gbp=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});for(let i=0;i<13;i++){p+=flows[2*i]-flows[2*i+1];assert.equal(x['close'+(i+1)],gbp.format(p/100));}});
+test('useful review guidance and existing CTA remain linked',()=>{assert.match(html,/What to check if the forecast falls below your buffer/);assert.match(html,/href="\/cash-flow-forecasting\.html"/);assert.match(html,/https:\/\/accountinguniverselimited\.zohobookings\.eu\/273624000000033049/);assert.match(html,/"dateModified":"2026-12-24"/);});
