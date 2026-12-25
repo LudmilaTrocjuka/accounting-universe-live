@@ -302,6 +302,19 @@
       "retrievedAt": "2026-12-25T06:27:12.667Z"
     },
     {
+      "title": "Pubs are set to make almost £100 million in beer sales as customers gather at their local this Christmas Eve",
+      "url": "https://www.beerandpub.com/news-insights-research/news/pubs-are-set-to-make-almost-100-million-in-beer-sales-as-customers-gather-at-their-local-this-christmas-eve/",
+      "date": "2026-12-17",
+      "dateKind": "published",
+      "updatedAt": "2026-12-17",
+      "source": "BBPA",
+      "category": "pubs",
+      "summary": "BBPA forecast nearly £100 million in Christmas Eve beer sales and called for further action on beer duty, employment costs and business rates. The figures were forecasts, not confirmed sales.",
+      "live": false,
+      "retrievedAt": "2026-12-25T07:50:00Z",
+      "manualVerifiedAt": "2026-12-25T07:50:00Z"
+    },
+    {
       "title": "Guidance: Technical interface specifications for Companies House software",
       "url": "https://www.gov.uk/government/publications/technical-interface-specifications-for-companies-house-software",
       "date": "2026-12-16",
@@ -482,6 +495,19 @@
       "retrievedAt": "2026-12-25T06:27:12.667Z"
     },
     {
+      "title": "2026 set to be record year for no and low beer",
+      "url": "https://www.beerandpub.com/news-insights-research/news/2026-set-to-be-record-year-for-no-and-low-beer/",
+      "date": "2026-12-02",
+      "dateKind": "published",
+      "updatedAt": "2026-12-02",
+      "source": "BBPA",
+      "category": "pubs",
+      "summary": "BBPA estimated that UK sales of low and alcohol-free beer would approach 250 million pints in 2026, highlighting a growing product category for hospitality businesses.",
+      "live": false,
+      "retrievedAt": "2026-12-25T07:50:00Z",
+      "manualVerifiedAt": "2026-12-25T07:50:00Z"
+    },
+    {
       "title": "Digital reporting for Lifetime ISAs",
       "url": "https://www.gov.uk/guidance/digital-reporting-for-lifetime-isas",
       "date": "2026-11-30",
@@ -604,6 +630,19 @@
       "summary": "The need for professional advice is also growing in tandem",
       "live": true,
       "retrievedAt": "2026-12-25T06:27:12.667Z"
+    },
+    {
+      "title": "BBPA Response to Milburn Review",
+      "url": "https://www.beerandpub.com/news-insights-research/news/bbpa-response-to-milburn-review/",
+      "date": "2026-11-17",
+      "dateKind": "published",
+      "updatedAt": "2026-11-17",
+      "source": "BBPA",
+      "category": "pubs",
+      "summary": "BBPA welcomed recommendations aimed at reducing the cost of employing younger workers and increasing apprenticeship opportunities, while expressing concerns about restrictions on levy funding for older apprentices.",
+      "live": false,
+      "retrievedAt": "2026-12-25T07:50:00Z",
+      "manualVerifiedAt": "2026-12-25T07:50:00Z"
     }
   ],
   "restoredArticleUrls": [
@@ -679,10 +718,11 @@
     },
     {
       "name": "BBPA",
-      "status": "unavailable",
+      "status": "cached",
       "checkedAt": "2026-12-25T06:27:12.667Z",
       "lastSuccessAt": "2026-11-20T09:27:24.129Z",
-      "count": 0
+      "count": 3,
+      "manualVerifiedAt": "2026-12-25T07:50:00Z"
     },
     {
       "name": "ABTA",
@@ -700,5 +740,5 @@
     "UKHospitality",
     "ABTA"
   ],
-  "note": "Official publisher headlines and links. Hourly request cache; scheduled collection every six hours. Cached articles expire after seven days (BBPA: 30 days), subject to the 45-day article age limit; saved articles retain their actual retrieval date."
+  "note": "Official publisher headlines and links. Hourly request cache; scheduled collection every six hours. Cached articles expire after seven days (BBPA: 30 days), subject to the 45-day article age limit; saved articles retain their actual retrieval date. Individually verified BBPA articles may be shown as cached during an automated outage; manual verification is not an automated feed success."
 }
