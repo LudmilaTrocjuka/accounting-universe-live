@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastCheckedAt": "2026-12-23T18:00:00Z",
+  "lastCheckedAt": "2026-12-29T18:04:00Z",
   "source": "Verified sent posts from the AU LinkedIn company page and X account, via Buffer.",
   "processedPostIds": [
     "6b057aa2e2bac802e9a0db5a",
@@ -108,7 +108,9 @@
     "6b2b5caf0e2d6912ecd612b6",
     "6b2b5caca7f3c17585bf2be1",
     "6b2b6070a30292cd83501bd0",
-    "6b2b6114a30292cd83504546"
+    "6b2b6114a30292cd83504546",
+    "6b2679b426775268ff4eb833",
+    "6b2679b34d1fecd24aad5f7e"
   ],
   "excludedPostIds": [
     "6ae604ee30d4e6cba295b4be",
@@ -2076,6 +2078,51 @@
               "width": 1200,
               "height": 675,
               "alt": "Investment preparation & pitch support — AU Finance & Advisory graphic: Financial projections; Funding & working capital; Investor pitch documentation. Book a free 30-minute initial consultation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-year-greetings-2027",
+      "title": "New Year wishes from AU Finance & Advisory",
+      "summary": "Warm wishes for good health, prosperity and new business opportunities in 2027.",
+      "publishedAt": "2026-12-29T10:04:08.291Z",
+      "guideUrl": null,
+      "posts": [
+        {
+          "id": "6b2679b426775268ff4eb833",
+          "status": "sent",
+          "service": "linkedin",
+          "sentAt": "2026-12-29T10:04:29.376Z",
+          "text": "As we welcome 2027, we wish you good health, prosperity and exciting new opportunities.\n\nMay the year ahead bring success to your business and happiness to your home.\n\nWe look forward to working together in 2027.\n\nWith warmest wishes,\nAU Finance & Advisory",
+          "url": "https://www.linkedin.com/feed/update/urn:li:share:7543617933948637184",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-pearl-white-2027.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
+            }
+          ]
+        },
+        {
+          "id": "6b2679b34d1fecd24aad5f7e",
+          "status": "sent",
+          "service": "twitter",
+          "sentAt": "2026-12-29T10:04:08.291Z",
+          "text": "As we welcome 2027, we wish you good health, prosperity and exciting new opportunities.\n\nMay the year ahead bring success to your business and happiness to your home.\n\nWe look forward to working together in 2027.\n\nWith warmest wishes,\nAU Finance & Advisory",
+          "url": "https://x.com/1968713751999168512/status/2137852155633476069",
+          "thread": [],
+          "assets": [
+            {
+              "type": "image",
+              "source": "https://www.accounting-universe.co.uk/images/au-pearl-white-2027.png",
+              "width": 1672,
+              "height": 941,
+              "alt": ""
             }
           ]
         }
